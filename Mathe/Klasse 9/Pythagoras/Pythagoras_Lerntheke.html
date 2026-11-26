@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183450">
+<title>Der Satz des Pythagoras · Lerntheke</title>
+<style>
+:root{
+  color-scheme:light; --ink:#172e43; --muted:#526575; --navy:#173650; --blue:#195d9e;
+  --blue-soft:#eaf3ff; --purple:#73429a; --purple-soft:#f4edf9; --line:#d3dfe5;
+  --paper:#f3f6f7; --green:#14604a; --orange:#8f4918; --radius:16px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; font-size:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);line-height:1.55}
+button,input,textarea,select{font:inherit}
+button,select,summary,input[type=checkbox],.file-btn{cursor:pointer;touch-action:manipulation}
+button,.file-btn{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white;font-weight:600;line-height:1.35}
+button:hover,.file-btn:hover{border-color:#879eaf;background:#f6fafc}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.primary:hover{background:#274e70;color:white}
+.quiet{background:transparent}
+:focus-visible{outline:3px solid #bc690f;outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.2}
+p+p{margin-top:.65em}
+[hidden]{display:none!important}
+a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-100px;background:white;padding:10px;z-index:10}
+.skip:focus{top:8px}
+.wrap{width:min(1190px,calc(100% - 64px));margin-inline:auto}
+.topline{background:#fff;border-bottom:1px solid var(--line)}
+.top-inner,.brand,.head-actions,.row,.task-line,.footer-inner{display:flex;align-items:center}
+.top-inner{min-height:68px;justify-content:space-between;gap:12px}
+.brand{font-size:19px;font-weight:720;letter-spacing:-.6px;gap:10px}
+.brand svg{height:34px;width:34px}
+.head-actions,.row{gap:9px;flex-wrap:wrap}
+.head-actions button{display:inline-flex;align-items:center;gap:8px}
+.icon{width:19px;height:19px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+main{padding-top:22px;padding-bottom:24px}
+.hero{background:#183953;color:white;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 30%;align-items:center;border-radius:20px;isolation:isolate;min-height:176px}
+.hero-text{padding:24px 18px 26px 32px}
+.kicker,.subheading,.task-code{font-size:.77rem;line-height:1.4;font-weight:750;letter-spacing:.105em;text-transform:uppercase}
+.hero .kicker{color:#bbdaea}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(2.4rem,4vw,3.55rem);letter-spacing:-.04em;margin:4px 0 7px;line-height:1.06}
+.hero p{color:#e3edf3;font-size:1rem;max-width:69ch}
+.hero-panel{height:100%;display:grid;place-items:center;position:relative;background-image:linear-gradient(to right,#183953,transparent 30%),linear-gradient(90deg,rgba(170,207,232,.12) 1px,transparent 1px),linear-gradient(rgba(170,207,232,.12) 1px,transparent 1px);background-size:auto,22px 22px,22px 22px}
+.hero-art{height:165px;width:100%;max-width:300px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.panel,.card,.rail,.teacher-block,.report-item{border:1px solid var(--line);border-radius:var(--radius);background:white}
+.rail{padding:16px 12px}
+.rail-top{padding:2px 6px 12px}
+.rail h2,.panel h2,.teacher-block h2{font-size:1.15rem;letter-spacing:-.02em}
+.small,.rail-progress,.fig-cap{font-size:.86rem;color:var(--muted)}
+.rail-progress{border-top:1px solid var(--line);margin:14px 5px 0;padding-top:14px}
+.rail-progress progress{width:100%;height:8px;accent-color:var(--blue);display:block;margin:7px 0}
+#station-list{display:grid;gap:5px}
+.station-btn{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;line-height:1.3;font-size:.92rem;padding:8px;min-height:46px;color:#334e61}
+.station-btn .index{height:26px;min-width:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;font-size:.78rem;color:#486172;background:white;font-variant-numeric:tabular-nums}
+.station-btn[aria-current=true]{background:var(--blue-soft);color:#144f83;border-color:#c4d9ec}
+.station-btn[aria-current=true] .index{background:var(--blue);border-color:var(--blue);color:white}
+.station-btn .tick{color:var(--green);margin-left:auto}
+.small-nav{display:none}
+.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 14px}
+.subheading,.task-code{color:var(--muted)}
+.lesson-head h2{font-size:clamp(1.44rem,2.4vw,1.95rem);letter-spacing:-.035em;margin:2px 0}
+.lesson-head p{font-size:.93rem;color:var(--muted)}
+.levels,.switcher{display:inline-flex;gap:3px;align-items:stretch;padding:3px;background:white;border:1px solid var(--line);border-radius:11px}
+.levels button,.switcher button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid transparent;background:transparent;font-size:.89rem;padding:8px 12px}
+.levels button[aria-pressed=true][data-level=B]{background:var(--blue-soft);color:#154f84;border-color:#bbd2eb}
+.levels button[aria-pressed=true][data-level=L]{background:var(--purple-soft);color:#603086;border-color:#d6bfe8}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.dot.l{background:var(--purple);border-radius:2px;transform:rotate(45deg);width:9px;height:9px;margin:0 1px}
+.item-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px}
+.item-tabs:empty{display:none}
+.item-tabs button{font-size:.86rem;min-height:44px;padding:6px 12px}
+.item-tabs button[aria-pressed=true]{border-color:#839bad;background:#e8eff4}
+.card{overflow:hidden}
+.card-heading{padding:20px 24px 13px}
+.task-line{gap:10px;justify-content:space-between;flex-wrap:wrap}
+.task-code{color:var(--blue)}
+.is-lila .task-code{color:var(--purple)}
+.card-heading h3{margin:5px 0 7px;font-size:clamp(1.32rem,2.1vw,1.7rem);letter-spacing:-.035em}
+.card-heading p{max-width:78ch}
+.status{display:inline-block;font-size:.77rem;line-height:1.4;font-weight:680;letter-spacing:.01em;color:#526373;background:#f0f3f5;border:1px solid #d5dfe5;border-radius:5px;padding:3px 8px;vertical-align:middle}
+.status.right,.status.done{color:#15583e;background:#e8f4eb;border-color:#badbc6}
+.status.wrong{color:#884217;background:#fff2df;border-color:#eac48b}
+.status.dirty,.status.partial,.status.manual{color:#36567f;background:#edf2fa;border-color:#cad8ec}
+.card-body{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);gap:20px;padding:6px 24px 20px;align-items:start}
+.figbox{margin:0;min-width:0}
+.figure{min-height:170px;display:grid;place-items:center;overflow:hidden;border:1px solid #cbd9e2;border-radius:11px;background-color:#f5f9fb;background-image:linear-gradient(#e4ecf1 1px,transparent 1px),linear-gradient(90deg,#e4ecf1 1px,transparent 1px);background-size:16px 16px}
+.fig-cap{display:flex;gap:6px;align-items:center;margin:5px 2px 0;font-size:.77rem}
+.fig-extra{margin-top:12px;font-weight:650;font-size:.92rem;color:var(--navy)}
+.drawing{display:block;width:100%;height:auto;max-height:255px}
+.edge,.aux,.angle,.leader,.cable,.mast-pole{fill:none;stroke:#254c6c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.triangle,.subtriangle,.sq-known,.sq-unknown,.device,.screen{stroke:#305b7a;stroke-width:1.9;stroke-linejoin:round;fill:#fff}
+.subtriangle{fill:#e2eef9}
+.angle{stroke:#176e83;stroke-width:2;fill:none}
+.aux,.leader{stroke:#627d91;stroke-width:1.5}.aux{stroke-dasharray:4 3}
+.svg-label{font:italic 600 16px Georgia,serif;fill:#1e3851;paint-order:stroke;stroke:#f6fafb;stroke-width:3px;stroke-linejoin:round}
+.svg-label.legend,.svg-label.area-label{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sq-known{fill:#e9f2f7}.sq-1{fill:#e1edf7}.sq-unknown{fill:#c7e0ef;stroke:#1b6686;stroke-width:2}
+.mast-pole{stroke-width:5}.ground{fill:#d7e3dd}.cable{stroke:#925722;stroke-width:2.5;stroke-dasharray:6 4}.fix{fill:#935924}
+.device{fill:#28475b}.screen{fill:#dfedf4}
+.equation-figure{text-align:center;padding:20px}.equation-figure small{display:block;color:var(--muted);font-size:.86rem}.equation-figure span{font:italic 1.65rem Georgia,serif}
+.measure{border-collapse:collapse;font-size:.96rem;text-align:center;background:#f9fcff;margin:18px 8px}.measure caption{padding-bottom:8px;color:#455e71;font-size:.8rem;font-weight:650}.measure th,.measure td{padding:8px 10px;border:1px solid #ccdae3}.measure th{font-weight:600;color:#476378;font-size:.83rem}
+.fields{display:grid;gap:11px;min-width:0}
+.field label,.identity label,.teacher-block label.text-label{font-weight:650;font-size:.93rem;display:block;margin-bottom:4px}
+input[type=text],textarea,select{width:100%;min-height:44px;border:1px solid #94a8b7;border-radius:7px;padding:8px 10px;color:var(--ink);background:white}
+textarea{min-height:78px;resize:vertical;line-height:1.45}
+.inputrow{display:flex;align-items:center;position:relative}
+.inputrow .has-unit{padding-right:58px}.unit{position:absolute;right:11px;color:#415a6d;font-size:.85rem;pointer-events:none;background:white}
+.field-hint{margin:3px 0 0;color:var(--muted);font-size:.79rem;line-height:1.35}
+.field-hint.wrong{color:#87461a}.field-hint.right{color:#175b45}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#a66531}
+.notebook{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-size:.9rem;cursor:pointer;padding:9px 10px;border-radius:7px;background:#f3f6f7}
+.notebook input{width:19px;height:19px;flex-shrink:0;margin:2px 0;accent-color:var(--blue)}
+.fieldnote{width:100%;grid-column:1/-1}
+.neutral-link{font-size:.85rem}
+.card-foot{border-top:1px solid var(--line);background:#f9fbfc;padding:14px 24px 15px}
+.task-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.task-actions .row{gap:6px}
+.tipbtn{font-size:.86rem}
+.tipbox,.message,.criteria,.manual-note{background:#f0f5f9;border-left:3px solid #66849d;border-radius:5px;padding:10px 12px;margin-top:10px;font-size:.93rem}
+.tipbox strong{display:block;margin-bottom:3px}
+.tipbox.solution{background:#f4eef8;border-left-color:#8865a2}.tipbox .model-fig{padding-top:8px;max-width:270px}
+#action-message:empty,.message:empty{display:none}
+.after-card{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.after-card .small{font-size:.8rem}
+.footer-inner{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 24px;border-top:1px solid var(--line)}
+footer button{font-size:.85rem}
+.notice{color:#704217;background:#fff4db;padding:8px 12px;border:1px solid #dfc58e;border-radius:8px;margin-bottom:12px;font-size:.9rem}
+.report-top,.teacher-top{padding:22px 25px;margin-bottom:14px}
+.report-top h1,.teacher-top h1{font:2.1rem Georgia,serif;color:var(--navy);margin:4px 0 7px;letter-spacing:-.025em}
+.identity{display:grid;grid-template-columns:minmax(130px,1fr) minmax(100px,.65fr);gap:10px;max-width:550px;margin:15px 0}
+.switcher{background:#f4f7f9}.switcher button[aria-pressed=true]{background:white;border-color:#bad0df;color:#174e77}
+.summary-strip{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0;color:#3c566a}
+.report-tools{margin:14px 0}
+.report-item,.teacher-block{padding:16px 20px;margin:10px 0}
+.report-item h3,.teacher-block h3{font-size:1.05rem}
+.report-item h4{font-size:.94rem;margin-top:8px}
+.report-item header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.report-item .lead{margin:8px 0}
+.report-figure{max-width:245px;float:right;margin:4px 0 6px 15px}
+.report-figure .figure{min-height:0}.report-figure .drawing{max-height:135px}.report-figure .equation-figure{padding:8px}
+.report-item:after{display:block;content:"";clear:both}
+dl{margin:7px 0}dl div{margin:3px 0}dt{font-weight:620;display:inline}dd{display:inline;margin:0}
+.verbatim{white-space:pre-wrap;overflow-wrap:anywhere}
+.report-item .small,.list-row p{margin:5px 0}
+details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
+.file-btn{display:inline-flex;align-items:center;position:relative}.file-btn input{position:absolute;opacity:0;width:1px;height:1px;left:10px;bottom:2px}
+.file-btn:focus-within{outline:3px solid #bc690f;outline-offset:2px}
+.token{font-weight:650;font-size:.88rem;color:#435e71}.back-line{padding:0 0 10px}
+#report-notes,.assessment{white-space:pre-wrap}
+.merk{border-left:4px solid #32749e;background:white;padding:13px 18px;margin:12px 0;border-radius:4px}
+.teacher-table{border-collapse:collapse;width:100%;text-align:left;font-size:.89rem}
+.teacher-table th,.teacher-table td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.table-scroll{overflow:auto}
+.teacher-block textarea{max-width:700px}
+.teacher-block .row{margin-top:10px}
+.filemsg{margin-top:8px;font-size:.87rem;color:#405c71}
+.print-only{display:none}
+#paper{display:none}
+@media(min-width:1600px){main{padding-top:30px}}
+@media(max-width:980px){
+  .wrap{width:calc(100% - 36px)}.layout{grid-template-columns:205px minmax(0,1fr);gap:14px}.card-body{gap:14px;padding:6px 17px 18px}.card-heading{padding:17px 17px 12px}.card-foot{padding-inline:17px}.rail{padding-inline:9px}.hero-text{padding-left:24px}
+}
+@media(max-width:850px){
+  .layout{display:block;margin-top:15px}.rail{display:none}.small-nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}.small-nav label{font-size:.9rem;font-weight:650}.small-nav select{width:auto;max-width:70%;flex-grow:1}.small-nav span{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:.85rem}.hero{min-height:145px}.hero-text{padding:20px 5px 20px 22px}.hero-art{height:146px}.lesson-head{margin-bottom:10px}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 24px)}.top-inner{min-height:57px}.brand{font-size:16px;gap:6px}.brand svg{width:27px;height:27px}.head-actions button{font-size:.84rem;padding:7px 8px}.head-actions .icon{display:none}
+  main{padding-top:12px}.hero{grid-template-columns:1fr;min-height:0;border-radius:13px}.hero-text{padding:16px}.hero h1{font-size:2.15rem}.hero-panel{display:none}.hero p{font-size:.93rem}
+  .lesson-head{align-items:flex-start;gap:8px}.levels button{padding-inline:8px}.lesson-head p{display:none}
+  .card-body{grid-template-columns:1fr}.figbox{max-width:400px;width:100%;justify-self:center}.figure{min-height:104px}.drawing{max-height:166px}
+  .small-nav{gap:6px;flex-wrap:wrap}.small-nav span{display:none}.small-nav select{max-width:100%}.identity{grid-template-columns:1fr}.report-figure{max-width:140px}.report-top,.teacher-top{padding:16px}
+  .report-item,.teacher-block{padding:13px}.after-card .small{max-width:47%}.wrap .teacher-table td,.wrap .teacher-table th{padding:5px}.paper-id{font-size:.8rem}
+}
+@page{size:A4 portrait;margin:13mm 14mm 15mm}
+@media print{
+  *{box-shadow:none!important;text-shadow:none!important}
+  html,body{background:white!important;color:#111;font-size:10pt;line-height:1.34}
+  body>*:not(#paper){display:none!important}
+  #paper{display:block;font:10pt/1.35 Arial,sans-serif;color:#142637}
+  #paper h1{font:22pt Georgia,serif;margin:3mm 0 2mm}
+  #paper h2{font-size:14pt;margin:5mm 0 1.5mm;break-after:avoid}
+  #paper h3{font-size:11pt;margin:0}#paper h4{font-size:9.5pt;margin:2mm 0 .5mm}
+  #paper .report-item,#paper .teacher-block{margin:0 0 2.5mm;padding:2.5mm 0 2mm;border:0;border-bottom:1px solid #bdc9ce;border-radius:0;break-inside:avoid}
+  #paper .report-figure{width:53mm;max-width:53mm;margin:1mm 0 1mm 3mm}
+  #paper .report-figure .drawing{max-height:34mm}
+  #paper .report-item .lead,#paper .small,#paper dl{margin:1mm 0}
+  #paper .model-fig{width:34mm}
+  #paper .report-figure .measure th,#paper .report-figure .measure td{padding:1mm}
+  #paper .report-figure .measure{margin:1mm;font-size:8pt}
+  #paper .figure{min-height:0;background:#f4f7f9}
+  #paper .report-item header,.summary-strip{break-after:avoid}
+  #paper .status{color:#1b2c38;font-size:8pt;background:#fff;border-color:#999}
+  #paper .small{font-size:8pt;color:#344753}
+  #paper .merk{margin:2mm 0;padding:2mm 3mm}
+  #paper .teacher-table{font-size:8.5pt}
+  #paper .teacher-table tr{break-inside:avoid} #paper .teacher-table thead{display:table-header-group}
+  #paper .verbatim,#paper .assessment{overflow-wrap:anywhere} #paper .long-entry{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#workspace">Zur Aufgabe</a>
+<div class="topline"><div class="top-inner wrap">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1e4564"/><path d="M8 26V9l19 17H8zm0-6h6v6" fill="none" stroke="#dcecf4" stroke-width="1.7" stroke-linejoin="round"/></svg> Geometrieheft</div>
+  <div class="head-actions"><button type="button" id="home-btn" hidden>Zur Lerntheke</button><button type="button" id="results-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5-.8 8 1 3-1.8 5-2 8-1v14c-3-1-5-.8-8 1-3-1.8-5-2-8-1zm8 1v14"/></svg>Meine Ergebnisse</button></div>
+</div></div>
+<main class="wrap" id="main">
+<noscript>Aktiviere JavaScript in deinem Browser, um die Aufgaben zu bearbeiten.</noscript>
+<div id="storage-note" class="notice" hidden>Der Browser kann diesen Arbeitsstand gerade nicht lokal sichern. Speichere unter „Meine Ergebnisse“ eine TXT-Datei. Dort kannst du sie auch wieder öffnen.</div>
+<section id="learn">
+  <header class="hero"><div class="hero-text"><div class="kicker">Mathematik · Klasse 9 · Lerntheke</div><h1>Der Satz des Pythagoras</h1><p>Wähle in jeder Station eine Aufgabe auf Blau oder Lila. Rechne zu zweit im Heft und prüfe dein Ergebnis auf dem iPad.</p></div><div class="hero-panel" id="hero-diagram"></div></header>
+  <div class="layout"><aside class="rail" aria-label="Stationsauswahl">
+    <div class="rail-top"><h2>Deine Stationen</h2></div><div id="station-list"></div>
+    <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="6" value="0" aria-label="Bearbeitete Stationen"></progress><span id="progress-text"></span><p style="margin-top:8px">45–60 Min. · Heft &amp; Taschenrechner</p></div>
+  </aside><section id="workspace" tabindex="-1" aria-label="Aufgabe bearbeiten">
+    <div class="small-nav"><label for="station-select">Station</label><select id="station-select"></select><span id="mobile-progress"></span></div>
+    <div class="lesson-head"><div><div id="current-station" class="subheading"></div><h2 id="station-title"></h2><p id="station-goal"></p></div>
+      <div class="levels" role="group" aria-label="Niveau wählen"><button type="button" data-level="B"><span class="dot"></span>Blau · Basis</button><button type="button" data-level="L"><span class="dot l"></span>Lila · Plus</button></div>
+    </div><div id="item-tabs" class="item-tabs" role="group" aria-label="Aufgabe dieser Stufe wählen"></div>
+    <article id="task-card" class="card"></article>
+    <div class="after-card"><span class="small" id="nav-caption"></span><button type="button" id="next-station"></button></div>
+  </section></div>
+</section>
+<section id="report" hidden></section>
+<section id="teacher" hidden></section>
+</main>
+<footer class="wrap footer-inner"><span class="small" id="footer-status">Arbeitsstand auf diesem Gerät</span><button type="button" id="teacher-btn" class="quiet">Für die Lehrkraft</button></footer>
+<div id="paper"></div>
+<!-- Die ZIP-Bibliothek ist für Moodle-Sammelabgaben eingebettet. -->
+<script>/* fflate 0.8.2
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});
+</script>
+<script>
+'use strict';
+/* UNTERRICHTSINHALTE – Hier lassen sich Stationen, Aufgaben, Einheiten, Hinweise
+   und Musterwege ändern. Jede Aufgabe hat eine dauerhafte Kennung für die Abgabe.
+   num: Zielwert in der angegebenen Einheit, optional Anzahl der Nachkommastellen.
+   geom: schematische Zeichnung; ihre Seitenbezeichnungen stehen in den Bilddaten. */
+const LESSON = {
+  id: 'pythagoras-lerntheke', version: 1, title: 'Der Satz des Pythagoras',
+  stations: [
+    ['Seiten & Gleichungen', 'Erkenne die Hypotenuse und finde die passende Gleichung.'],
+    ['Skizzieren & Korrigieren', 'Übersetze zwischen einer Gleichung und ihrem Dreieck.'],
+    ['Quadratflächen', 'Bestimme die Fläche eines fehlenden Seitenquadrats.'],
+    ['Seitenlängen', 'Berechne eine Hypotenuse oder eine Kathete.'],
+    ['Rechter Winkel?', 'Prüfe mit der Umkehrung, ob ein Dreieck rechtwinklig ist.'],
+    ['Sachaufgaben', 'Finde das rechtwinklige Dreieck im Sachzusammenhang.']
+  ]
+};
+const num = (label, target, unit, decimals = null, onlyUnit = false) =>
+  ({ kind:'number', label, target, unit, decimals, onlyUnit });
+const letter = (label, target) => ({ kind:'letter', label, target });
+const pair = (label, target) => ({ kind:'pair', label, target });
+const eq = (label, target) => ({ kind:'equation', label, target });
+const choice = (label, options, target) => ({ kind:'choice', label, options, target });
+const judges = ['Ja, es ist rechtwinklig.', 'Nein, es ist nicht rechtwinklig.'];
+
+const TASKS = [
+  { id:'1B1', title:'Welche Seite liegt gegenüber?', fig:'seiten',
+    prompt:'Benenne beide Katheten und die Hypotenuse. Stelle die Gleichung mit Quadraten auf.',
+    fields:[pair('Beide Katheten','r,s'),letter('Hypotenuse','t'),eq('Gleichung','r² + s² = t²')],
+    tips:['Suche zuerst das kleine Winkelquadrat. Welche beiden Seiten treffen sich dort?',
+      'Geh vom rechten Winkel quer durch das Dreieck. Die Seite auf der anderen Seite ist die Hypotenuse.'],
+    work:'r und s treffen sich am rechten Winkel. Gegenüber liegt t. Deshalb gilt r² + s² = t².' },
+  { id:'1B2', title:'Zwei Dreiecke, zwei Gleichungen', fig:'zuordnen',
+    prompt:'Ordne jedem Dreieck die passende Gleichung zu. Achte auf die Lage des rechten Winkels.',
+    fields:[
+      choice('Dreieck I',['u² + v² = w²','u² + w² = v²','v² + w² = u²'],'u² + w² = v²'),
+      choice('Dreieck II',['u² + v² = w²','u² + w² = v²','v² + w² = u²'],'v² + w² = u²')],
+    tips:['Fahre in Dreieck I vom rechten Winkel aus die beiden angrenzenden Seiten nach.',
+      'Das Quadrat der gegenüberliegenden Seite steht in diesen drei Gleichungen allein. Prüfe das für jedes Dreieck neu.'],
+    work:'In I bilden u und w den rechten Winkel. Daher ist u² + w² = v². In II liegt u dem rechten Winkel gegenüber. Dort gilt v² + w² = u².' },
+  { id:'1L1', title:'Gleicher Satz, andere Form', fig:'umstellen',
+    prompt:'Bestimme die Hypotenuse. Stelle dann den Satz so um, dass das Quadrat von n allein auf einer Seite steht.',
+    fields:[letter('Hypotenuse','m'),{...eq('Gleichung für n²','n² = m² − k²'), isolated:'n'}],
+    tips:['Schau auf die Seite gegenüber der Winkelmarkierung, auch wenn sie in der Zeichnung senkrecht aussieht.',
+      'Schreibe zuerst Kathetenquadrat + Kathetenquadrat = Hypotenusenquadrat. Subtrahiere dann k² auf beiden Seiten.'],
+    work:'k und n sind die Katheten, m ist die Hypotenuse. Aus k² + n² = m² folgt durch Subtrahieren von k² die Gleichung n² = m² − k².' },
+  { id:'2B1', title:'Zeichne zur Gleichung', fig:'formel1',
+    prompt:'Zeichne im Heft ein rechtwinkliges Dreieck zu der abgebildeten Gleichung. Beschrifte alle Seiten und markiere den rechten Winkel. Trage hier ein, zwischen welchen Seiten er liegt.',
+    fields:[pair('Seiten am rechten Winkel','d,f')],
+    book:'Ich habe das beschriftete Dreieck mit markiertem rechten Winkel im Heft gezeichnet.',
+    tips:['Unterstreiche in der Gleichung die beiden Quadrate, die addiert werden.',
+      'Zeichne zuerst zwei senkrechte Strecken mit gemeinsamem Anfangspunkt. Verbinde ihre freien Enden.'],
+    work:'d² und f² werden addiert. Zeichne d und f senkrecht zueinander und beschrifte ihre Verbindungsseite mit e. Die Markierung gehört zwischen d und f. Auch eine gedrehte oder gespiegelte Skizze passt.', modelFig:'skizze1' },
+  { id:'2L1', title:'Prüfe den Ansatz', fig:'hoehe',
+    prompt:'Mila betrachtet das Teildreieck rechts von h und schreibt v² + h² = q². Stelle die richtige Gleichung auf. Begründe in einem Satz, woran du die Hypotenuse erkennst.',
+    fields:[eq('Richtige Gleichung für das rechte Teildreieck','h² + q² = v²')],
+    note:'Deine mathematische Begründung',
+    tips:['Decke die linke Hälfte der Skizze mit der Hand ab. Welche drei Strecken begrenzen den übrigen Teil?',
+      'Im rechten Teildreieck treffen h und q am Fußpunkt der Höhe zusammen. Welche Seite liegt diesem Winkel gegenüber?'],
+    work:'Im rechten Teildreieck stehen h und q senkrecht aufeinander. Die gegenüberliegende Seite v ist dort die Hypotenuse. Daher gilt h² + q² = v².' },
+  { id:'2L2', title:'Skizze zur Differenz', fig:'formel2',
+    prompt:'Forme die Gleichung im Heft zu einer Summe um. Zeichne dazu ein rechtwinkliges Dreieck, beschrifte es und markiere den rechten Winkel. Gib hier die Summenform an.',
+    fields:[{...eq('Gleichung in Summenform','j² + k² = g²'), sumForm:true}],
+    book:'Ich habe meine Summenform und das beschriftete Dreieck im Heft festgehalten.',
+    tips:['Welche Rechenoperation macht das Subtrahieren von j² rückgängig?',
+      'Addiere j² auf beiden Seiten. Die Seite mit dem allein stehenden Quadrat liegt gegenüber dem rechten Winkel.'],
+    work:'Aus g² − j² = k² folgt durch Addieren von j² die Gleichung g² = k² + j². Zeichne den rechten Winkel zwischen j und k. Gegenüber liegt g.', modelFig:'skizze2' },
+  { id:'3B1', title:'Die dritte Quadratfläche', fig:'flaeche1',
+    prompt:'An den Katheten liegen Quadrate mit 9 cm² und 16 cm² Flächeninhalt. Berechne die markierte Quadratfläche A. Notiere die Flächenrechnung im Heft.',
+    book:'Ich habe meine Flächenrechnung im Heft notiert.',
+    fields:[num('Flächeninhalt A',25,'cm²')],
+    tips:['Prüfe in der Zeichnung, auf welcher Seite das Quadrat mit A sitzt.',
+      'Das Quadrat gegenüber dem rechten Winkel ist so groß wie die beiden anderen Quadrate zusammen. Die Angaben sind schon Flächen.'],
+    work:'A liegt über der Hypotenuse. Addiere die beiden bekannten Flächen: A = 9 cm² + 16 cm² = 25 cm². Eine Wurzel brauchst du bei dieser Flächenfrage nicht.' },
+  { id:'3L1', title:'Eine Quadratfläche fehlt', fig:'flaeche2',
+    prompt:'Das Hypotenusenquadrat hat 1,69 dm² Flächeninhalt. Ein Kathetenquadrat hat 25 cm². Berechne die Fläche A an der anderen Kathete in cm².',
+    fields:[num('Flächeninhalt A',144,'cm²')],
+    tips:['Rechne zuerst in dieselbe Flächeneinheit um. Ein Quadrat von 1 dm Seitenlänge ist 10 cm lang und 10 cm breit.',
+      '1 dm² entspricht 100 cm². Ziehe vom Hypotenusenquadrat das bekannte Kathetenquadrat ab.'],
+    work:'1,69 dm² = 169 cm², denn 1 dm² = 100 cm². Es gilt A + 25 cm² = 169 cm². Also ist A = 169 cm² − 25 cm² = 144 cm².' },
+  { id:'4B1', title:'Berechne die Hypotenuse', fig:'laenge1',
+    prompt:'Die Katheten sind 7 cm und 9 cm lang. Berechne c. Runde erst am Ende auf eine Nachkommastelle.',
+    fields:[num('Länge von c',Math.sqrt(130),'cm',1)],
+    tips:['c liegt gegenüber dem rechten Winkel. Beginne mit c² = 7² + 9².',
+      'Berechne zunächst die Summe der Quadrate. Mit der Quadratwurzel gelangst du von cm² wieder zu cm.'],
+    work:'c² = (7 cm)² + (9 cm)² = 49 cm² + 81 cm² = 130 cm². Also ist c = √130 cm ≈ 11,4 cm.' },
+  { id:'4B2', title:'Berechne die Kathete', fig:'laenge2',
+    prompt:'Die Hypotenuse ist 15 m, eine Kathete 9 m lang. Berechne x. Halte die umgestellte Gleichung im Heft fest.',
+    book:'Ich habe die Gleichung im Heft nach x² umgestellt.',
+    fields:[num('Länge von x',12,'m')],
+    tips:['Schreibe den Satz zunächst mit der Hypotenuse auf der einen und beiden Katheten auf der anderen Seite auf.',
+      'Ziehe das Quadrat der bekannten Kathete vom Quadrat der Hypotenuse ab. Ziehe danach die Wurzel.'],
+    work:'x² + (9 m)² = (15 m)². Daher ist x² = 225 m² − 81 m² = 144 m². Die gesuchte Länge beträgt x = 12 m.' },
+  { id:'4L1', title:'Zwei Katheten, zwei Einheiten', fig:'laenge3',
+    prompt:'Die Katheten messen 6,4 cm und 48 mm. Berechne die Hypotenuse u in cm. Notiere zuerst deine Umrechnung.',
+    book:'Ich habe die Umrechnung von Millimetern in Zentimeter im Heft notiert.',
+    fields:[num('Länge von u',8,'cm')],
+    tips:['Bringe beide Längen vor dem Quadrieren auf dieselbe Einheit. 10 mm entsprechen 1 cm.',
+      'Nutze für die Rechnung 6,4 cm und 4,8 cm. Addiere deren Quadrate und ziehe die Quadratwurzel.'],
+    work:'48 mm = 4,8 cm. Dann ist u² = (6,4 cm)² + (4,8 cm)² = 40,96 cm² + 23,04 cm² = 64 cm². Somit ist u = 8 cm.' },
+  { id:'4L2', title:'Welche Länge fehlt?', fig:'laenge4',
+    prompt:'Die 0,26 m lange Seite liegt gegenüber dem rechten Winkel. Eine Kathete misst 100 mm. Berechne die andere Kathete z in cm.',
+    fields:[num('Länge von z',24,'cm')],
+    tips:['Schreibe beide Angaben in Zentimetern auf. Entscheide dann, ob du eine Kathete oder die Hypotenuse suchst.',
+      'Die Hypotenuse misst 26 cm, die bekannte Kathete 10 cm. Stelle die Gleichung nach z² um.'],
+    work:'0,26 m = 26 cm und 100 mm = 10 cm. Es gilt z² = (26 cm)² − (10 cm)² = 676 cm² − 100 cm² = 576 cm². Also ist z = 24 cm.' },
+  { id:'5B1', title:'Drei Seiten auf dem Prüfstand', fig:'messwerte1',
+    prompt:'Ein Dreieck hat Seiten von 10 cm, 6 cm und 8 cm. Vergleiche das Quadrat der längsten Seite mit der Summe der beiden anderen Quadrate. Entscheide anschließend.',
+    fields:[num('Quadrat der längsten Seite',100,'cm²'),num('Summe der beiden anderen Quadrate',100,'cm²'),choice('Ist das Dreieck rechtwinklig?',judges,judges[0])],
+    tips:['Ordne die drei Seiten der Länge nach. Nur die längste kommt als Hypotenuse infrage.',
+      'Berechne links 10² und rechts 6² + 8². Bei gleichen Werten folgt aus der Umkehrung ein rechter Winkel.'],
+    work:'10 cm ist die längste Seite. Ihr Quadrat ist 100 cm². Die anderen liefern 6² + 8² = 36 + 64 = 100 (in cm²). Die Flächen sind gleich. Nach der Umkehrung des Satzes ist das Dreieck rechtwinklig.' },
+  { id:'5L1', title:'Rechtwinklig trotz Einheitenmix?', fig:'messwerte2',
+    prompt:'Die Seiten eines Dreiecks sind 60 mm, 0,13 m und 12 cm lang. Rechne im Heft in cm um. Vergleiche dann beide Flächenwerte und entscheide.',
+    book:'Ich habe die drei Seitenlängen im Heft in Zentimeter umgerechnet.',
+    fields:[num('Quadrat der längsten Seite',169,'cm²'),num('Summe der beiden anderen Quadrate',180,'cm²'),choice('Ist das Dreieck rechtwinklig?',judges,judges[1])],
+    tips:['Schreibe alle drei Seiten in cm auf und markiere erst dann die längste.',
+      'In Zentimetern lauten die Längen 6, 13 und 12. Vergleiche 13² mit 6² + 12².'],
+    work:'60 mm = 6 cm und 0,13 m = 13 cm. Die längste Seite liefert 13² = 169. Die anderen ergeben 6² + 12² = 36 + 144 = 180 (jeweils in cm²). Wegen 169 ≠ 180 hat dieses Dreieck keinen rechten Winkel.' },
+  { id:'6B1', title:'Ein Seil für den Schulgarten', fig:'mast',
+    prompt:'Ein senkrechter Mast steht auf ebenem Boden. In 12 m Höhe wird ein straffes Seil befestigt. Sein Bodenanker liegt 5 m vom Mastfuß entfernt. Berechne die Seillänge ohne Zugabe für Knoten.',
+    fields:[num('Seillänge',13,'m')],
+    tips:['Suche den rechten Winkel zwischen Mast und Boden. Welche Seite des Dreiecks ist das Seil?',
+      'Nutze die Befestigungshöhe und die waagerechte Strecke als Katheten. Ziehe aus der Summe ihrer Quadrate die Wurzel.'],
+    work:'Mast und Boden stehen senkrecht aufeinander. Das Seil ist die Hypotenuse. s² = (12 m)² + (5 m)² = 144 m² + 25 m² = 169 m². Das Seil ist 13 m lang.' },
+  { id:'6L1', title:'Wie viel Zoll hat das Display?', fig:'display',
+    prompt:'Die sichtbare Bildfläche ist 48 cm breit und 27 cm hoch. Berechne die Diagonale in cm und in Zoll. Nutze das ungerundete Zwischenergebnis und runde beide Antworten auf eine Nachkommastelle.',
+    fields:[num('Diagonale in Zentimetern',Math.sqrt(3033),'cm',1,true),num('Diagonale in Zoll',Math.sqrt(3033)/2.54,'Zoll',1,true)],
+    given:'1 Zoll = 2,54 cm',
+    tips:['Zeichne die Diagonale ins Rechteck. Die Breite und Höhe stehen am Rand senkrecht aufeinander.',
+      'Berechne √(48² + 27²). Teile die ungerundete Länge in Zentimetern anschließend durch 2,54.'],
+    work:'d² = (48 cm)² + (27 cm)² = 2304 cm² + 729 cm² = 3033 cm². d = √3033 cm ≈ 55,1 cm. Für die Zollangabe folgt √3033 ÷ 2,54 ≈ 21,7. Die Diagonale misst etwa 21,7 Zoll.' }
+];
+for (const task of TASKS) {
+  task.station = Number(task.id[0]);
+  task.level = task.id[1];
+}
+
+/* Eigene, maßstabsunabhängige Konstruktionsskizzen. Vektoren erzeugen den
+   rechten Winkel und die äußeren Seitenquadrate aus denselben Eckpunkten. */
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pt = p => p.join(',');
+const add = (p,v,k=1) => [p[0]+v[0]*k,p[1]+v[1]*k];
+const sub = (p,q) => [p[0]-q[0],p[1]-q[1]];
+const unitVector = v => { const len = Math.hypot(...v); return [v[0]/len,v[1]/len]; };
+function label(x,y,value,cls=''){return '<text class="svg-label '+cls+'" x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central">'+esc(value)+'</text>';}
+function line(p,q,cls='edge'){return '<line class="'+cls+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'"/>';}
+function poly(points,cls){return '<polygon class="'+cls+'" points="'+points.map(pt).join(' ')+'"/>';}
+function rightMark(r,a,b,size=12) {
+  const x = unitVector(sub(a,r)), y = unitVector(sub(b,r)), u = add(r,x,size), v = add(r,y,size);
+  return '<polyline class="angle" points="'+[u,add(u,y,size),v].map(pt).join(' ')+'"/>';
+}
+function outward(p,q,inside) {
+  const edge=sub(q,p), mid=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  let n=unitVector([-edge[1],edge[0]]);
+  if(n[0]*(inside[0]-mid[0])+n[1]*(inside[1]-mid[1])>0) n=n.map(x=>-x);
+  return {mid,n};
+}
+function sideLabel(p,q,inside,value,gap=18) {
+  if(!value) return '';
+  const {mid,n}=outward(p,q,inside), pos=add(mid,n,gap);
+  return label(...pos,value);
+}
+function triangle(r,a,b,names) {
+  return poly([r,a,b],'triangle')+rightMark(r,a,b)+sideLabel(r,a,b,names[0])+sideLabel(r,b,a,names[1])+sideLabel(a,b,r,names[2]);
+}
+const TRIANGLES = {
+  seiten:   {r:[70,148],a:[70,46],b:[260,148],names:['s','r','t'],alt:'Die Seiten s und r treffen sich am markierten rechten Winkel. t verbindet ihre freien Enden.'},
+  umstellen:{r:[116,112],a:[176,32],b:[228,196],names:['k','n','m'],alt:'Die Markierung liegt zwischen k und n. m verbindet die beiden anderen Ecken.'},
+  skizze1:  {r:[76,150],a:[76,52],b:[255,150],names:['d','f','e'],alt:'Musterskizze mit dem rechten Winkel zwischen d und f. Gegenüber liegt e.'},
+  skizze2:  {r:[215,48],a:[75,48],b:[215,160],names:['k','j','g'],alt:'Musterskizze mit dem rechten Winkel zwischen k und j. Gegenüber liegt g.'},
+  laenge1:  {r:[78,153],a:[78,43],b:[220,153],names:['7 cm','9 cm','c'],alt:'Die Katheten 7 cm und 9 cm schließen den rechten Winkel ein. Gegenüber liegt c.'},
+  laenge2:  {r:[227,150],a:[227,48],b:[91,150],names:['9 m','x','15 m'],alt:'Der rechte Winkel liegt zwischen x und der Seite mit 9 m. Gegenüber liegt die 15 m lange Seite.'},
+  laenge3:  {r:[210,53],a:[74,53],b:[210,155],names:['6,4 cm','48 mm','u'],alt:'6,4 cm und 48 mm sind die Katheten. Die Hypotenuse ist mit u bezeichnet.'},
+  laenge4:  {r:[248,55],a:[248,123],b:[85,55],names:['100 mm','z','0,26 m'],alt:'z und die 100 mm lange Seite stehen senkrecht. Die Hypotenuse misst 0,26 m.'}
+};
+function svg(content,alt,box='0 0 340 215'){
+  return '<svg class="drawing" viewBox="'+box+'" role="img" aria-label="'+esc(alt)+'" xmlns="http://www.w3.org/2000/svg">'+content+'</svg>';
+}
+function areaDiagram(a,b,texts,unknown,alt) {
+  const r=[0,0], p=[-a,0], q=[0,-b], sides=[[r,p,q],[r,q,p],[p,q,r]];
+  const squares=sides.map(([v,w,inward])=>{
+    const {mid,n}=outward(v,w,inward), len=Math.hypot(...sub(v,w));
+    return {shape:[v,w,add(w,n,len),add(v,n,len)],center:add(mid,n,len/2)};
+  });
+  const points=squares.flatMap(s=>s.shape);
+  const x=points.map(p=>p[0]), y=points.map(p=>p[1]);
+  const minX=Math.min(...x), maxX=Math.max(...x), minY=Math.min(...y), maxY=Math.max(...y);
+  const k=Math.min(245/(maxX-minX),174/(maxY-minY));
+  const map=p=>[154+(p[0]-(minX+maxX)/2)*k,107+(p[1]-(minY+maxY)/2)*k];
+  let drawing='';
+  squares.forEach((s,i)=>{drawing+=poly(s.shape.map(map),i===unknown?'sq-unknown':'sq-known sq-'+i);});
+  drawing+=poly([r,p,q].map(map),'triangle')+rightMark(map(r),map(p),map(q),8);
+  squares.forEach((s,i)=>{
+    const c=map(s.center), sideLength=Math.hypot(...sub(s.shape[1],s.shape[0]))*k;
+    if(sideLength<52 && texts[i].length>2) {
+      const end=[c[0]+58,c[1]+14];
+      drawing+=line(c,end,'leader')+label(end[0]+22,end[1]+2,texts[i],'area-label');
+    } else drawing+=label(...c,texts[i],'area-label');
+  });
+  return svg(drawing,alt);
+}
+function diagram(key) {
+  if(TRIANGLES[key]) {
+    const t=TRIANGLES[key]; return svg(triangle(t.r,t.a,t.b,t.names),t.alt);
+  }
+  switch(key) {
+  case 'zuordnen':
+    return svg(triangle([86,121],[86,48],[189,121],['u','w','v'])+
+      triangle([324,46],[227,46],[324,119],['w','v','u'])+
+      label(124,158,'Dreieck I','legend')+label(276,158,'Dreieck II','legend'),
+      'I: u und w treffen sich am rechten Winkel. II: w und v treffen sich am rechten Winkel.','33 10 330 175');
+  case 'hoehe': {
+    const a=[36,160], b=[304,160], d=[124,160], c=[124,160-Math.sqrt(88*180)];
+    return svg(poly([a,b,c],'triangle')+poly([d,b,c],'subtriangle')+line(c,d,'aux')+rightMark(c,a,b,11)+rightMark(d,b,c,12)+
+      sideLabel(a,c,b,'u')+sideLabel(b,c,a,'v')+label(80,179,'p')+label(216,179,'q')+label(110,110,'h'),
+      'Die Höhe h teilt die Grundseite in p links und q rechts. u ist die linke, v die rechte Außenkante. h steht senkrecht auf der Grundseite.');
+  }
+  case 'formel1': case 'formel2':
+    return '<div class="equation-figure" role="img" aria-label="Gegebene Gleichung: '+(key==='formel1'?'d Quadrat plus f Quadrat ist gleich e Quadrat':'g Quadrat minus j Quadrat ist gleich k Quadrat')+'"><small>Gegebene Gleichung</small><span>'+(key==='formel1'?'d² + f² = e²':'g² − j² = k²')+'</span></div>';
+  case 'flaeche1': return areaDiagram(4,3,['16 cm²','9 cm²','A = ?'],2,'Seitenquadrate: 16 cm² und 9 cm² liegen an den Katheten, A über der Hypotenuse.');
+  case 'flaeche2': return areaDiagram(12,5,['A = ?','25 cm²','1,69 dm²'],0,'Das Hypotenusenquadrat misst 1,69 dm². Das kleinere Kathetenquadrat misst 25 cm², die andere Fläche A ist gesucht.');
+  case 'messwerte1': case 'messwerte2':{
+    const items=key==='messwerte1'?['10 cm','6 cm','8 cm']:['60 mm','0,13 m','12 cm'];
+    return '<table class="measure"><caption>Gemessene Seiten</caption><thead><tr><th>Seite a</th><th>Seite b</th><th>Seite c</th></tr></thead><tbody><tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr></tbody></table>';
+  }
+  case 'mast':
+    return svg('<path class="ground" d="M37 166h269v8H37z"/>'+poly([[120,37],[120,165],[225,165]],'triangle')+
+      line([120,36],[120,165],'mast-pole')+line([120,42],[225,165],'cable')+rightMark([120,165],[120,42],[225,165])+
+      '<circle cx="120" cy="42" r="4" class="fix"/><circle cx="225" cy="165" r="4" class="fix"/>'+
+      label(85,104,'12 m')+label(174,190,'5 m')+label(203,91,'Seil'),'Eine Skizze zeigt den senkrechten Mast. Das Seil führt von 12 m Höhe zu einem Bodenanker in 5 m horizontalem Abstand.');
+  case 'display':
+    return svg('<rect x="39" y="46" width="258" height="145" rx="8" class="device"/><rect x="50" y="57" width="236" height="123" rx="1" class="screen"/>'+
+      line([50,180],[286,57],'cable')+rightMark([286,180],[50,180],[286,57],12)+label(165,30,'48 cm')+
+      '<text class="svg-label" text-anchor="middle" transform="translate(314 122) rotate(-90)">27 cm</text>'+label(144,103,'d'),
+      'Rechteckige Bildfläche mit 48 cm Breite und 27 cm Höhe. Die gesuchte Diagonale d verbindet gegenüberliegende Ecken.');
+  default: return '';
+  }
+}
+function heroArt(){
+  return '<svg class="hero-art" viewBox="0 0 260 178" aria-hidden="true"><g fill="none" stroke="#90c4ff" stroke-width="1.5">'+
+    '<path d="M120 59l-24 32-32-24 24-32z" fill="#326eac"/>'+
+    '<path d="M120 59l48 36 36-48-48-36z" fill="#356aa1"/><path d="M96 91l72 4-4 72-72-4z" fill="#193e68"/>'+
+    '<path d="M120 59l48 36-72-4z" fill="#d9eaff"/><path d="M116.4 63.8l4.8 3.6 3.6-4.8" stroke="#284b77"/>'+
+    '</g><g fill="#e1efff" font-family="Georgia,serif" font-size="16" font-style="italic" text-anchor="middle">'+
+    '<text x="92" y="67">b²</text><text x="162" y="58">a²</text><text x="131" y="131">c²</text></g></svg>';
+}
+
+/* Antwortprüfung und Arbeitsstand. Es wird kein eingegebener Ausdruck ausgeführt. */
+const UNITS = {
+  mm:[0.1,1], cm:[1,1], dm:[10,1], m:[100,1], km:[100000,1], zoll:[2.54,1],
+  'mm²':[0.01,2], 'cm²':[1,2], 'dm²':[100,2], 'm²':[10000,2], 'km²':[1e10,2]
+};
+const STATUS = {
+  empty:'Offen', dirty:'Eingegeben · ungeprüft', wrong:'Noch nicht richtig',
+  right:'Richtig geprüft', partial:'In Bearbeitung', done:'Bearbeitet', manual:'Zum fachlichen Vergleich'
+};
+const $ = id=>document.getElementById(id);
+const byId = Object.fromEntries(TASKS.map(q=>[q.id,q]));
+const trim = value=>String(value??'').trim();
+const german = num=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:8}).format(num);
+const uid = ()=>globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const STORE = 'mathe9.pythagoras.lerntheke.v1';
+const MARKER = '\n--- PYTHAGORAS-UEBUNG / DATEN V1 ---\n';
+function newWork(){
+  return {lesson:LESSON.id, version:LESSON.version, workId:uid(), name:'', group:'',
+    created:new Date().toISOString(), active:'1B1', choices:{}, responses:{}};
+}
+function newResponse(q){
+  return {values:q.fields.map(()=>''), checked:q.fields.map(()=>null), errors:0,
+    hints:[], note:'', book:false, assisted:false, checks:0};
+}
+function dataFor(q,state=stateNow){
+  return state.responses[q.id] || newResponse(q);
+}
+function editData(q){return stateNow.responses[q.id] ||= newResponse(q);}
+function fieldStatus(q,r,i) {
+  const value=r.values[i];
+  if(!trim(value)) return 'empty';
+  if(r.checked[i]!==value) return 'dirty';
+  return evaluate(q.fields[i],value).ok?'right':'wrong';
+}
+function statusOf(q,r) {
+  const types=q.fields.map((_,i)=>fieldStatus(q,r,i));
+  if(types.every(s=>s==='right') && (!q.book || r.book) && (!q.note || trim(r.note))) return 'done';
+  if(types.includes('wrong')) return 'wrong';
+  if(types.includes('dirty')) return 'dirty';
+  if(types.some(s=>s!=='empty') || trim(r.note) || r.book || r.checks) return 'partial';
+  return 'empty';
+}
+function tally(state=stateNow){
+  const done=TASKS.filter(q=>statusOf(q,dataFor(q,state))==='done');
+  return {done:done.length,stations:new Set(done.map(q=>q.station)).size,
+    started:TASKS.filter(q=>statusOf(q,dataFor(q,state))!=='empty').length};
+}
+function makeSlug(value){
+  return trim(value).normalize('NFC').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-')
+    .replace(/\s+/g,'_').replace(/^[. _-]+|[. _-]+$/g,'').slice(0,70) || 'ohne_Name';
+}
+function localDate(date=new Date()){
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function dateDE(value){return new Date(value).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});}
+function asNumber(input, defaultUnit) {
+  let s=trim(input).toLowerCase().replace(/\u2212/g,'-').replace(/\s/g,'')
+    .replace(/\^\{?2\}?/g,'²').replace(/(mm|cm|dm|km|m)2$/,'$1²')
+    .replace(/(?:inch|in|["″])$/,'zoll').replace(/,/g,'.');
+  const match=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\/([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?([a-z]+²?)?$/);
+  if(!match) return null;
+  const n=Number(match[1])/(match[2]===undefined?1:Number(match[2])), u=match[3]||defaultUnit.toLowerCase();
+  return Number.isFinite(n) && Object.hasOwn(UNITS,u)?{n,u}:null;
+}
+function parsedSide(source){
+  const s=source.toLowerCase().replace(/\s/g,'').replace(/[−–]/g,'-')
+    .replace(/[·×]/g,'*').replace(/\^\{2\}|\^2|\*\*2/g,'²')
+    .replace(/([a-z])\*\1/g,'$1²').replace(/([a-z])2/g,'$1²');
+  let at=0;
+  function atom() {
+    let sign=1;
+    while(s[at]==='+'||s[at]==='-') if(s[at++]==='-') sign=-sign;
+    let out;
+    if(s[at]==='(') {
+      at++; out=sum();
+      if(s[at++]!==')') throw Error();
+    } else {
+      const match=s.slice(at).match(/^(?:(\d+(?:[.,]\d+)?)\*?)?([a-z])²/);
+      if(!match) throw Error();
+      at+=match[0].length;out={[match[2]]:Number((match[1]||'1').replace(',','.'))};
+    }
+    for(const k in out)out[k]*=sign;
+    return out;
+  }
+  function sum(){
+    const out=atom();
+    while(s[at]==='+'||s[at]==='-'){
+      const sign=s[at++]==='-'?-1:1, next=atom();
+      for(const k in next) out[k]=(out[k]||0)+sign*next[k];
+    }
+    return out;
+  }
+  const value=sum(); if(at!==s.length) throw Error();
+  return value;
+}
+function equationSides(text) {
+  const parts=text.split('=');if(parts.length!==2) throw Error();
+  return parts.map(parsedSide);
+}
+function terms(poly) {return Object.keys(poly).filter(k=>Math.abs(poly[k])>1e-8);}
+function equationsMatch(value,field){
+  try{
+    const sides=equationSides(value), ref=equationSides(field.target);
+    const difference=([a,b])=>{
+      const result={...a};
+      for(const k in b)result[k]=(result[k]||0)-b[k];
+      return result;
+    };
+    const got=difference(sides), expect=difference(ref);
+    const keys=terms(expect), other=terms(got), scale=got[keys[0]]/expect[keys[0]];
+    if(!Number.isFinite(scale)||!scale||keys.length!==other.length || !keys.every(k=>Math.abs(got[k]-scale*expect[k])<1e-8)) return false;
+    if(field.isolated){
+      if(!sides.some(poly=>terms(poly).length===1 && poly[field.isolated]===1))return false;
+      const opposite=sides.find(poly=>!(terms(poly).length===1 && poly[field.isolated]===1));
+      if(!opposite || Math.abs(opposite[field.isolated]||0)>1e-8)return false;
+    }
+    if(field.sumForm && !(sides.some(p=>terms(p).length===1)&&sides.some(p=>terms(p).length===2)&&
+      sides.every(p=>terms(p).every(k=>p[k]===1))))return false;
+    return true;
+  }catch{return false;}
+}
+function evaluate(field,input){
+  const val=trim(input);
+  let ok=false, message='';
+  if(field.kind==='number'){
+    const parsed=asNumber(val,field.unit), unit=field.unit.toLowerCase();
+    if(!parsed) message='Gib eine Zahl mit Dezimalkomma oder als Bruch ein. Du kannst die Einheit dazuschreiben.';
+    else if(UNITS[parsed.u][1]!==UNITS[unit][1]) message='Prüfe die Einheit. Hier wird '+(UNITS[unit][1]===2?'eine Fläche in Quadrateinheiten':'eine Länge')+' gesucht.';
+    else if(field.onlyUnit && parsed.u!==unit)message='Trage den Wert hier in '+field.unit+' ein.';
+    else{
+      const answer=parsed.n*UNITS[parsed.u][0]/UNITS[unit][0];
+      const factor=10**field.decimals;
+      ok=field.decimals===null ? Math.abs(answer-field.target)<1e-7 :
+        Math.round((answer+1e-10)*factor)===Math.round((field.target+1e-10)*factor);
+      if(UNITS[unit][1]===1 && Math.abs(answer-field.target**2)<1e-6){
+        message='Dein Wert passt zum Quadrat der gesuchten Länge. Welche Rechenoperation führt von der Fläche zur Seitenlänge?';
+      }else if(UNITS[unit][1]===2 && answer>=0 && Math.abs(answer**2-field.target)<1e-6){
+        message='Hier ist die Fläche gefragt. Prüfe, ob du schon die Wurzel gezogen hast.';
+      }else{
+        message=UNITS[unit][1]===1?'Prüfe, welche Seite die Hypotenuse ist, und rechne mit derselben Längeneinheit.':
+          'Ordne die Flächen den Seiten zu und prüfe deine Rechnung mit den Quadraten.';
+        if(field.decimals!==null)message+=' Runde erst am Ende.';
+      }
+    }
+  } else if(field.kind==='pair') {
+    const letters=val.toLowerCase().replace(/\bund\b|\bund(?=[a-z]\b)|[\s,&+;/]/g,'').split('').sort().join('');
+    ok=letters===field.target.split(',').sort().join('');
+    message='Prüfe, welche zwei Seiten den markierten rechten Winkel bilden.';
+  } else if(field.kind==='letter'){
+    ok=val.toLowerCase()===field.target;
+    message='Suche die Seite gegenüber der Markierung für den rechten Winkel.';
+  } else if(field.kind==='choice'){
+    ok=val===field.target;
+    message='Vergleiche deine Auswahl noch einmal mit der Skizze oder deiner Rechnung.';
+  } else if(field.kind==='equation'){
+    ok=equationsMatch(val,field);
+    message=field.isolated?'Prüfe die Seiten und stelle n² allein auf eine Seite.':
+      field.sumForm?'Schreibe die beiden Kathetenquadrate als Summe und das Hypotenusenquadrat allein.':
+      'Prüfe die Hypotenuse und verwende Seitenquadrate auf beiden Seiten des Gleichheitszeichens.';
+  }
+  return {ok,message:ok?'Richtig · automatisch geprüft.':message};
+}
+function checkTask(q,r) {
+  let newWrong=false, changed=false;
+  q.fields.forEach((f,i)=>{
+    const value=r.values[i];
+    if(!trim(value) || r.checked[i]===value) return;
+    if(!evaluate(f,value).ok) newWrong=true;
+    r.checked[i]=value; changed=true;
+  });
+  if(changed) r.checks++;
+  if(newWrong)r.errors++;
+  if(changed&&r.hints.includes(3)&&q.fields.every((_,i)=>fieldStatus(q,r,i)==='right')) r.assisted=true;
+  return {changed,newWrong};
+}
+function validateWork(raw){
+  if(!raw || raw.lesson!==LESSON.id || raw.version!==LESSON.version || typeof raw.workId!=='string' || !raw.workId || typeof raw.name!=='string' || typeof raw.group!=='string' || !raw.responses || typeof raw.responses!=='object' || Array.isArray(raw.responses)) throw Error('Format oder Thema passt nicht zu dieser Lerntheke.');
+  const cleaned=newWork();
+  cleaned.workId=raw.workId.slice(0,120); cleaned.name=raw.name.slice(0,100); cleaned.group=raw.group.slice(0,60);
+  if(Number.isFinite(Date.parse(raw.created))) cleaned.created=raw.created;
+  if(Object.hasOwn(byId,raw.active)) cleaned.active=raw.active;
+  for(const [key,val] of Object.entries(raw.choices||{})){
+    if(Object.hasOwn(byId,val)&&String(byId[val].station)===key)cleaned.choices[key]=val;
+  }
+  for(const q of TASKS){
+    const src=raw.responses[q.id];if(!src) continue;
+    if(!Array.isArray(src.values)||src.values.length!==q.fields.length||!Array.isArray(src.checked)||
+      src.checked.length!==q.fields.length||!src.values.every(v=>typeof v==='string'&&v.length<=250)||
+      !src.checked.every(v=>v===null||(typeof v==='string'&&v.length<=250))||
+      !Array.isArray(src.hints)||!src.hints.every(n=>[1,2,3].includes(n))||
+      !Number.isSafeInteger(src.errors)||src.errors<0||!Number.isSafeInteger(src.checks)||src.checks<0||
+      typeof src.note!=='string'||src.note.length>6000||typeof src.book!=='boolean')throw Error('Aufgabendaten sind unvollständig.');
+    cleaned.responses[q.id]={values:src.values.slice(),checked:src.checked.slice(),
+      errors:src.errors,hints:[...new Set(src.hints.filter(n=>n<=src.errors))],note:src.note,book:src.book,assisted:!!src.assisted,checks:src.checks};
+  }
+  return cleaned;
+}
+
+/* Arbeitsbericht, kompakte Abgabe und Klartext-Export mit maschinenlesbarem Anhang.
+   Die Originaleingaben bleiben erhalten. Die Lehrkraft kann die identischen
+   Antwortregeln beim Öffnen einer Abgabe erneut anwenden. */
+const badge=(status,label=STATUS[status])=>'<span class="status '+status+'">'+esc(label)+'</span>';
+const levelName=q=>q.level==='B'?'Blau · Basis':'Lila · Plus';
+const area = (value)=>'<span class="verbatim">'+esc(value)+'</span>';
+function formatSolution(q){
+  return '<p>'+esc(q.work)+'</p>'+(q.modelFig?'<div class="model-fig">'+diagram(q.modelFig)+'</div>':'');
+}
+function shownWork(q,r){return r.hints.includes(3)||statusOf(q,r)==='done';}
+function hintSummary(r){
+  const used=r.hints.length?'Geöffnete Tipps '+r.hints.slice().sort().join(', '):'Keine Tipps geöffnet';
+  return used+' · '+r.errors+' geprüfte Fehlversuch'+(r.errors===1?'':'e')+
+    (r.assisted?' · nach geöffneter Musterlösung richtig geprüft':'');
+}
+function reportCard(q,state,compact=false){
+  const r=dataFor(q,state), status=statusOf(q,r);
+  const title='<header><h3>'+q.id+' · '+esc(q.title)+'</h3>'+badge(status)+'</header>';
+  if(compact && status==='empty')return '';
+  const fig=compact?'':'<div class="report-figure"><div class="figure">'+diagram(q.fig)+'</div></div>';
+  const fields=q.fields.map((f,i)=>{
+    const s=fieldStatus(q,r,i),help=s==='wrong'?' · '+evaluate(f,r.values[i]).message:'';
+    return '<div><dt>'+esc(f.label)+(f.unit?' ('+esc(f.unit)+')':'')+' — </dt><dd>'+
+      (trim(r.values[i])?area(r.values[i])+' · ':'')+esc(STATUS[s]+help)+'</dd></div>';
+  }).join('');
+  const note=q.note?'<p><strong>'+esc(q.note)+' · offen zu beurteilen</strong><br>'+
+    (trim(r.note)?area(r.note):'Noch offen.')+'</p>':'';
+  const book=q.book?'<p><strong>Heftauftrag</strong> · '+(r.book?'Bearbeitung selbst bestätigt.':'Bestätigung offen.')+'</p>':'';
+  const solution=!compact&&shownWork(q,r)?'<h4>Musterweg zum Vergleich</h4>'+formatSolution(q):'';
+  return '<section class="report-item'+(r.note.length>900?' long-entry':'')+'">'+title+fig+
+    '<p class="lead">'+esc(q.prompt)+'</p>'+(q.given?'<p class="small">'+esc(q.given)+'</p>':'')+
+    '<dl>'+fields+'</dl>'+note+book+
+    (status!=='empty'?'<p class="small">'+esc(hintSummary(r))+'</p>':'')+solution+'</section>';
+}
+function reportBody(state,compact=false){
+  const t=tally(state), labels=[];
+  for(const task of TASKS)if(statusOf(task,dataFor(task,state))==='empty')labels.push(task.id);
+  let html='<div class="summary-strip"><span><strong>'+t.stations+' / 6</strong> Stationen bearbeitet</span><span><strong>'+t.done+' / '+TASKS.length+'</strong> Aufgaben bearbeitet</span></div>';
+  if(!compact)html+='<section class="merk"><strong>Merksatz für dein Heft</strong><p>Die beiden Katheten bilden den rechten Winkel. Ist c die gegenüberliegende Hypotenuse, gilt a² + b² = c². Für eine fehlende Kathete gilt zum Beispiel a² = c² − b². Ziehe bei einer gesuchten Seitenlänge zuletzt die Quadratwurzel.</p></section>';
+  for(let i=1;i<=LESSON.stations.length;i++){
+    const rows=TASKS.filter(q=>q.station===i).map(q=>reportCard(q,state,compact)).join('');
+    if(rows)html+='<h2 style="margin-top:16px">Station '+i+' · '+esc(LESSON.stations[i-1][0])+'</h2>'+rows;
+  }
+  if(compact && labels.length)html+='<div class="merk"><strong>Offene Wahlaufgaben</strong><p>'+labels.join(', ')+'</p></div>';
+  return html;
+}
+function identityFields(){
+  return '<div class="identity"><div><label for="learner-name">Dein Name oder Kürzel</label><input id="learner-name" type="text" maxlength="100" placeholder="z. B. Sam K." value="'+esc(stateNow.name)+'" autocomplete="off"></div>'+
+    '<div><label for="learner-group">Klasse (freiwillig)</label><input id="learner-group" type="text" maxlength="60" placeholder="z. B. 9b" value="'+esc(stateNow.group)+'" autocomplete="off"></div></div>';
+}
+let reportKind='learner';
+function renderReport(){
+  const compact=reportKind==='submission';
+  $('report').innerHTML='<div class="panel report-top"><div class="subheading">Lerntheke · Satz des Pythagoras</div><h1>Meine Ergebnisse</h1>'+
+    '<p>Dein Lernbericht enthält Aufgaben, eigene Antworten und die bisher erarbeiteten Musterwege. Die kompakte Abgabe fasst deinen Arbeitsstand für die Lehrkraft zusammen.</p>'+
+    identityFields()+'<div class="switcher" role="group" aria-label="Berichtsansicht"><button data-report="learner" aria-pressed="'+(!compact)+'">Mein Lernbericht</button><button data-report="submission" aria-pressed="'+compact+'">Kompakte Abgabe</button></div>'+
+    '<div class="row report-tools"><button class="primary" data-act="txt">TXT für Moodle speichern</button><button data-act="print">Drucken / Als PDF sichern</button></div>'+
+    '<p class="small">Öffne danach die Aufgabe in LOGINEO Moodle, lade deine TXT-Datei hoch und bestätige dort die Abgabe.</p>'+
+    '<div role="status" id="report-msg" class="message"></div>'+
+    '<details><summary>Arbeitsstand laden oder neu beginnen</summary><p class="small">Auf einem geteilten iPad kannst du zuerst deine TXT sichern und anschließend einen neuen Arbeitsstand beginnen.</p>'+
+    '<div class="row" style="margin-top:8px"><label class="file-btn">Eigene TXT laden<input type="file" id="restore-file" accept=".txt,text/plain"></label><button data-act="reset">Neu beginnen</button></div></details>'+
+    '</div><div id="report-content">'+reportBody(stateNow,compact)+'</div>';
+}
+function makeSubmission(state,now=new Date()){
+  return {format:'pythagoras-uebung-abgabe',version:1,exportedAt:now.toISOString(),state};
+}
+function txtOf(pack){
+  const s=pack.state,t=tally(s), lines=['Mathematik 9 · '+LESSON.title,'Lerntheke — Übungsabgabe',
+    'Name oder Kürzel: '+s.name,'Klasse: '+(s.group||'—'),'Datum: '+dateDE(pack.exportedAt),
+    'Bearbeitet: '+t.stations+' von 6 Stationen, '+t.done+' von '+TASKS.length+' Aufgaben.',
+    'Eine freie Begründung wird im Wortlaut dokumentiert. Heftaufträge sind als selbst bestätigt oder offen gekennzeichnet.',''];
+  for(const q of TASKS){
+    const r=dataFor(q,s),st=statusOf(q,r);
+    lines.push(q.id+' · '+q.title+' ('+levelName(q)+') — '+STATUS[st]);
+    if(st==='empty')continue;
+    lines.push('Auftrag: '+q.prompt);
+    q.fields.forEach((f,i)=>lines.push(f.label+(f.unit?' ['+f.unit+']':'')+': '+(trim(r.values[i])?r.values[i]:'—')+' | '+STATUS[fieldStatus(q,r,i)]));
+    if(q.note) lines.push('Begründung (offener Beitrag): '+(trim(r.note)?r.note:'—'));
+    if(q.book) lines.push('Heftauftrag: '+(r.book?'selbst bestätigt':'offen'));
+    lines.push(hintSummary(r),'');
+  }
+  return lines.join('\n')+MARKER+JSON.stringify(pack,null,2)+'\n';
+}
+function parseSubmission(text){
+  const str=String(text).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const at=str.lastIndexOf(MARKER);
+  if(at<0) throw Error('Keine TXT-Abgabe dieser Pythagoras-Lerntheke.');
+  const pack=JSON.parse(str.slice(at+MARKER.length));
+  if(pack.format!=='pythagoras-uebung-abgabe'||pack.version!==1||!Number.isFinite(Date.parse(pack.exportedAt)))throw Error('Abgabeformat oder Datum ist ungültig.');
+  return {...pack,state:validateWork(pack.state)};
+}
+function downloadFile(content,filename,type){
+  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function downloadSubmission(){
+  if(!trim(stateNow.name)){
+    $('report-msg').textContent='Trage vor dem Speichern deinen Namen oder dein Kürzel ein. So lässt sich deine Abgabe zuordnen.';
+    $('learner-name').focus();return;
+  }
+  const now=new Date(), filename=makeSlug(stateNow.name)+'_Pythagoras_Uebung_'+localDate(now)+'.txt';
+  downloadFile(txtOf(makeSubmission(stateNow,now)),filename,'text/plain;charset=utf-8');
+  $('report-msg').textContent='Deine TXT heißt '+filename+'. Lade diese Datei in der Moodle-Aufgabe hoch.';
+}
+async function loadOwn(file){
+  if(!file)return;
+  try{
+    if(file.size>3000000)throw Error('Die Datei ist zu groß für eine einzelne Abgabe.');
+    const pack=parseSubmission(new TextDecoder().decode(await file.arrayBuffer()));
+    if((tally().started||trim(stateNow.name)) && !confirm('Den aktuellen Arbeitsstand auf diesem Gerät durch die ausgewählte TXT ersetzen?'))return;
+    stateNow=pack.state;persist();showView('learn');say('Arbeitsstand von '+stateNow.name+' geladen.');
+  }catch(e){$('report-msg').textContent='Laden fehlgeschlagen. '+e.message;}
+}
+function learnerPaper(compact){
+  return '<p class="subheading">Mathematik · Klasse 9</p><h1>'+esc(LESSON.title)+'</h1><p><strong>'+
+    (compact?'Kompakte Übungsabgabe':'Mein Lernbericht')+'</strong> · '+esc(trim(stateNow.name)||'Name offen')+
+    (stateNow.group?' · '+esc(stateNow.group):'')+' · '+esc(dateDE(new Date()))+'</p>'+reportBody(stateNow,compact);
+}
+
+/* Lokale Lehrkraftansicht für die TXT-Dateien dieser Lerntheke und für Moodle-ZIPs.
+   Importierte Abgaben und Bewertungsnotizen bleiben in dieser geöffneten Sitzung. */
+const classRecords=new Map();
+let selectedRecord='', classTab='people', logLines=[], filesBusy=false;
+const recordKey=p=>JSON.stringify([p.state.workId,trim(p.state.name).toLocaleLowerCase('de'),trim(p.state.group).toLocaleLowerCase('de')]);
+function getPeople(){
+  return [...classRecords.values()].sort((a,b)=>a.pack.state.name.localeCompare(b.pack.state.name,'de') ||
+    a.pack.exportedAt.localeCompare(b.pack.exportedAt));
+}
+function registerPack(pack,source){
+  if(!trim(pack.state.name))throw Error('Name oder Kürzel fehlt.');
+  const key=recordKey(pack),existing=classRecords.get(key);
+  if(existing && Date.parse(existing.pack.exportedAt)>=Date.parse(pack.exportedAt))return 'übersprungen (gleicher oder älterer Stand)';
+  classRecords.set(key,{pack,source,note:existing?.note||'',rating:existing?.rating||''});
+  return existing?'durch neueren Stand ersetzt':'eingelesen';
+}
+async function importClass(files){
+  if(filesBusy||!files.length)return;
+  filesBusy=true;logLines=[];renderTeacher();
+  const messages=[];let count=0;
+  function add(bytes,source){
+    try{
+      if(bytes.length>3000000)throw Error('TXT-Datei zu groß.');
+      const result=registerPack(parseSubmission(new TextDecoder().decode(bytes)),source);
+      if(!result.startsWith('übersprungen'))count++;
+      messages.push(source+' — '+result+'.');
+    }catch(e){messages.push(source+' — '+e.message);}
+  }
+  for(const file of files){
+    try{
+      if(file.size>75*1024*1024)throw Error('Datei ist größer als 75 MB.');
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      if(/\.zip$/i.test(file.name)){
+        let size=0, matched=0;
+        const contents=fflate.unzipSync(bytes,{filter(entry){
+          if(!/\.txt$/i.test(entry.name) || /(^|\/)(__MACOSX|\._[^/]*)(\/|$)/.test(entry.name))return false;
+          matched++;
+          if(entry.originalSize>3000000){messages.push(entry.name+' — TXT-Datei zu groß.');return false;}
+          size+=entry.originalSize;
+          if(size>50*1024*1024||matched>2500)throw Error('Das Archiv enthält zu viele oder zu große TXT-Dateien.');
+          return true;
+        }});
+        for(const [path,data] of Object.entries(contents))add(data,file.name+' / '+path);
+        if(!matched)messages.push(file.name+' — Keine TXT-Datei im Archiv gefunden.');
+      }else if(/\.txt$/i.test(file.name))add(bytes,file.name);
+      else messages.push(file.name+' — Bitte eine TXT- oder ZIP-Datei auswählen.');
+    }catch(e){messages.push(file.name+' — '+e.message);}
+  }
+  logLines=[count+' neue oder aktualisierte Abgabe'+(count===1?'':'n')+'.',...messages];
+  filesBusy=false;renderTeacher();
+}
+function teacherOverview(print=false){
+  const people=getPeople();if(!people.length)return '<p>Noch keine Abgaben eingelesen.</p>';
+  const allRows=people.map((rec,index)=>{
+    const s=rec.pack.state,t=tally(s),used=TASKS.filter(q=>dataFor(q,s).hints.includes(3)).length;
+    const name=print?esc(s.name):'<button type="button" class="quiet" data-person="'+index+'">'+esc(s.name)+'</button>';
+    return '<tr><td>'+name+(s.group?'<br><span class="small">'+esc(s.group)+'</span>':'')+'</td><td>'+t.stations+' / 6</td><td>'+t.done+' / '+t.started+'</td><td>'+used+'</td><td>'+esc(dateDE(rec.pack.exportedAt))+'</td></tr>';
+  }).join('');
+  return '<div class="table-scroll"><table class="teacher-table"><thead><tr><th>Name / Klasse</th><th>Stationen</th><th>Aufgaben fertig / begonnen</th><th>Tipp 3 geöffnet¹</th><th>Abgabestand</th></tr></thead><tbody>'+allRows+
+    '</tbody></table></div><p class="small">¹ Anzahl der Aufgaben mit geöffnetem Musterweg. Jede Person wählt Aufgaben aus beiden Niveaus frei.</p>';
+}
+function perTask(){
+  const people=getPeople();if(!people.length)return '<p>Noch keine Abgaben eingelesen.</p>';
+  let html='<div class="table-scroll"><table class="teacher-table"><thead><tr><th>Aufgabe</th><th>Begonnen</th><th>Alle Eingaben richtig geprüft²</th><th>Tipp 3 geöffnet</th></tr></thead><tbody>';
+  for(const q of TASKS){
+    const rs=people.map(p=>dataFor(q,p.pack.state)),started=rs.filter(r=>statusOf(q,r)!=='empty').length;
+    html+='<tr><td>'+q.id+' · '+esc(q.title)+'</td><td>'+started+'</td><td>'+rs.filter(r=>q.fields.every((_,i)=>fieldStatus(q,r,i)==='right')).length+'</td><td>'+rs.filter(r=>r.hints.includes(3)).length+'</td></tr>';
+  }
+  return html+'</tbody></table></div><p class="small">² Gezählt werden die automatisch prüfbaren Felder. Heftaufträge und freie Begründungen sind in den Einzelabgaben gesondert ausgewiesen.</p>';
+}
+const ratingOptions=['','Noch Übungsbedarf','Teilweise sicher','Sicher'];
+function teacherDetail(rec,print=false){
+  const s=rec.pack.state;
+  let html='<div class="teacher-block"><h2>'+esc(s.name)+(s.group?' · '+esc(s.group):'')+'</h2>'+
+    '<p class="small">Übungsabgabe vom '+esc(dateDE(rec.pack.exportedAt))+'</p>'+
+    '<details'+(print?' open':'')+'><summary>Beurteilungskriterien</summary><p>Prüfe am gewählten Aufgabenweg, ob die Hypotenuse richtig erkannt, die Gleichung passend aufgestellt und mit passenden Einheiten gerechnet wurde. Bei 2L1 sollte die Begründung die Lage der Hypotenuse gegenüber dem rechten Winkel im betrachteten Teildreieck benennen.</p></details>';
+  if(print)html+='<p><strong>Lehrkrafturteil</strong> · '+esc(rec.rating||'offen')+'</p>'+
+    '<p class="assessment"><strong>Rückmeldung</strong><br>'+esc(rec.note||'—')+'</p>';
+  else html+='<label class="text-label" for="teacher-rate">Fachliches Urteil</label><select id="teacher-rate">'+
+    ratingOptions.map(v=>'<option value="'+esc(v)+'"'+(rec.rating===v?' selected':'')+'>'+esc(v||'Offen')+'</option>').join('')+
+    '</select><label class="text-label" style="margin-top:9px" for="teacher-feedback">Deine Rückmeldung</label><textarea id="teacher-feedback" maxlength="4000">'+esc(rec.note)+'</textarea><p class="small">Sichere deine Bewertung über die Druckansicht, bevor du diese Seite schließt.</p>';
+  return html+'</div>'+reportBody(s,true);
+}
+function classMain(print=false){
+  const rec=classRecords.get(selectedRecord);
+  if(rec)return teacherDetail(rec,print);
+  return '<section class="teacher-block"><h2>'+(classTab==='tasks'?'Aufgabenvergleich':'Klassenübersicht')+'</h2>'+
+    (classTab==='tasks'?perTask():teacherOverview(print))+'</section>';
+}
+function renderTeacher(){
+  const importing=filesBusy?'Dateien werden eingelesen …':'TXT oder Moodle-ZIP auswählen';
+  $('teacher').innerHTML='<div class="panel teacher-top"><div class="subheading">Mathematik · Lehrkraft</div><h1>Abgaben auswerten</h1>'+
+    '<p>Öffne die TXT-Dateien dieser Übungsseite oder die ZIP-Sammlung aus LOGINEO Moodle. Auch Abgaben in Unterordnern werden eingelesen.</p>'+
+    '<div class="row report-tools"><label class="file-btn primary">'+importing+'<input '+(filesBusy?'disabled ':'')+'id="class-files" type="file" multiple accept=".txt,.zip,text/plain,application/zip"></label>'+
+    '<button data-act="print">Drucken / Als PDF sichern</button></div><p class="small">Die Auswertung erfolgt auf diesem Gerät. Importierte Abgaben und Lehrkraftnotizen bleiben bis zum Schließen dieser Seite verfügbar.</p>'+
+    (logLines.length?'<p role="status" class="filemsg">'+esc(logLines[0])+'</p><details><summary>Importprotokoll</summary><ul>'+logLines.slice(1).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></details>':'')+'</div>'+
+    (selectedRecord?'<div class="back-line"><button data-act="to-class">← Zur Klassenübersicht</button></div>':
+    '<div class="switcher" role="group" aria-label="Ansicht wählen"><button data-class-tab="people" aria-pressed="'+(classTab==='people')+'">Nach Personen</button><button data-class-tab="tasks" aria-pressed="'+(classTab==='tasks')+'">Nach Aufgaben</button></div>')+classMain();
+}
+function teacherPaper(){
+  return '<p class="subheading">Mathematik 9 · Lehrkraft</p><h1>Pythagoras · Übungsauswertung</h1><p>Stand '+esc(dateDE(new Date()))+'</p>'+classMain(true);
+}
+
+/* Bedienung, Navigation und lokale Sicherung */
+let stateNow=newWork(),view='learn',storageWorks=true,damagedStorage=false,expandedHints=new Set();
+let savedTitle=document.title;
+function storageNotice(){
+  $('storage-note').hidden=(storageWorks&&!damagedStorage)||view==='teacher';
+  if(damagedStorage&&storageWorks)$('storage-note').textContent='Der gespeicherte Stand konnte nicht gelesen werden. Unter „Meine Ergebnisse“ kannst du deine letzte TXT laden.';
+  $('footer-status').textContent=view==='teacher'?'Lehrkraftansicht · Auswertung auf diesem Gerät':
+    (storageWorks?'Arbeitsstand wird auf diesem Gerät gespeichert.':'Arbeitsstand in dieser Sitzung · bitte TXT sichern.');
+}
+function persist(){
+  try{localStorage.setItem(STORE,JSON.stringify(stateNow));storageWorks=true;damagedStorage=false;}
+  catch{storageWorks=false;}
+  storageNotice();
+}
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(STORE);
+    if(raw){try{stateNow=validateWork(JSON.parse(raw));}catch{damagedStorage=true;}}
+    else{localStorage.setItem(STORE,JSON.stringify(stateNow));}
+  }catch{storageWorks=false;}
+  storageNotice();
+}
+function current(){return byId[stateNow.active];}
+function say(text){const el=$('action-message');if(el)el.textContent=text;}
+function switchTask(id,focus=false){
+  if(!Object.hasOwn(byId,id))return;
+  stateNow.active=id;stateNow.choices[byId[id].station]=id;expandedHints.clear();persist();renderLesson();
+  if(focus){
+    const block=$('workspace');
+    block.focus({preventScroll:true});
+    const y=block.getBoundingClientRect().top;
+    if(y<0||y>innerHeight*.65)block.scrollIntoView({block:'start'});
+  }
+}
+function selectStation(n){
+  const next=stateNow.choices[n]||TASKS.find(q=>q.station===n&&q.level===current().level)?.id||TASKS.find(q=>q.station===n).id;
+  switchTask(next,true);
+}
+function setLevel(level){const q=current();if(q.level!==level)switchTask(TASKS.find(x=>x.station===q.station&&x.level===level).id);}
+function drawProgress(){
+  const t=tally(),n=current().station;
+  $('progress').value=t.stations;
+  $('progress-text').textContent=t.stations+' von 6 Stationen bearbeitet';
+  $('mobile-progress').textContent=t.stations+' / 6 bearbeitet';
+  $('station-list').innerHTML=LESSON.stations.map(([name],i)=>{
+    const done=TASKS.some(q=>q.station===i+1&&statusOf(q,dataFor(q))==='done');
+    return '<button class="station-btn" data-station="'+(i+1)+'" aria-current="'+(n===i+1)+'"><span class="index">'+(i+1)+'</span>'+esc(name)+
+      (done?'<span class="tick" aria-label="bearbeitet">✓</span>':'')+'</button>';
+  }).join('');
+}
+function fieldInput(f,i,r){
+  const id='answer-'+i,value=r.values[i], attrs=' id="'+id+'" data-answer="'+i+'" aria-describedby="hint-'+i+'"';
+  let input;
+  if(f.kind==='choice'){
+    input='<select'+attrs+'><option value="">Bitte auswählen …</option>'+f.options.map(x=>'<option value="'+esc(x)+'"'+(value===x?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+  } else{
+    const placeholder={letter:'Ein Buchstabe',pair:'Zwei Buchstaben',equation:'Gleichung eingeben',number:'Dein Ergebnis'}[f.kind];
+    input='<div class="inputrow"><input type="text" maxlength="160"'+attrs+(f.unit?' class="has-unit"':'')+' placeholder="'+placeholder+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(value)+'">'+
+      (f.unit?'<span class="unit" aria-hidden="true">'+esc(f.unit)+'</span>':'')+
+      (f.kind==='equation'?'<button type="button" class="quiet" style="margin-left:4px" data-square="'+i+'" aria-label="Hoch zwei in die Gleichung einfügen">²</button>':'')+'</div>';
+  }
+  return '<div class="field"><label for="'+id+'">'+esc(f.label)+(f.unit?'<span class="sr"> in '+esc(f.unit)+'</span>':'')+'</label>'+input+'<p class="field-hint" id="hint-'+i+'"></p></div>';
+}
+function initialHint(f){
+  return f.kind==='equation'?'Du kannst ² oder ^2 schreiben.':f.kind==='pair'?'Die Reihenfolge ist frei.':'';
+}
+function renderTask(){
+  const q=current(),r=dataFor(q);
+  $('task-card').className='card'+(q.level==='L'?' is-lila':'');
+  $('task-card').innerHTML='<div class="card-heading"><div class="task-line"><span class="task-code">Aufgabe '+q.id+' · '+levelName(q)+'</span><span id="task-status"></span></div>'+
+    '<h3>'+esc(q.title)+'</h3><p>'+esc(q.prompt)+'</p></div>'+
+    '<div class="card-body"><figure class="figbox"><div class="figure">'+diagram(q.fig)+'</div>'+
+    (!q.fig.startsWith('formel')&&!q.fig.startsWith('messwerte')?'<figcaption class="fig-cap">Skizze · nicht maßstabsgetreu</figcaption>':'')+
+    (q.given?'<div class="fig-extra">'+esc(q.given)+'</div>':'')+'</figure>'+
+    '<div class="fields">'+q.fields.map((f,i)=>fieldInput(f,i,r)).join('')+'</div>'+
+    (q.note?'<div class="field fieldnote"><label for="open-note">'+esc(q.note)+'</label><textarea id="open-note" maxlength="5000" placeholder="Ich erkenne die Hypotenuse daran, dass …">'+esc(r.note)+'</textarea><p class="field-hint" id="note-status"></p></div>':'')+
+    (q.book?'<label class="notebook fieldnote"><input id="book-check" type="checkbox"'+(r.book?' checked':'')+'><span>'+esc(q.book)+'</span></label>':'')+'</div>'+
+    '<div class="card-foot"><div class="task-actions"><button class="primary" data-act="check">Antwort prüfen</button><div class="row" id="hint-buttons"></div></div>'+
+    '<div id="action-message" class="message" aria-live="polite"></div><div id="hint-panel"></div></div>';
+  syncTask();
+}
+function syncTask(){
+  const q=current(),r=dataFor(q);
+  $('task-status').innerHTML=badge(statusOf(q,r));
+  q.fields.forEach((f,i)=>{
+    const s=fieldStatus(q,r,i), hint=$('hint-'+i);
+    hint.textContent=s==='empty'?initialHint(f):s==='dirty'?'Eingegeben · noch nicht geprüft.':
+      s==='right'?'Richtig · automatisch geprüft.':evaluate(f,r.values[i]).message;
+    hint.className='field-hint '+s;
+    const input=$('answer-'+i);input.setAttribute('aria-invalid',String(s==='wrong'));
+    if(f.unit){
+      const suffix=input.parentElement.querySelector('.unit');
+      suffix.hidden=/[a-zA-Z"″]/.test(r.values[i]);
+    }
+  });
+  if(q.note)$('note-status').textContent=trim(r.note)?'Im Wortlaut festgehalten · fachlicher Vergleich offen.':'Dein Satz wird im Wortlaut festgehalten.';
+  const available=[1,2,3].filter(n=>r.errors>=n);
+  $('hint-buttons').innerHTML=available.map(n=>'<button class="tipbtn" data-tip="'+n+'" aria-expanded="'+expandedHints.has(n)+'" aria-controls="hint-panel">'+(n===3?'Tipp 3 · Musterweg':'Tipp '+n)+'</button>').join('');
+  $('hint-panel').innerHTML=available.filter(n=>expandedHints.has(n)).map(n=>'<div class="tipbox'+(n===3?' solution':'')+'"><strong>'+
+    (n===3?'Tipp 3 · Lösung mit Rechenweg':'Tipp '+n)+'</strong>'+(n===3?formatSolution(q):esc(q.tips[n-1]))+'</div>').join('');
+  drawProgress();
+}
+function renderLesson(){
+  const q=current(),station=LESSON.stations[q.station-1];
+  $('current-station').textContent='Station '+q.station+' von '+LESSON.stations.length;
+  $('station-title').textContent=station[0];$('station-goal').textContent=station[1];
+  $('station-select').value=q.station;
+  document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===q.level)));
+  const siblings=TASKS.filter(x=>x.station===q.station&&x.level===q.level);
+  $('item-tabs').innerHTML=siblings.length>1?siblings.map((x,i)=>'<button data-task="'+x.id+'" aria-pressed="'+(x.id===q.id)+'">Aufgabe '+(i+1)+' · '+x.id+'</button>').join(''):'';
+  $('next-station').textContent=q.station===6?'Zu meinen Ergebnissen →':'Nächste Station →';
+  $('nav-caption').textContent=siblings.length>1?siblings.length+' Aufgaben auf diesem Niveau · freie Wahl':'Blau und Lila stehen dir an jeder Station offen.';
+  renderTask();
+}
+function showView(which,updateHash=true){
+  view=which;
+  for(const name of ['learn','report','teacher'])$(name).hidden=name!==view;
+  $('home-btn').hidden=view==='learn';$('results-btn').hidden=view!=='learn';
+  $('teacher-btn').hidden=view==='teacher';storageNotice();
+  if(which==='report')renderReport();else if(which==='teacher')renderTeacher();else renderLesson();
+  if(updateHash){
+    const hash=which==='learn'?'#lerntheke':which==='report'?'#ergebnisse':'#auswertung';
+    if(location.hash!==hash)location.hash=hash;
+  }
+  window.scrollTo(0,0);
+}
+function fromHash(){return location.hash==='#auswertung'?'teacher':location.hash==='#ergebnisse'?'report':'learn';}
+function handleCheck(){
+  const q=current(),r=editData(q), {changed,newWrong}=checkTask(q,r);
+  persist();syncTask();
+  const states=q.fields.map((_,i)=>fieldStatus(q,r,i)),empty=states.filter(x=>x==='empty').length;
+  if(states.every(x=>x==='empty'))say('Deine Felder sind noch offen. Trage zuerst eine Antwort ein.');
+  else if(states.includes('wrong')){
+    const next=newWrong?Math.min(r.errors,3):0;
+    say((!changed?'Dieser Stand wurde schon geprüft. Ändere einen Eintrag für einen neuen Versuch. ':'Schau dir den Hinweis unter deinem Eintrag an. ')+
+      (newWrong && r.errors<=3?'Tipp '+next+(next===3?' mit vollständigem Musterweg':'')+' ist jetzt verfügbar. ':'')+
+      (empty?'Offene Felder zählen nicht als Fehlversuch.':''));
+  }else if(empty)say('Die geprüften Einträge stimmen. '+(empty===1?'Ein Feld ist noch offen.':empty+' Felder sind noch offen.'));
+  else if(q.book&&!r.book)say('Deine Eingaben stimmen. Bestätige den Heftauftrag, sobald du ihn erledigt hast.');
+  else if(q.note&&!trim(r.note))say('Die Gleichung stimmt. Ergänze jetzt deine eigene Begründung.');
+  else say('Deine geprüften Eingaben stimmen. Den Musterweg findest du unter „Meine Ergebnisse“.');
+}
+function toggleTip(n){
+  const q=current(),r=editData(q);
+  if(n<1||n>3||n>r.errors)return;
+  if(expandedHints.has(n))expandedHints.delete(n);
+  else{expandedHints.add(n);if(!r.hints.includes(n))r.hints.push(n);}
+  persist();syncTask();
+  document.querySelector('[data-tip="'+n+'"]')?.focus({preventScroll:true});
+}
+function writeAnswer(i,value){
+  const q=current(),r=editData(q);
+  if(r.values[i]===value)return;
+  r.values[i]=value;persist();say('');syncTask();
+}
+function addSquare(i){
+  const input=$('answer-'+i);if(!input)return;
+  const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+  if(input.value.length<160){input.setRangeText('²',start,end,'end');writeAnswer(i,input.value);}
+  input.focus();
+}
+function printPrep(){
+  $('paper').innerHTML=view==='teacher'?teacherPaper():learnerPaper(view==='report'&&reportKind==='submission');
+  document.title=view==='teacher'?'Pythagoras_Uebung_Auswertung':makeSlug(stateNow.name)+'_Pythagoras_Uebung_'+(view==='report'&&reportKind==='submission'?'Abgabe':'Lernbericht');
+}
+function doPrint(){printPrep();window.print();}
+window.addEventListener('beforeprint',printPrep);
+window.addEventListener('afterprint',()=>{document.title=savedTitle;});
+window.addEventListener('hashchange',()=>{if(fromHash()!==view)showView(fromHash(),false);});
+document.addEventListener('click',event=>{
+  const btn=event.target.closest('button');
+  if(!btn)return;
+  if(btn.id==='results-btn'){reportKind='learner';showView('report');return;}
+  if(btn.id==='home-btn'){showView('learn');return;}
+  if(btn.id==='teacher-btn'){showView('teacher');return;}
+  if(btn.id==='next-station'){if(current().station===6){reportKind='learner';showView('report');}else selectStation(current().station+1);return;}
+  const d=btn.dataset;
+  if(d.station){selectStation(Number(d.station));return;}
+  if(d.task){switchTask(d.task);return;}
+  if(d.level){setLevel(d.level);return;}
+  if(d.square!==undefined){addSquare(Number(d.square));return;}
+  if(d.tip){toggleTip(Number(d.tip));return;}
+  if(d.report){reportKind=d.report;renderReport();return;}
+  if(d.classTab){classTab=d.classTab;selectedRecord='';renderTeacher();return;}
+  if(d.person!==undefined){selectedRecord=recordKey(getPeople()[Number(d.person)].pack);renderTeacher();window.scrollTo(0,0);return;}
+  if(d.act==='to-class'){selectedRecord='';classTab='people';renderTeacher();}
+  if(d.act==='print')doPrint();
+  if(d.act==='check')handleCheck();
+  if(d.act==='txt')downloadSubmission();
+  if(d.act==='reset'&&confirm('Neuen Arbeitsstand beginnen? Deine bisherigen Eingaben auf diesem Gerät werden ersetzt. Eine gespeicherte TXT bleibt erhalten.')){
+    stateNow=newWork();expandedHints.clear();persist();showView('learn');
+  }
+});
+function updateValue(el){
+  if(el.dataset.answer!==undefined){writeAnswer(Number(el.dataset.answer),el.value);return;}
+  if(el.id==='open-note'){editData(current()).note=el.value;persist();say('');syncTask();}
+  if(el.id==='learner-name'||el.id==='learner-group'){
+    stateNow[el.id==='learner-name'?'name':'group']=el.value;persist();
+    if($('report-msg'))$('report-msg').textContent='';
+  }
+  if(el.id==='teacher-feedback'&&classRecords.has(selectedRecord))classRecords.get(selectedRecord).note=el.value;
+}
+document.addEventListener('input',e=>updateValue(e.target));
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.answer!==undefined)updateValue(el);
+  else if(el.id==='book-check'){editData(current()).book=el.checked;persist();say('');syncTask();}
+  else if(el.id==='station-select')selectStation(Number(el.value));
+  else if(el.id==='restore-file'){const file=el.files[0];el.value='';loadOwn(file);}
+  else if(el.id==='class-files'){const files=[...el.files];el.value='';importClass(files);}
+  else if(el.id==='teacher-rate'&&classRecords.has(selectedRecord))classRecords.get(selectedRecord).rating=el.value;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('input[data-answer]')){e.preventDefault();handleCheck();}
+});
+$('hero-diagram').innerHTML=heroArt();
+$('station-select').innerHTML=LESSON.stations.map(([name],i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(name)+'</option>').join('');
+loadLocal();showView(fromHash(),false);
+
+</script>
+</body></html>
