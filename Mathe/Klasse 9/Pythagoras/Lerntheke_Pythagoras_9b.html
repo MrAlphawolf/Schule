@@ -265,6 +265,90 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
       .farbschalter { display: none !important; }
       html, body { background: white; color: #172f46; }
     }
+/* Gleicher Kontrast für Rückmeldungen, Tipps und Nachschlageteil. */
+.theory-tools{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px;
+  padding:0 clamp(16px,2.4vw,24px) 14px;
+}
+#theory-toggle{
+  display:inline-flex; align-items:center; gap:9px; font-size:.94rem;
+  color:var(--blue); background:var(--blue-soft); border-color:var(--blue);
+  scroll-margin-top:12px;
+}
+#theory-toggle span{font-size:1.15em;line-height:1;transform:translateY(-2px)}
+#theory-toggle[aria-expanded=true] span{transform:rotate(180deg)}
+.theory-panel{
+  margin:0 clamp(16px,2.4vw,24px) 18px; padding:16px;
+  background:#f3f7fa; border:1px solid var(--line); border-radius:12px;
+  border-left:4px solid var(--blue);
+}
+.theory-panel h4{font-size:1.16rem;margin:5px 0 10px}
+.theory-panel .rule{
+  background:var(--blue-soft);color:var(--navy);font-size:1.05rem;
+  padding:9px 13px;border-radius:7px;font-weight:650;margin:12px 0;
+}
+.theory-example{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px}
+.theory-example .figure{flex:1 1 235px;max-width:335px;min-height:0}
+.theory-example>div:last-child{flex:1.5 1 235px}
+.theory-example ol{padding-left:22px;margin:6px 0 0}
+.theory-example li{margin-top:5px;padding-left:4px}
+.theory-example li::marker{font-weight:bold;color:var(--blue)}
+#close-theory{margin-top:14px}
+.solid{fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.solid-base{fill:#13b598;fill-opacity:.13}
+.solid-plane{fill:#e58b39;fill-opacity:.14}
+.solid-line,.solid-hidden{stroke:#2c526b}
+.solid-hidden{stroke-dasharray:4 5;opacity:.76}
+.base-line{stroke:#006c63;stroke-dasharray:8 5;stroke-width:3}
+.space-line{stroke:#a0460a;stroke-width:3.2}
+.box-label{
+  font:600 16px Arial,sans-serif;fill:#162f43;stroke:#f5f9fb;stroke-width:4;
+  paint-order:stroke;
+}
+.base-letter,.space-letter{font:bold italic 21px Georgia,serif}
+.base-letter{fill:#00675c}.space-letter{fill:#a0460a}
+.solid-key{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:8px;font-size:.86rem}
+.solid-key span{display:inline-flex;align-items:center;gap:6px}
+.solid-key span::before{content:'';width:24px;border-top:3px dashed #006c63}
+.solid-key span+span::before{border-top:3px solid #a0460a}
+@media screen and (min-width:851px) and (max-width:980px){
+  .card-body.has-solid{grid-template-columns:1fr}
+  .has-solid .figbox{width:min(100%,410px);margin:auto}
+}
+@media screen and (max-width:600px){
+  .has-solid .drawing{max-height:236px}
+  .theory-panel{padding:12px}
+  .theory-example .figure{max-width:100%}
+}
+@media screen {
+  html[data-farbschema=dunkel] .card-foot{background:#122432}
+  html[data-farbschema=dunkel] :is(.message,.criteria,.manual-note,.tipbox,.theory-panel){
+    color:#edf6ff;background:#213a4d;border-left-color:#8fcaff;
+  }
+  html[data-farbschema=dunkel] .tipbox.solution{
+    background:#382d48;color:#fbf4ff;border-left-color:#d5b3ff;
+  }
+  html[data-farbschema=dunkel] .notice{background:#402f1d;color:#ffe1b3;border-color:#ad895b}
+  html[data-farbschema=dunkel] .status{color:#e1effc;background:#253d50;border-color:#738ca1}
+  html[data-farbschema=dunkel] .status.wrong{background:#472e1c;color:#ffd9ac;border-color:#b8804b}
+  html[data-farbschema=dunkel] :is(.status.right,.status.done){background:#173f34;color:#b9f4d8;border-color:#579d83}
+  html[data-farbschema=dunkel] :is(input,textarea)::placeholder{color:#bbcddb;opacity:1}
+  html[data-farbschema=dunkel] :is(.field-hint,.fig-cap,.small,.task-code,.lesson-head p){opacity:1}
+  html[data-farbschema=dunkel] .figure{
+    background-color:#102231;border-color:#4e687b;
+    background-image:linear-gradient(#1b3548 1px,transparent 1px),linear-gradient(90deg,#1b3548 1px,transparent 1px);
+  }
+  html[data-farbschema=dunkel] :is(.triangle,.solid-line,.solid-hidden){stroke:#b0d1ea}
+  html[data-farbschema=dunkel] .triangle{fill:#1e394f}
+  html[data-farbschema=dunkel] .angle{stroke:#84ded5}
+  html[data-farbschema=dunkel] :is(.svg-label,.box-label){fill:#edf6ff;stroke:#102231}
+  html[data-farbschema=dunkel] .base-line{stroke:#6be4cd}
+  html[data-farbschema=dunkel] .space-line{stroke:#ffb26d}
+  html[data-farbschema=dunkel] .base-letter{fill:#6be4cd}
+  html[data-farbschema=dunkel] .space-letter{fill:#ffb26d}
+  html[data-farbschema=dunkel] .solid-key span::before{border-color:#6be4cd}
+  html[data-farbschema=dunkel] .solid-key span+span::before{border-color:#ffb26d}
+}
 </style>
 <script>    /* Farbschema für die Lernseiten von Herrn Wolf. Derselbe Schlüssel verbindet
        Startseite und Lernseiten auf derselben Webadresse. Früh im Kopf ausführen,
@@ -392,7 +476,7 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
   <header class="hero"><div class="hero-text"><div class="kicker">Mathematik · Klasse 9b · Lerntheke</div><h1>Der Satz des Pythagoras</h1><p>Wähle mindestens vier Stationen. Wähle dort Blau oder Lila und öffne einen Aufgabenreiter. Rechne in deinem Heft und trage deine eigenen Antworten ein.</p></div><div class="hero-panel" id="hero-diagram"></div></header>
   <nav class="phasebar" aria-label="Selbsteinschätzung"><button data-go="before">Einschätzung vorher</button><button data-go="after">Einschätzung nachher</button></nav><div class="layout"><aside class="rail" aria-label="Stationsauswahl">
     <div class="rail-top"><h2>Deine Stationen</h2></div><div id="station-list"></div>
-    <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="7" value="0" aria-label="Bearbeitete Stationen"></progress><span id="progress-text"></span><p style="margin-top:8px">45 Min. · Heft &amp; Taschenrechner</p></div>
+    <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="8" value="0" aria-label="Bearbeitete Stationen"></progress><span id="progress-text"></span><p style="margin-top:8px">45 Min. · Heft &amp; Taschenrechner</p></div>
   </aside><section id="workspace" tabindex="-1" aria-label="Aufgabe bearbeiten">
     <div class="small-nav"><label for="station-select">Station</label><select id="station-select"></select><span id="mobile-progress"></span></div>
     <div class="lesson-head"><div><div id="current-station" class="subheading"></div><h2 id="station-title"></h2><p id="station-goal"></p></div>
@@ -435,6 +519,7 @@ SOFTWARE. */
 /* Unterrichtsinhalte: Jede Kennung bezeichnet Station, Niveau und Reiter.
    Ändere Werte, Buchstellen und Texte hier. Rechenwege für Längen werden aus
    den Zahlen in der gemeinsamen Zieleinheit berechnet. */
+// Die interne Kennung bleibt für frühere Arbeitsstände und Abgaben erhalten.
 const LESSON={id:'pythagoras-9b-checkout-28',version:1,title:'Quadrate, Wurzeln und Pythagoras',stations:[
  ['Quadrieren','Berechne die Quadratzahl.','Ich kann das Quadrat einer Zahl berechnen.'],
  ['Wurzelziehen','Bestimme die nichtnegative Quadratwurzel.','Ich kann die Quadratwurzel einer Zahl bestimmen.'],
@@ -442,8 +527,10 @@ const LESSON={id:'pythagoras-9b-checkout-28',version:1,title:'Quadrate, Wurzeln 
  ['Hypotenuse berechnen','Bestimme die Länge gegenüber dem rechten Winkel.','Ich kann aus beiden Katheten die Hypotenuse berechnen.'],
  ['Kathete berechnen','Finde die fehlende Seitenlänge am rechten Winkel.','Ich kann die fehlende Kathete eines rechtwinkligen Dreiecks berechnen.'],
  ['Rechtwinkligkeit prüfen','Untersuche die drei Seitenlängen.','Ich kann rechnerisch prüfen, ob ein Dreieck rechtwinklig ist.'],
- ['Textaufgaben lösen','Übersetze die Situation in ein Dreieck.','Ich kann Textaufgaben mit einer Skizze und Pythagoras lösen.']
+ ['Textaufgaben lösen','Übersetze die Situation in ein Dreieck.','Ich kann Textaufgaben mit einer Skizze und Pythagoras lösen.'],
+ ['Raumdiagonalen','Bestimme die längste Strecke durch einen Würfel oder Quader.','Ich kann die Raumdiagonale eines Würfels oder Quaders berechnen.']
 ]};
+const stationCount=LESSON.stations.length;
 const SCALE=['Sehr gut','Teilweise','Nicht gut'];
 const FACES=['☺','○','☹'];
 const fmt=x=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:6,useGrouping:false}).format(x);
@@ -516,6 +603,57 @@ task('7L1','83 Nr. 8','Der abgeknickte Baum','Ein Baum ist 5,50 m über dem Bode
 lengthTask('7L2','75 Nr. 11','Das Gondelseil','Die Talstation liegt 555 m, die Bergstation 2150 m über dem Meer. Ihr waagerechter Abstand beträgt 6,5 km. Wie lang wäre ein geradlinig gespanntes Seil? Gib die Länge in km an.',true,1.595,6.5,'km','Seillänge');
 TASKS.at(-1).work='Der Höhenunterschied beträgt 2150 m − 555 m = 1595 m = 1,595 km. '+TASKS.at(-1).work;
 
+
+/* Raumdiagonalen. Alle Rechenwerte stehen in cm. Die Beschriftungen
+   geben die Einheiten der Aufgabe wieder. e liegt in der Grundfläche. */
+const solids = [
+  {
+    id:'8B1', ref:'75 Nr. 16 · Blau', title:'Quer durch den Würfel',
+    sides:[3,3,3], cube:true,
+    question:'Ein Würfel hat die Kantenlänge 3 cm. Berechne zuerst die Diagonale e der Grundfläche und dann die Raumdiagonale f.',
+    start:'Betrachte den Boden des Würfels. Welche beiden gleich langen Kanten bilden dort den rechten Winkel?'
+  },
+  {
+    id:'8B2', ref:'75 Nr. 14', title:'Die beiden Diagonalen des Quaders',
+    sides:[4,5,3],
+    question:'Ein Quader ist 4 cm lang, 5 cm breit und 3 cm hoch. Berechne die Diagonale e der Grundfläche und die Raumdiagonale f.',
+    start:'Suche die Kanten mit 4 cm und 5 cm auf der Grundfläche. Ihre Quadrate ergeben zusammen e².'
+  },
+  {
+    id:'8L1', ref:'75 Nr. 16 · Lila, mit geänderten Einheiten', title:'Drei Kanten, zwei Einheiten',
+    sides:[12,6,4], labels:['120 mm','6 cm','4 cm'], conversion:'120 mm = 12 cm. ',
+    question:'Ein Quader ist 120 mm lang, 6 cm breit und 4 cm hoch. Berechne die Raumdiagonale f in cm.',
+    start:'Wandle die Länge in Zentimeter um. Wie viele Millimeter sind ein Zentimeter?'
+  },
+  {
+    id:'8L2', ref:'83 Nr. 10 · Lila, mit Zusatzfrage', title:'Passt der Schirm in den Koffer?',
+    sides:[80,30,70], item:110,
+    question:'Ein Koffer hat innen die Maße 80 cm × 30 cm × 70 cm. Wie lang ist die längste gerade Strecke f im Koffer? Passt ein 1,10 m langer, sehr dünner Schirm hinein? Vernachlässige die Dicke des Schirms.',
+    start:'Die längste Strecke verbindet zwei gegenüberliegende Ecken im Raum. Rechne auch die Schirmlänge in cm um.'
+  }
+];
+function rootLine(n){
+  const value=Math.sqrt(n);
+  return '√('+fmt(n)+' cm²)'+(Number.isInteger(value)?' = ':' ≈ ')+rounded(value)+' cm';
+}
+for(const solid of solids){
+  const [a,b,c]=solid.sides;
+  const e2=a*a+b*b, f2=e2+c*c;
+  const fields=[];
+  if(solid.id[1]==='B')fields.push(num('Diagonale e der Grundfläche',Math.sqrt(e2),'cm',2));
+  fields.push(num('Raumdiagonale f',Math.sqrt(f2),'cm',2));
+  let work=(solid.conversion||'')+'Rechne mit den Längen in cm. Auf der Grundfläche gilt e² = '+a+'² + '+b+'² = '+e2+', also e = '+rootLine(e2)+'. '+
+    'Die Höhe steht senkrecht auf der Grundfläche. Damit gilt im zweiten Dreieck f² = e² + '+c+'² = '+e2+' + '+c*c+' = '+f2+'. Die Raumdiagonale ist f = '+rootLine(f2)+'.';
+  if(solid.item){
+    const fits=solid.item<=Math.sqrt(f2);
+    fields.push({kind:'choice',label:'Passt der Schirm hinein?',options:['Ja','Nein'],target:fits?'Ja':'Nein'});
+    work+=' Der Schirm ist '+fmt(solid.item/100)+' m = '+solid.item+' cm lang. '+(fits?'Er passt hinein, denn seine Länge ist höchstens so groß wie f.':'Er ist länger als f und passt deshalb nicht hinein.');
+  }
+  task(solid.id,solid.ref,solid.title,solid.question+' Notiere beide Rechenschritte im Heft. Runde die Ergebnisse bei Bedarf auf zwei Nachkommastellen.',
+    fields,[solid.start,'Berechne e² aus Länge und Breite. Addiere zu diesem Wert das Quadrat der Höhe. Ziehe erst dann die Wurzel für f.'],work,
+    {fig:'solid',solid,book:'Ich habe beide Rechenschritte im Heft notiert.'});
+}
+
 /* Eigene, maßstabsunabhängige Konstruktionsskizzen. Vektoren erzeugen den
    rechten Winkel und die äußeren Seitenquadrate aus denselben Eckpunkten. */
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch =>
@@ -575,7 +713,7 @@ const STORE = 'mathe9.ub28.pythagoras.v1';
 const MARKER = '\n--- PYTHAGORAS-UEBUNG / DATEN V1 ---\n';
 function newWork(){
   return {lesson:LESSON.id, version:LESSON.version, workId:uid(), name:'', group:'',
-    created:new Date().toISOString(), active:'1B1', choices:{}, responses:{}, started:false, before:Array(7).fill(null), after:Array(7).fill(null)};
+    created:new Date().toISOString(), active:'1B1', choices:{}, responses:{}, started:false, before:Array(stationCount).fill(null), after:Array(stationCount).fill(null)};
 }
 function newResponse(q){
   return {values:q.fields.map(()=>''), checked:q.fields.map(()=>null), errors:0,
@@ -683,8 +821,8 @@ function evaluate(field,input){
   let ok=false, message='';
   if(field.kind==='number'){
     const parsed=asNumber(val,field.unit), unit=field.unit.toLowerCase();
-    if(!parsed) message='Gib eine Zahl mit Dezimalkomma oder als Bruch ein. Du kannst die Einheit dazuschreiben.';
-    else if(UNITS[parsed.u][1]!==UNITS[unit][1]) message='Prüfe die Einheit. Hier wird '+(UNITS[unit][1]===2?'eine Fläche in Quadrateinheiten':'eine Länge')+' gesucht.';
+    if(!parsed) message='Gib eine Zahl mit Dezimalkomma oder als Bruch ein.'+(unit?' Du kannst die Einheit dazuschreiben.':'');
+    else if(UNITS[parsed.u][1]!==UNITS[unit][1]) message=!unit?'Gib die Zahl ohne Einheit ein.':'Prüfe die Einheit. Hier wird '+(UNITS[unit][1]===2?'eine Fläche in Quadrateinheiten':'eine Länge')+' gesucht.';
     else if(field.onlyUnit && parsed.u!==unit)message='Trage den Wert hier in '+field.unit+' ein.';
     else{
       const answer=parsed.n*UNITS[parsed.u][0]/UNITS[unit][0];
@@ -736,8 +874,9 @@ function validateWork(raw){
   if(!raw || raw.lesson!==LESSON.id || raw.version!==LESSON.version || typeof raw.workId!=='string' || !raw.workId || typeof raw.name!=='string' || typeof raw.group!=='string' || !raw.responses || typeof raw.responses!=='object' || Array.isArray(raw.responses)) throw Error('Format oder Thema passt nicht zu dieser Lerntheke.');
   const cleaned=newWork();
   for(const phase of ['before','after']){
-    if(!Array.isArray(raw[phase])||raw[phase].length!==7||!raw[phase].every(v=>v===null||[0,1,2].includes(v)))throw Error('Unvollständige Selbsteinschätzung.');
-    cleaned[phase]=raw[phase].slice();
+    if(!Array.isArray(raw[phase])||![7,stationCount].includes(raw[phase].length)||!raw[phase].every(v=>v===null||[0,1,2].includes(v)))throw Error('Unvollständige Selbsteinschätzung.');
+    // Bei früheren Abgaben ist die neue Einschätzung noch offen.
+    cleaned[phase].splice(0,raw[phase].length,...raw[phase]);
   }
   cleaned.started=!!raw.started;
   cleaned.workId=raw.workId.slice(0,120); cleaned.name=raw.name.slice(0,100); cleaned.group=raw.group.slice(0,60);
@@ -798,8 +937,8 @@ function reportCard(q,state,compact=false){
 function reportBody(state,compact=false){
   const t=tally(state), labels=[];
   for(const task of TASKS)if(statusOf(task,dataFor(task,state))==='empty')labels.push(compact?task.id:task.id+' · '+esc(task.title));
-  let html='<div class="summary-strip"><span><strong>'+t.stations+' / 7</strong> Stationen bearbeitet</span><span><strong>'+t.done+' / '+TASKS.length+'</strong> Aufgaben bearbeitet</span></div>';
-  if(!compact)html+='<section class="merk"><strong>Merksatz für dein Heft</strong><p>Die beiden Katheten bilden den rechten Winkel. Ist c die gegenüberliegende Hypotenuse, gilt a² + b² = c². Für eine fehlende Kathete gilt zum Beispiel a² = c² − b². Ziehe bei einer gesuchten Seitenlänge zuletzt die Quadratwurzel.</p></section>';
+  let html='<div class="summary-strip"><span><strong>'+t.stations+' / '+stationCount+'</strong> Stationen bearbeitet</span><span><strong>'+t.done+' / '+TASKS.length+'</strong> Aufgaben bearbeitet</span></div>';
+  if(!compact)html+='<section class="merk"><strong>Merksatz für dein Heft</strong><p>Die beiden Katheten bilden den rechten Winkel. Ist c die gegenüberliegende Hypotenuse, gilt a² + b² = c². Für eine fehlende Kathete gilt zum Beispiel a² = c² − b². Ziehe bei einer gesuchten Seitenlänge zuletzt die Quadratwurzel. Im Quader mit den Kanten a, b und c gilt für die Bodendiagonale e² = a² + b² und für die Raumdiagonale f² = e² + c².</p></section>';
   for(let i=1;i<=LESSON.stations.length;i++){
     const rows=TASKS.filter(q=>q.station===i).map(q=>reportCard(q,state,compact)).join('');
     if(rows)html+='<h2 style="margin-top:16px">Station '+i+' · '+esc(LESSON.stations[i-1][0])+'</h2>'+rows;
@@ -830,7 +969,7 @@ function makeSubmission(state,now=new Date()){
 function txtOf(pack){
   const s=pack.state,t=tally(s), lines=['Mathematik 9 · '+LESSON.title,'Lerntheke — Übungsabgabe',
     'Name oder Kürzel: '+s.name,'Klasse: '+(s.group||'—'),'Datum: '+dateDE(pack.exportedAt),
-    'Bearbeitet: '+t.stations+' von 7 Stationen, '+t.done+' von '+TASKS.length+' Aufgaben.',
+    'Bearbeitet: '+t.stations+' von '+stationCount+' Stationen, '+t.done+' von '+TASKS.length+' Aufgaben.',
     'Eine freie Begründung wird im Wortlaut dokumentiert. Heftaufträge sind als selbst bestätigt oder offen gekennzeichnet.',''];
   for(const q of TASKS){
     const r=dataFor(q,s),st=statusOf(q,r);
@@ -939,7 +1078,7 @@ function teacherOverview(print=false){
   const allRows=people.map((rec,index)=>{
     const s=rec.pack.state,t=tally(s),used=TASKS.filter(q=>dataFor(q,s).hints.includes(3)).length;
     const name=print?esc(s.name):'<button type="button" class="quiet" data-person="'+index+'">'+esc(s.name)+'</button>';
-    return '<tr><td>'+name+(s.group?'<br><span class="small">'+esc(s.group)+'</span>':'')+'</td><td>'+t.stations+' / 7</td><td>'+t.done+' / '+t.started+'</td><td>'+used+'</td><td>'+esc(dateDE(rec.pack.exportedAt))+'</td></tr>';
+    return '<tr><td>'+name+(s.group?'<br><span class="small">'+esc(s.group)+'</span>':'')+'</td><td>'+t.stations+' / '+stationCount+'</td><td>'+t.done+' / '+t.started+'</td><td>'+used+'</td><td>'+esc(dateDE(rec.pack.exportedAt))+'</td></tr>';
   }).join('');
   return '<div class="table-scroll"><table class="teacher-table"><thead><tr><th>Name / Klasse</th><th>Stationen</th><th>Aufgaben fertig / begonnen</th><th>Tipp 3 geöffnet¹</th><th>Abgabestand</th></tr></thead><tbody>'+allRows+
     '</tbody></table></div><p class="small">¹ Anzahl der Aufgaben mit geöffnetem Musterweg. Jede Person wählt Aufgaben aus beiden Niveaus frei.</p>';
@@ -1026,6 +1165,156 @@ document.addEventListener('change',async e=>{
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-backup]'))downloadFile(JSON.stringify({version:1,lesson:LESSON.id,rows:[...classRecords.values()]},null,2),'Pythagoras_Klassenauswertung_'+localDate()+'.json','application/json');});
 
+/* Schrägbild mit zwei rechtwinkligen Dreiecken. Die Kantenmaße sind
+   unabhängig vom Zeichenmaßstab. */
+function solidDrawing(solid){
+  const [a,b,c]=solid.labels || solid.sides.map(n=>fmt(n)+' cm');
+  const x=solid.cube?68:32, width=solid.cube?125:191;
+  const height=solid.cube?125:94;
+  const y=187, dx=65, dy=-43;
+  const A=[x,y], B=[x+width,y], C=[B[0]+dx,y+dy], D=[x+dx,y+dy];
+  const [E,F,G,H]=[A,B,C,D].map(([u,v])=>[u,v-height]);
+  const path=(points,style)=>'<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" class="'+style+'"/>';
+  const text=(u,v,str,cls='')=>'<text x="'+u+'" y="'+v+'" class="box-label '+cls+'" text-anchor="middle" dominant-baseline="central">'+esc(str)+'</text>';
+  const drawing=[
+    path([A,B,C,D,A],'solid-base'),
+    path([A,C,G,A],'solid-plane'),
+    path([A,D,C],'solid-hidden'),path([D,H],'solid-hidden'),
+    path([A,B,C,G,H,E,A],'solid-line'),path([E,F,G],'solid-line'),path([B,F],'solid-line'),
+    path([A,C],'base-line'),path([A,G],'space-line'),
+    path([[B[0]-15,y],[B[0]-4,y-7],[B[0]+11,y-7]],'solid-line'),
+    path([[C[0],C[1]-13],[C[0]-13,C[1]-13+13*43/(width+dx)],[C[0]-13,C[1]+13*43/(width+dx)]],'solid-line'),
+    text(x+width/2,207,a),text(B[0]+54,y-12,b),text(C[0]+28,C[1]-height/2,c),
+    text(x+(width+dx)*0.54,176,'e','base-letter'),
+    text(x+(width+dx)*0.47,y-(height-dy)*0.47-14,'f','space-letter')
+  ].join('');
+  return svg('<g class="solid">'+drawing+'</g>',(solid.cube?'Würfel':'Quader')+' mit den Kanten '+a+', '+b+' und '+c+'. Die gestrichelte Diagonale e liegt am Boden. Die durchgezogene Raumdiagonale f führt zur gegenüberliegenden oberen Ecke.','0 0 352 227');
+}
+
+/* Theorie und Musterbeispiele nach den angegebenen Buchseiten.
+   Die Beispiele verwenden eigene Zahlen und Buchstaben. */
+function theoryFor(q){
+  const plus=q.level==='L';
+  switch(q.station){
+    case 1:
+      return {
+        page:'66',title:'Eine Zahl mit sich selbst multiplizieren',
+        rule:'Die kleine 2 gibt an, dass die Zahl zweimal als Faktor vorkommt. Geometrisch ist a² der Flächeninhalt eines Quadrats mit der Seitenlänge a.',
+        formula:'a² = a · a',
+        example:plus?'Wie viel ist 1,4²?':'Wie viel ist 9²?',
+        steps:plus?['Schreibe 1,4² als 1,4 · 1,4.','Rechne 14 · 14 = 196. Beide Faktoren haben je eine Nachkommastelle.','Setze im Ergebnis zwei Nachkommastellen ab. Du erhältst 1,96.']:
+          ['Schreibe 9² als 9 · 9.','Multipliziere. Du erhältst 81. Ein Quadrat mit 9 cm Seitenlänge hat also 81 cm² Fläche.']
+      };
+    case 2:
+      return {
+        page:'66–67',title:'Die Quadratwurzel finden',
+        rule:'Die Wurzel aus einer Zahl ist die nichtnegative Zahl, deren Quadrat wieder die Ausgangszahl ergibt. Bei einem Bruch kannst du zuerst kürzen.',
+        formula:'√b = a, wenn a ≥ 0 und a² = b',
+        example:q.id==='2L2'?'Wie groß ist √(8/18)?':plus?'Wie groß ist √1,44?':'Wie groß ist √81?',
+        steps:q.id==='2L2'?['Kürze 8/18 zu 4/9.','Ziehe die Wurzel oben und unten. √(4/9) = √4 / √9 = 2/3.','Prüfe durch Quadrieren. (2/3)² = 4/9 = 8/18.']:
+          plus?['Suche eine positive Zahl, deren Quadrat 1,44 ist.','Prüfe 1,2 · 1,2 = 1,44. Damit gilt √1,44 = 1,2.']:
+          ['Welche Zahl ergibt mit sich selbst multipliziert 81?','Die Probe 9 · 9 = 81 zeigt, dass √81 = 9 ist.']
+      };
+    case 3:
+      return {
+        page:'69–70',title:'Vom rechten Winkel zur Gleichung',
+        rule:'Die Katheten treffen sich am rechten Winkel. Die gegenüberliegende Seite heißt Hypotenuse. In einem rechtwinkligen Dreieck ergeben die beiden Kathetenquadrate zusammen das Hypotenusenquadrat.',
+        formula:'Kathete² + Kathete² = Hypotenuse²',
+        example:plus?'Wie passt t² − s² = u² zur Skizze?':'Welche Gleichung passt zur Skizze?',
+        drawing:drawTriangle(['s','u','t']),
+        steps:plus?['Addiere s² auf beiden Seiten. So erhältst du t² = u² + s².','t ist die Hypotenuse. Die Katheten s und u liegen am rechten Winkel.']:
+          ['Die Seiten s und u treffen sich am rechten Winkel. Die Seite t liegt ihm gegenüber.','Setze die Buchstaben ein. Es gilt s² + u² = t².']
+      };
+    case 4:
+      return {
+        page:'72',title:'Die längste Seite berechnen',
+        rule:'Wenn du beide Katheten kennst, addierst du ihre Quadrate. Die Wurzel der Summe ist die Hypotenuse. Rechne vorher alle Längen in dieselbe Einheit um.',
+        formula:'c = √(a² + b²)',
+        example:plus?'Die Katheten messen 60 mm und 8 cm. Wie lang ist c?':'Die Katheten messen 6 cm und 8 cm. Wie lang ist c?',
+        drawing:drawTriangle([plus?'60 mm':'6 cm','8 cm','c']),
+        steps:[plus?'Wandle um. 60 mm = 6 cm.':'Die gesuchte Seite c liegt gegenüber dem rechten Winkel.','Rechne in cm. c² = 6² + 8² = 36 + 64 = 100.','Ziehe die Wurzel. Die Hypotenuse ist √100 cm = 10 cm lang.']
+      };
+    case 5:
+      return {
+        page:'72',title:'Eine fehlende Kathete berechnen',
+        rule:'Finde zuerst die Hypotenuse. Ziehe vom Quadrat der Hypotenuse das Quadrat der bekannten Kathete ab. Ziehe anschließend die Wurzel.',
+        formula:'b = √(c² − a²), falls c die Hypotenuse ist',
+        example:plus?'Die Hypotenuse misst 1,3 m, eine Kathete 50 cm. Wie lang ist b?':'Die Hypotenuse misst 13 cm, eine Kathete 5 cm. Wie lang ist b?',
+        drawing:drawTriangle([plus?'50 cm':'5 cm','b',plus?'1,3 m':'13 cm']),
+        steps:plus?['Wandle um. 1,3 m = 130 cm.','Rechne in cm. b² = 130² − 50² = 16 900 − 2 500 = 14 400.','Die Kathete ist √14 400 cm = 120 cm lang.']:
+          ['Stelle a² + b² = c² nach b² um. Du erhältst b² = c² − a².','Rechne in cm. b² = 13² − 5² = 169 − 25 = 144.','Die Kathete ist √144 cm = 12 cm lang.']
+      };
+    case 6:
+      return {
+        page:'70',title:'Die Umkehrung des Satzes nutzen',
+        rule:'Rechne alle Seiten in dieselbe Einheit um. Nenne die längste Seite c. Vergleiche ihr Quadrat mit der Summe der beiden anderen Seitenquadrate.',
+        formula:'Gilt a² + b² = c², dann liegt gegenüber von c ein rechter Winkel.',
+        example:plus?'Ist ein Dreieck mit 7 cm, 80 mm und 10 cm rechtwinklig?':'Ist ein Dreieck mit 5 cm, 12 cm und 13 cm rechtwinklig?',
+        steps:plus?['80 mm sind 8 cm. Die längste Seite misst 10 cm.','7² + 8² = 49 + 64 = 113 und 10² = 100.','Weil 113 ≠ 100 ist, hat das Dreieck keinen rechten Winkel.']:
+          ['Die längste Seite misst 13 cm.','5² + 12² = 25 + 144 = 169 und 13² = 169.','Die Werte sind gleich. Das Dreieck ist rechtwinklig.']
+      };
+    case 7:
+      if(q.id==='7L1')return {
+        page:'72–75, 83',title:'Teilstrecken zusammensetzen',
+        rule:'Überlege, welche Teilstrecke zum rechtwinkligen Dreieck gehört. Prüfe danach, welche weitere Strecke du für die gesamte Länge brauchst.',
+        formula:'Gesamtlänge = schräge Strecke + weiteres Teilstück',
+        example:'Ein Kabel verläuft von einem Punkt am Boden zu einer 4 m hohen Befestigung an einer Wand. Der waagerechte Abstand ist 3 m. Oben führt das Kabel noch 2 m weiter. Wie lang ist es?',
+        drawing:drawTriangle(['4 m','3 m','s']),
+        steps:['Die schräge Strecke s ist die Hypotenuse. In Metern gilt s² = 4² + 3² = 25.','Damit ist s = 5 m. Addiere nun das zweite Teilstück.','Die gesamte Kabellänge beträgt 5 m + 2 m = 7 m.']
+      };
+      if(q.id==='7B2')return {
+        page:'72–75',title:'Welche Länge ist gesucht?',
+        rule:'Zeichne eine Skizze. Markiere den rechten Winkel und überlege, welche Strecke der Text sucht. Prüfe am Ende, ob noch ein Teilstück dazukommt.',
+        formula:'Ist die schräge Strecke hier gegeben, gilt h² = s² − b².',
+        example:'Eine 5 m lange Rampe überbrückt waagerecht 4 m. Welche Höhe erreicht sie?',
+        drawing:drawTriangle(['h','4 m','5 m']),
+        steps:['Die Rampe ist die Hypotenuse. Höhe und Boden bilden den rechten Winkel.','In Metern gilt h² = 5² − 4² = 9. Also ist h = √9 = 3.','Die Rampe überwindet 3 m Höhe.']
+      };
+      return {
+        page:'72–75',title:'Aus dem Text ein Dreieck machen',
+        rule:'Skizziere die Situation. Suche eine waagerechte und eine senkrechte Strecke. Ihre Längen ergeben die Katheten. Achte auf den Höhenunterschied zwischen Start und Ziel.',
+        formula:'Bei waagerechtem Abstand b und Höhenunterschied h gilt s² = b² + h².',
+        example:'Zwei Punkte liegen 8 m waagerecht auseinander, einer in 2 m und der andere in 8 m Höhe. Wie groß ist ihre direkte Entfernung?',
+        drawing:drawTriangle(['6 m','8 m','s']),
+        steps:['Bestimme den Höhenunterschied. 8 m − 2 m = 6 m.','Rechne in Metern. s² = 8² + 6² = 100.','Die Punkte sind auf direktem Weg √100 m = 10 m voneinander entfernt.']
+      };
+    case 8:
+      return {
+        page:'75',title:'Zwei rechtwinklige Dreiecke im Quader',
+        rule:'Die Diagonale e verläuft über die Grundfläche mit der Länge a und der Breite b. Die Raumdiagonale f verbindet zwei gegenüberliegende Ecken durch das Innere. Die Höhe c steht senkrecht auf der Grundfläche und damit auch auf e.',
+        formula:'e² = a² + b²  und  f² = e² + c²',
+        example:'Ein Quader ist 6 cm lang, 8 cm breit und 5 cm hoch. Wie lang ist f?',
+        drawing:solidDrawing({sides:[6,8,5]}),
+        steps:['Rechne in cm. Auf dem Boden gilt e² = 6² + 8² = 100. Damit ist e = 10 cm.','Nutze e² direkt weiter. Im zweiten Dreieck gilt f² = 100 + 5² = 125.','Die Raumdiagonale ist f = √125 cm ≈ 11,18 cm. Runde erst am Schluss. Beim Würfel sind alle drei Kanten gleich lang.']
+      };
+  }
+}
+function theoryBlock(q){
+  const t=theoryFor(q);
+  const icon='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+  return '<div class="theory-tools"><button type="button" id="theory-toggle" aria-expanded="false" aria-controls="theory-panel">'+icon+'Theorie &amp; Beispiel <span aria-hidden="true">⌄</span></button>'+
+    '<span class="small">Buch S. '+esc(q.ref)+'</span></div>'+
+    '<section class="theory-panel" id="theory-panel" aria-labelledby="theory-title" hidden>'+
+    '<p class="subheading">Zum Nachlesen · Buch S. '+esc(t.page)+'</p><h4 id="theory-title">'+esc(t.title)+'</h4>'+
+    '<p>'+esc(t.rule)+'</p><p class="rule">'+esc(t.formula)+'</p>'+
+    '<div class="theory-example">'+(t.drawing?'<div class="figure">'+t.drawing+'</div>':'')+
+    '<div><strong>Beispiel</strong><p>'+esc(t.example)+'</p><ol>'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div></div>'+
+    '<button type="button" id="close-theory">Zurück zur Aufgabe</button></section>';
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('#theory-toggle,#close-theory');
+  if(!button)return;
+  const toggle=$('theory-toggle'),panel=$('theory-panel');
+  panel.hidden=!panel.hidden;
+  toggle.setAttribute('aria-expanded',String(!panel.hidden));
+  if(panel.hidden){
+    toggle.focus({preventScroll:true});
+    $('task-card').scrollIntoView({block:'start'});
+  }else if(panel.getBoundingClientRect().bottom>innerHeight){
+    toggle.scrollIntoView({block:'start'});
+  }
+});
+
 const sketchLabels=['Senkrechte Seite','Waagerechte Seite','Schräge Seite','Ecke oben','Ecke am rechten Winkel','Ecke rechts'];
 function drawTriangle(names,turned=false){
  const r=turned?[62,43]:[62,150],a=turned?[62,150]:[62,43],b=turned?[262,43]:[262,150];
@@ -1033,6 +1322,7 @@ function drawTriangle(names,turned=false){
  return svg(triangle(r,a,b,names)+[a,r,b].map((p,i)=>names[i+3]?label(p[0]+(i===2?16:-15),p[1]+(p[1]<100?-16:16),names[i+3]):'').join(''), 'Rechtwinkliges Dreieck. '+alt);
 }
 function taskDrawing(q,r){
+ if(q.solid)return solidDrawing(q.solid);
  if(q.fig==='live')return drawTriangle(r.values.slice(0,3));
  const given={'3B1':['b','c','a'],'3B2':['y','x','z'],'5B1':['4 cm','y','12 cm'],'5B2':['x','15 m','26 m'],'7B1':['85 m','17,5 m','Seil']};
  return given[q.fig]?drawTriangle(given[q.fig],q.fig==='3B2'):'';
@@ -1053,7 +1343,7 @@ function renderReflect(phase){
  const before=phase==='before', arr=stateNow[phase];
  $('reflect').innerHTML='<div class="panel reflect"><div class="intro-banner"><div><div class="subheading">Pythagoras · '+(before?'Vor dem Üben':'Nach dem Üben')+'</div><h1>'+ (before?'Wie sicher bist du schon?':'Wie sicher fühlst du dich jetzt?')+'</h1></div><div class="intro-art">'+heroArt()+'</div></div><p>Tippe für jeden Ich-kann-Satz einen Smiley an. '+(before?'Wähle anschließend mindestens vier Stationen für deinen Lernweg.':'Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen.')+'</p>'+
  LESSON.stations.map((s,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(s[2])+'</legend><div class="rating">'+SCALE.map((label,j)=>'<button data-phase="'+phase+'" data-row="'+i+'" data-rating="'+j+'" aria-pressed="'+(arr[i]===j)+'">'+face(j)+label+'</button>').join('')+'</div></fieldset>').join('')+
- '<p class="small" id="ratedCount">'+arr.filter(x=>x!==null).length+' von 7 eingeschätzt</p><button class="primary" data-go="'+(before?'learn':'report')+'">'+(before?'Zur Lerntheke →':'Meine Ergebnisse ansehen →')+'</button></div>';
+ '<p class="small" id="ratedCount">'+arr.filter(x=>x!==null).length+' von '+stationCount+' eingeschätzt</p><button class="primary" data-go="'+(before?'learn':'report')+'">'+(before?'Zur Lerntheke →':'Meine Ergebnisse ansehen →')+'</button></div>';
 }
 function reflections(s){
  return '<section class="merk"><h3>Meine Selbsteinschätzung</h3><table class="teacher-table"><thead><tr><th>Ich kann …</th><th>Vorher</th><th>Nachher</th></tr></thead><tbody>'+LESSON.stations.map((st,i)=>'<tr><td>'+esc(st[2])+'</td><td>'+(SCALE[s.before[i]]||'Offen')+'</td><td>'+(SCALE[s.after[i]]||'Offen')+'</td></tr>').join('')+'</tbody></table></section>';
@@ -1077,7 +1367,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.go){if(b.dataset.go==='learn')stateNow.started=true;persist();showView(b.dataset.go);}
  if(b.dataset.phase){const {phase,row,rating}=b.dataset;stateNow[phase][+row]=+rating;persist();
  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- $('ratedCount').textContent=stateNow[phase].filter(x=>x!==null).length+' von 7 eingeschätzt';}
+ $('ratedCount').textContent=stateNow[phase].filter(x=>x!==null).length+' von '+stationCount+' eingeschätzt';}
  if(b.dataset.act==='ownpdf'){reportKind='learner';renderReport();doPrint();}
 });
 
@@ -1123,8 +1413,8 @@ function setLevel(level){const q=current();if(q.level!==level)switchTask(TASKS.f
 function drawProgress(){
   const t=tally(),n=current().station;
   $('progress').value=t.stations;
-  $('progress-text').textContent=t.stations+' von 7 Stationen bearbeitet';
-  $('mobile-progress').textContent=t.stations+' / 7 bearbeitet';
+  $('progress-text').textContent=t.stations+' von '+stationCount+' Stationen bearbeitet';
+  $('mobile-progress').textContent=t.stations+' / '+stationCount+' bearbeitet';
   $('station-list').innerHTML=LESSON.stations.map(([name],i)=>{
     const done=TASKS.some(q=>q.station===i+1&&statusOf(q,dataFor(q))==='done');
     return '<button class="station-btn" data-station="'+(i+1)+'" aria-current="'+(n===i+1)+'"><span class="index">'+(i+1)+'</span>'+esc(name)+
@@ -1152,8 +1442,9 @@ function renderTask(){
   $('task-card').className='card'+(q.level==='L'?' is-lila':'');
   $('task-card').innerHTML='<div class="card-heading"><div class="task-line"><span class="task-code">Aufgabe '+q.id+' · '+levelName(q)+'</span><span id="task-status"></span></div>'+
     '<h3>'+esc(q.title)+'</h3><p>'+esc(q.prompt)+'</p></div>'+
-    '<p class="small task-source" style="padding:0 24px 12px">Buch S. '+esc(q.ref)+'</p><div class="card-body '+(q.fig?'':'nofig')+'">'+
-    (q.fig?'<figure class="figbox"><div class="figure" id="taskDrawing">'+taskDrawing(q,r)+'</div><figcaption class="fig-cap">Skizze · nicht maßstabsgetreu</figcaption></figure>':'')+
+    theoryBlock(q)+'<div class="card-body '+(q.solid?'has-solid':q.fig?'':'nofig')+'">'+
+    (q.fig?'<figure class="figbox"><div class="figure" id="taskDrawing">'+taskDrawing(q,r)+'</div>'+
+      (q.solid?'<div class="solid-key"><span>e · Grundflächendiagonale</span><span>f · Raumdiagonale</span></div>':'')+'<figcaption class="fig-cap">Skizze · nicht maßstabsgetreu</figcaption></figure>':'')+
     '<div class="fields">'+q.fields.map((f,i)=>fieldInput(f,i,r)).join('')+'</div>'+
     (q.note?'<div class="field fieldnote"><label for="open-note">'+esc(q.note)+'</label><textarea id="open-note" maxlength="5000" placeholder="Deine eigene Begründung …">'+esc(r.note)+'</textarea><p class="field-hint" id="note-status"></p></div>':'')+
     (q.book?'<label class="notebook fieldnote"><input id="book-check" type="checkbox"'+(r.book?' checked':'')+'><span>'+esc(q.book)+'</span></label>':'')+sketchBlock(q,r)+'</div>'+
@@ -1191,7 +1482,7 @@ function renderLesson(){
   document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===q.level)));
   const siblings=TASKS.filter(x=>x.station===q.station&&x.level===q.level);
   $('item-tabs').innerHTML=siblings.length>1?siblings.map((x,i)=>'<button data-task="'+x.id+'" aria-pressed="'+(x.id===q.id)+'">Aufgabe '+(i+1)+' · '+x.id+'</button>').join(''):'';
-  $('next-station').textContent=q.station===7?'Zur Selbsteinschätzung →':'Nächste Station →';
+  $('next-station').textContent=q.station===stationCount?'Zur Selbsteinschätzung →':'Nächste Station →';
   $('nav-caption').textContent=siblings.length>1?siblings.length+' Aufgaben auf diesem Niveau · freie Wahl':'Blau und Lila stehen dir an jeder Station offen.';
   renderTask();
 }
@@ -1258,7 +1549,7 @@ document.addEventListener('click',event=>{
   if(btn.id==='results-btn'){reportKind='learner';showView('report');return;}
   if(btn.id==='home-btn'){stateNow.started=true;persist();showView('learn');return;}
   if(btn.id==='teacher-btn'){showView('teacher');return;}
-  if(btn.id==='next-station'){if(current().station===7){showView('after');}else selectStation(current().station+1);return;}
+  if(btn.id==='next-station'){if(current().station===stationCount){showView('after');}else selectStation(current().station+1);return;}
   const d=btn.dataset;
   if(d.station){selectStation(Number(d.station));return;}
   if(d.task){switchTask(d.task);return;}
