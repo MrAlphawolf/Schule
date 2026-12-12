@@ -349,6 +349,38 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
   html[data-farbschema=dunkel] .solid-key span::before{border-color:#6be4cd}
   html[data-farbschema=dunkel] .solid-key span+span::before{border-color:#ffb26d}
 }
+#language-menu{
+ position:relative;display:inline-flex;align-items:center;gap:8px;
+ border:1px solid var(--line);border-radius:10px;padding:8px 12px;
+ min-height:46px;color:var(--ink);font-weight:650;cursor:pointer;background:var(--paper)
+}
+#language-menu .icon{display:block;width:20px;height:20px}
+#language-menu .arrow{width:15px;height:15px}
+#language-menu:focus-within{outline:3px solid #bc690f;outline-offset:3px}
+#language-select{position:absolute;inset:0;width:100%;height:100%;font-size:16px;opacity:0}
+#language-menu:hover{border-color:var(--blue)}
+.head-actions{max-width:100%}
+#workspace,.card,.lesson-head>div,.station-btn,.head-actions button{min-width:0}
+.station-btn,.rating button,.teacher-table,.card,.head-actions button,.small-nav label{overflow-wrap:anywhere}
+.reflect legend{max-width:100%}
+.switcher{max-width:100%;flex-wrap:wrap}
+@media(max-width:850px){
+ .small-nav{flex-wrap:wrap}
+ .small-nav select{max-width:100%;min-width:0;flex:1 1 190px}
+ .head-actions{gap:7px}
+}
+@media(max-width:550px){
+ #language-menu{font-size:.87rem;gap:5px;padding-inline:9px}
+ .rating button{flex-wrap:wrap;justify-content:center;min-height:54px}
+ .levels{max-width:100%}
+ .levels button{min-width:0;overflow-wrap:anywhere}
+ .dot{flex-shrink:0}
+ .reflect fieldset{min-width:0}
+ .report-item .report-figure{float:none;max-width:100%;margin:8px 0}
+ .teacher-table{table-layout:fixed}
+ .merk{padding-inline:7px}
+ .merk th:first-child{width:44%}
+}
 </style>
 <script>    /* Farbschema für die Lernseiten von Herrn Wolf. Derselbe Schlüssel verbindet
        Startseite und Lernseiten auf derselben Webadresse. Früh im Kopf ausführen,
@@ -463,7 +495,20 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
 <a class="skip" href="#workspace">Zur Aufgabe</a>
 <div class="topline"><div class="top-inner wrap">
   <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1e4564"/><path d="M8 26V9l19 17H8zm0-6h6v6" fill="none" stroke="#dcecf4" stroke-width="1.7" stroke-linejoin="round"/></svg> Mathematik 9b</div>
-  <div class="head-actions">    <button class="farbschalter" type="button" role="switch" aria-checked="false" data-farbschalter hidden>
+  <div class="head-actions"><label id="language-menu">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.7 5-5.7 14 0 19 5.7-5 5.7-14 0-19Z"/></svg>
+  <span id="language-name" aria-hidden="true">Deutsch</span>
+  <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  <select id="language-select" aria-label="Sprache">
+    <option lang="de" value="de">Deutsch</option>
+    <option lang="en" value="en">English</option>
+    <option lang="uk" value="uk">Українська</option>
+    <option lang="ru" value="ru">Русский</option>
+    <option lang="tr" value="tr">Türkçe</option>
+    <option lang="kmr" value="kmr">Kurdî (Kurmancî)</option>
+  </select>
+</label>
+    <button class="farbschalter" type="button" role="switch" aria-checked="false" data-farbschalter hidden>
       <span>Dunkelmodus</span>
       <span class="farbschalter-bahn" aria-hidden="true"><span class="farbschalter-knopf"></span></span>
     </button>
@@ -474,20 +519,20 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
 <div id="storage-note" class="notice" hidden>Der Browser kann diesen Arbeitsstand gerade nicht lokal sichern. Speichere unter „Meine Ergebnisse“ eine TXT-Datei. Dort kannst du sie auch wieder öffnen. Falls dein Leihgerät keinen Export erlaubt, notiere Aufgabenkennung, Ergebnis und Einschätzung auf deinem Blatt.</div>
 <section id="reflect" hidden></section><section id="learn">
   <header class="hero"><div class="hero-text"><div class="kicker">Mathematik · Klasse 9b · Lerntheke</div><h1>Der Satz des Pythagoras</h1><p>Wähle mindestens vier Stationen. Wähle dort Blau oder Lila und öffne einen Aufgabenreiter. Rechne in deinem Heft und trage deine eigenen Antworten ein.</p></div><div class="hero-panel" id="hero-diagram"></div></header>
-  <nav class="phasebar" aria-label="Selbsteinschätzung"><button data-go="before">Einschätzung vorher</button><button data-go="after">Einschätzung nachher</button></nav><div class="layout"><aside class="rail" aria-label="Stationsauswahl">
+  <nav class="phasebar" data-aria="Selbsteinschätzung"><button data-go="before">Einschätzung vorher</button><button data-go="after">Einschätzung nachher</button></nav><div class="layout"><aside class="rail" data-aria="Stationsauswahl">
     <div class="rail-top"><h2>Deine Stationen</h2></div><div id="station-list"></div>
-    <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="8" value="0" aria-label="Bearbeitete Stationen"></progress><span id="progress-text"></span><p style="margin-top:8px">45 Min. · Heft &amp; Taschenrechner</p></div>
-  </aside><section id="workspace" tabindex="-1" aria-label="Aufgabe bearbeiten">
+    <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="8" value="0" data-aria="Bearbeitete Stationen"></progress><span id="progress-text"></span><p style="margin-top:8px">45 Min. · Heft &amp; Taschenrechner</p></div>
+  </aside><section id="workspace" tabindex="-1" data-aria="Aufgabe bearbeiten">
     <div class="small-nav"><label for="station-select">Station</label><select id="station-select"></select><span id="mobile-progress"></span></div>
     <div class="lesson-head"><div><div id="current-station" class="subheading"></div><h2 id="station-title"></h2><p id="station-goal"></p></div>
-      <div class="levels" role="group" aria-label="Niveau wählen"><button type="button" data-level="B"><span class="dot"></span>Blau · Basis</button><button type="button" data-level="L"><span class="dot l"></span>Lila · Plus</button></div>
-    </div><div id="item-tabs" class="item-tabs" role="group" aria-label="Aufgabe dieser Stufe wählen"></div>
+      <div class="levels" role="group" data-aria="Niveau wählen"><button type="button" data-level="B"><span class="dot"></span>Blau · Basis</button><button type="button" data-level="L"><span class="dot l"></span>Lila · Plus</button></div>
+    </div><div id="item-tabs" class="item-tabs" role="group" data-aria="Aufgabe dieser Stufe wählen"></div>
     <article id="task-card" class="card"></article>
     <div class="after-card"><span class="small" id="nav-caption"></span><button type="button" id="next-station"></button></div>
   </section></div>
 </section>
 <section id="report" hidden></section>
-<section id="teacher" hidden></section>
+<section id="teacher" lang="de" hidden></section>
 </main>
 <footer class="wrap footer-inner"><span class="small" id="footer-status">Arbeitsstand auf diesem Gerät</span><button type="button" id="teacher-btn" class="quiet">Für die Lehrkraft</button></footer>
 <div id="paper"></div>
@@ -575,7 +620,7 @@ function lengthTask(id,ref,title,prompt,isHyp,x,y,unit,sought,extra={}){
  [isHyp?'Suche den rechten Winkel und die beiden anliegenden Seiten.':'Bestimme die Hypotenuse. Ihr Quadrat steht bei der Differenz zuerst.',
  'Rechne in '+unit+'. '+(isHyp?'Addiere die Kathetenquadrate':'Ziehe das Quadrat der bekannten Kathete vom Hypotenusenquadrat ab')+' und ziehe dann die Wurzel.'],
  reason+' In '+unit+' gerechnet: '+sought+'² = '+fmt(x)+'²'+sign+fmt(y)+'² = '+fmt(sum)+'. '+sought+' = √'+fmt(sum)+(Math.abs(target*100-Math.round(target*100))<1e-8?' = ':' ≈ ')+rounded(target)+' '+unit+'.',
- {sketch:true,book:'Ich habe meinen Rechenweg im Heft notiert.',...extra});
+ {calculation:{x,y,sum,sign},sketch:true,book:'Ich habe meinen Rechenweg im Heft notiert.',...extra});
 }
 lengthTask('4B1','73 Nr. 1a','Die Seite c','Die Katheten sind 4 cm und 10 cm lang. Berechne die Hypotenuse c.',true,4,10,'cm','c');
 lengthTask('4B2','73 Nr. 1b','Eine Kathete mit Kommazahl','Die Katheten messen 3,5 cm und 13 cm. Berechne die Hypotenuse c.',true,3.5,13,'cm','c');
@@ -592,7 +637,7 @@ for(const [id,ref,measure,a,b,c] of [
  task(id,ref,'Bilden diese Seiten einen rechten Winkel?','Ein Dreieck hat die Seitenlängen '+measure+'. Vergleiche die Quadrate und begründe dein Urteil.',
  [num('Summe der beiden kleineren Seitenquadrate',sum,'cm²'),num('Quadrat der längsten Seite',sq,'cm²'),{kind:'choice',label:'Ist das Dreieck rechtwinklig?',target:yes?'Ja':'Nein',options:['Ja','Nein']}],
  ['Bringe alle Längen auf dieselbe Einheit und finde die längste Seite.','Quadriere die längste Seite. Vergleiche mit der Summe der anderen beiden Quadrate.'],
- fmt(a)+'² + '+fmt(b)+'² = '+fmt(sum)+' cm². '+fmt(c)+'² = '+fmt(sq)+' cm². '+(yes?'Die Werte stimmen überein. Nach der Umkehrung des Satzes ist das Dreieck rechtwinklig.':'Die Werte unterscheiden sich. Deshalb kann das Dreieck nicht rechtwinklig sein.'),{note:'Woran erkennst du, ob das Dreieck rechtwinklig ist?'});
+ fmt(a)+'² + '+fmt(b)+'² = '+fmt(sum)+' cm². '+fmt(c)+'² = '+fmt(sq)+' cm². '+(yes?'Die Werte stimmen überein. Nach der Umkehrung des Satzes ist das Dreieck rechtwinklig.':'Die Werte unterscheiden sich. Deshalb kann das Dreieck nicht rechtwinklig sein.'),{sides:[a,b,c],measurements:measure.split(/, | und /),note:'Woran erkennst du, ob das Dreieck rechtwinklig ist?'});
 }
 lengthTask('7B1','73 Nr. 5','Das Abspannseil','Ein straffes Seil führt von einem 85 m hohen senkrechten Mast zu einem Bodenanker. Der Anker ist waagerecht 17,5 m vom Mastfuß entfernt. Wie lang ist das Seil?',true,85,17.5,'m','Seillänge',{fig:'7B1'});
 lengthTask('7B2','75 Nr. 11a','Die Leiter an der Wand','Eine 6 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht auf ebenem Boden 2 m von der Wand entfernt. Welche Höhe erreicht sie?',false,6,2,'m','Höhe');
@@ -751,7 +796,7 @@ function localDate(date=new Date()){
 }
 function dateDE(value){return new Date(value).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});}
 function asNumber(input, defaultUnit) {
-  let s=trim(input).toLowerCase().replace(/\u2212/g,'-').replace(/\s/g,'')
+  let s=trim(input).toLowerCase().replace(/(мм|см|дм|км|м)(?=[²2^]?$)/u,u=>({'мм':'mm','см':'cm','дм':'dm','км':'km','м':'m'})[u]).replace(/\u2212/g,'-').replace(/\s/g,'')
     .replace(/\^\{?2\}?/g,'²').replace(/(mm|cm|dm|km|m)2$/,'$1²')
     .replace(/(?:inch|in|["″])$/,'zoll').replace(/,/g,'.');
   const match=s.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\/([+-]?(?:\d+(?:\.\d*)?|\.\d+)))?([a-z]+²?)?$/);
@@ -840,7 +885,7 @@ function evaluate(field,input){
       }
     }
   } else if(field.kind==='pair') {
-    const letters=val.toLowerCase().replace(/\bund\b|\bund(?=[a-z]\b)|[\s,&+;/]/g,'').split('').sort().join('');
+    const letters=val.toLowerCase().replace(/(?:^|\s)(?:and|і|й|та|и|ve|û)(?=\s|$)/gu,' ').replace(/\bund\b|\bund(?=[a-z]\b)|[\s,&+;/]/g,'').split('').sort().join('');
     ok=letters===field.target.split(',').sort().join('');
     message='Prüfe, welche zwei Seiten den markierten rechten Winkel bilden.';
   } else if(field.kind==='letter'){
@@ -903,7 +948,7 @@ function validateWork(raw){
 /* Arbeitsbericht, kompakte Abgabe und Klartext-Export mit maschinenlesbarem Anhang.
    Die Originaleingaben bleiben erhalten. Die Lehrkraft kann die identischen
    Antwortregeln beim Öffnen einer Abgabe erneut anwenden. */
-const badge=(status,label=STATUS[status])=>'<span class="status '+status+'">'+esc(label)+'</span>';
+const badge=(status,label=STATUS[status])=>'<span class="status '+status+'">'+esc(tr(label))+'</span>';
 const levelName=q=>q.level==='B'?'Blau · Basis':'Lila · Plus';
 const area = (value)=>'<span class="verbatim">'+esc(value)+'</span>';
 function formatSolution(q){
@@ -915,52 +960,53 @@ function hintSummary(r){
   return used+' · '+r.errors+' geprüfte Fehlversuch'+(r.errors===1?'':'e')+
     (r.assisted?' · nach geöffneter Musterlösung richtig geprüft':'');
 }
-function reportCard(q,state,compact=false){
+function reportCard(original,state,compact=false){
+  const q=exerciseText(original);
   const r=dataFor(q,state), status=statusOf(q,r);
   const title='<header><h3>'+q.id+' · '+esc(q.title)+'</h3>'+badge(status)+'</header>';
   if(status==='empty')return '';
   const fig=(compact&&q.fig!=='live')||!q.fig?'':'<div class="report-figure"><div class="figure">'+taskDrawing(q,r)+'</div></div>';
   const fields=q.fields.map((f,i)=>{
-    const s=fieldStatus(q,r,i),help=s==='wrong'?' · '+assessment(q,r,i).message:'';
+    const s=fieldStatus(q,r,i),help=s==='wrong'?' · '+translateFeedback(assessment(q,r,i).message):'';
     return '<div><dt>'+esc(f.label)+(f.unit?' ('+esc(f.unit)+')':'')+' — </dt><dd>'+
-      (trim(r.values[i])?area(r.values[i])+' · ':'')+esc(STATUS[s]+help)+'</dd></div>';
+      (trim(r.values[i])?area(f.kind==='choice'?tr(r.values[i]):r.values[i])+' · ':'')+esc(tr(STATUS[s])+help)+'</dd></div>';
   }).join('');
-  const note=q.note?'<p><strong>'+esc(q.note)+' · offen zu beurteilen</strong><br>'+
-    (trim(r.note)?area(r.note):'Noch offen.')+'</p>':'';
-  const book=q.book?'<p><strong>Heftauftrag</strong> · '+(r.book?'Bearbeitung selbst bestätigt.':'Bestätigung offen.')+'</p>':'';
-  const solution=!compact&&shownWork(q,r)?'<h4>Musterweg zum Vergleich</h4>'+formatSolution(q):'';
+  const note=q.note?'<p><strong>'+esc(q.note)+' · '+tr('offen zu beurteilen')+'</strong><br>'+
+    (trim(r.note)?area(r.note):tr("Noch offen."))+'</p>':'';
+  const book=q.book?'<p><strong>'+tr("Heftauftrag")+'</strong> · '+(r.book?tr("Bearbeitung selbst bestätigt."):tr("Bestätigung offen."))+'</p>':'';
+  const solution=!compact&&shownWork(q,r)?'<h4>'+tr("Musterweg zum Vergleich")+'</h4>'+formatSolution(q):'';
   return '<section class="report-item'+(r.note.length>900?' long-entry':'')+'">'+title+fig+
     '<p class="lead">'+esc(q.prompt)+'</p>'+(q.given?'<p class="small">'+esc(q.given)+'</p>':'')+
     '<dl>'+fields+'</dl>'+note+book+sketchReport(q,r)+
-    (status!=='empty'?'<p class="small">'+esc(hintSummary(r))+'</p>':'')+solution+'</section>';
+    (status!=='empty'?'<p class="small">'+esc(displayHints(r))+'</p>':'')+solution+'</section>';
 }
 function reportBody(state,compact=false){
   const t=tally(state), labels=[];
-  for(const task of TASKS)if(statusOf(task,dataFor(task,state))==='empty')labels.push(compact?task.id:task.id+' · '+esc(task.title));
-  let html='<div class="summary-strip"><span><strong>'+t.stations+' / '+stationCount+'</strong> Stationen bearbeitet</span><span><strong>'+t.done+' / '+TASKS.length+'</strong> Aufgaben bearbeitet</span></div>';
-  if(!compact)html+='<section class="merk"><strong>Merksatz für dein Heft</strong><p>Die beiden Katheten bilden den rechten Winkel. Ist c die gegenüberliegende Hypotenuse, gilt a² + b² = c². Für eine fehlende Kathete gilt zum Beispiel a² = c² − b². Ziehe bei einer gesuchten Seitenlänge zuletzt die Quadratwurzel. Im Quader mit den Kanten a, b und c gilt für die Bodendiagonale e² = a² + b² und für die Raumdiagonale f² = e² + c².</p></section>';
+  for(const task of TASKS)if(statusOf(task,dataFor(task,state))==='empty')labels.push(compact?task.id:task.id+' · '+esc(exerciseText(task).title));
+  let html='<div class="summary-strip"><span><strong>'+t.stations+' / '+stationCount+'</strong> '+tr('Stationen bearbeitet')+'</span><span><strong>'+t.done+' / '+TASKS.length+'</strong> '+tr('Aufgaben bearbeitet')+'</span></div>';
+  if(!compact)html+='<section class="merk"><strong>'+tr("Merksatz für dein Heft")+'</strong><p>'+esc(studentRules())+'</p></section>';
   for(let i=1;i<=LESSON.stations.length;i++){
     const rows=TASKS.filter(q=>q.station===i).map(q=>reportCard(q,state,compact)).join('');
-    if(rows)html+='<h2 style="margin-top:16px">Station '+i+' · '+esc(LESSON.stations[i-1][0])+'</h2>'+rows;
+    if(rows)html+='<h2 style="margin-top:16px">'+tr('Station')+' '+i+' · '+esc(stationText(i-1)[0])+'</h2>'+rows;
   }
-  if(labels.length)html+='<div class="merk"><strong>Offene Wahlaufgaben</strong><p>'+labels.join(compact?', ':'<br>')+'</p></div>';
+  if(labels.length)html+='<div class="merk"><strong>'+tr("Offene Wahlaufgaben")+'</strong><p>'+labels.join(compact?', ':'<br>')+'</p></div>';
   return reflections(state)+html;
 }
 function identityFields(){
-  return '<div class="identity"><div><label for="learner-name">Dein Name oder Kürzel</label><input id="learner-name" type="text" maxlength="100" placeholder="z. B. Sam K." value="'+esc(stateNow.name)+'" autocomplete="off"></div>'+
-    '<div><label for="learner-group">Klasse (freiwillig)</label><input id="learner-group" type="text" maxlength="60" placeholder="z. B. 9b" value="'+esc(stateNow.group)+'" autocomplete="off"></div></div>';
+  return '<div class="identity"><div><label for="learner-name">'+tr("Dein Name oder Kürzel")+'</label><input id="learner-name" type="text" maxlength="100" placeholder="Sam K." value="'+esc(stateNow.name)+'" autocomplete="off"></div>'+
+    '<div><label for="learner-group">'+tr("Klasse (freiwillig)")+'</label><input id="learner-group" type="text" maxlength="60" placeholder="9b" value="'+esc(stateNow.group)+'" autocomplete="off"></div></div>';
 }
 let reportKind='learner';
 function renderReport(){
   const compact=reportKind==='submission';
-  $('report').innerHTML='<div class="panel report-top"><div class="subheading">Lerntheke · Satz des Pythagoras</div><h1>Meine Ergebnisse speichern</h1>'+
-    '<p>Dein Lernbericht enthält Aufgaben, eigene Antworten und die bisher erarbeiteten Musterwege. Die kompakte Abgabe fasst deinen Arbeitsstand für die Lehrkraft zusammen.</p>'+
-    identityFields()+'<div class="switcher" role="group" aria-label="Berichtsansicht"><button data-report="learner" aria-pressed="'+(!compact)+'">Mein Lernbericht</button><button data-report="submission" aria-pressed="'+compact+'">Kompakte Abgabe</button></div>'+
-    '<div class="row report-tools"><button class="primary" data-act="ownpdf">Für mich · PDF sichern</button><button data-act="txt">Für LOGINEO · TXT speichern</button><button data-act="print">Drucken / Als PDF sichern</button></div>'+
-    '<p class="small">Für dein PDF wähle im Druckdialog „Als PDF sichern“ bzw. auf dem iPad die Druckvorschau und „Teilen“. Für LOGINEO: Öffne nach dem TXT-Download die Aufgabe in LOGINEO Moodle, lade deine TXT-Datei hoch und bestätige dort die Abgabe.</p>'+
+  $('report').innerHTML='<div class="panel report-top"><div class="subheading">'+tr("Lerntheke · Satz des Pythagoras")+'</div><h1>'+tr("Meine Ergebnisse speichern")+'</h1>'+
+    '<p>'+tr("Dein Lernbericht enthält Aufgaben, eigene Antworten und die bisher erarbeiteten Musterwege. Die kompakte Abgabe fasst deinen Arbeitsstand für die Lehrkraft zusammen.")+'</p>'+
+    identityFields()+'<div class="switcher" role="group" aria-label="'+tr("Berichtsansicht")+'"><button data-report="learner" aria-pressed="'+(!compact)+'">'+tr("Mein Lernbericht")+'</button><button data-report="submission" aria-pressed="'+compact+'">'+tr("Kompakte Abgabe")+'</button></div>'+
+    '<div class="row report-tools"><button class="primary" data-act="ownpdf">'+tr("Für mich · PDF sichern")+'</button><button data-act="txt">'+tr("Für LOGINEO · TXT speichern")+'</button><button data-act="print">'+tr("Drucken / Als PDF sichern")+'</button></div>'+
+    '<p class="small">'+tr("Für dein PDF wähle im Druckdialog „Als PDF sichern“ bzw. auf dem iPad die Druckvorschau und „Teilen“. Für LOGINEO: Öffne nach dem TXT-Download die Aufgabe in LOGINEO Moodle, lade deine TXT-Datei hoch und bestätige dort die Abgabe.")+'</p>'+
     '<div role="status" id="report-msg" class="message"></div>'+
-    '<details><summary>Arbeitsstand laden oder neu beginnen</summary><p class="small">Auf einem geteilten iPad kannst du zuerst deine TXT sichern und anschließend einen neuen Arbeitsstand beginnen.</p>'+
-    '<div class="row" style="margin-top:8px"><label class="file-btn">Eigene TXT laden<input type="file" id="restore-file" accept=".txt,text/plain"></label><button data-act="reset">Neu beginnen</button></div></details>'+
+    '<details><summary>'+tr("Arbeitsstand laden oder neu beginnen")+'</summary><p class="small">'+tr("Auf einem geteilten iPad kannst du zuerst deine TXT sichern und anschließend einen neuen Arbeitsstand beginnen.")+'</p>'+
+    '<div class="row" style="margin-top:8px"><label class="file-btn">'+tr("Eigene TXT laden")+'<input type="file" id="restore-file" accept=".txt,text/plain"></label><button data-act="reset">'+tr("Neu beginnen")+'</button></div></details>'+
     '</div><div id="report-content">'+reportBody(stateNow,compact)+'</div>';
 }
 function makeSubmission(state,now=new Date()){
@@ -982,7 +1028,7 @@ function txtOf(pack){
     if(r.sketch.some(Boolean))lines.push('Eigene Skizze: '+r.sketch.map((v,i)=>v?sketchLabels[i]+' '+v:'').filter(Boolean).join(', '));
     lines.push(hintSummary(r),'');
   }
-  lines.push('Selbsteinschätzung vorher / nachher',...LESSON.stations.map((v,i)=>v[2]+' | '+(SCALE[s.before[i]]||'Offen')+' / '+(SCALE[s.after[i]]||'Offen')));
+  lines.push('Selbsteinschätzung vorher / nachher',...LESSON.stations.map((v,i)=>v[2]+' | '+tr(SCALE[s.before[i]]||'Offen')+' / '+tr(SCALE[s.after[i]]||'Offen')));
   return lines.join('\n')+MARKER+JSON.stringify(pack,null,2)+'\n';
 }
 function parseSubmission(text){
@@ -1000,25 +1046,25 @@ function downloadFile(content,filename,type){
 }
 function downloadSubmission(){
   if(!trim(stateNow.name)){
-    $('report-msg').textContent='Trage vor dem Speichern deinen Namen oder dein Kürzel ein. So lässt sich deine Abgabe zuordnen.';
+    $('report-msg').textContent=tr('Trage vor dem Speichern deinen Namen oder dein Kürzel ein. So lässt sich deine Abgabe zuordnen.');
     $('learner-name').focus();return;
   }
   const now=new Date(), filename=makeSlug(stateNow.name)+'_Pythagoras_9b_'+localDate(now)+'.txt';
-  downloadFile(txtOf(makeSubmission(stateNow,now)),filename,'text/plain;charset=utf-8');
-  $('report-msg').textContent='Deine TXT heißt '+filename+'. Lade diese Datei in der Moodle-Aufgabe hoch.';
+  downloadFile(asGerman(()=>txtOf(makeSubmission(stateNow,now))),filename,'text/plain;charset=utf-8');
+  reportInfo('Deine TXT heißt '+filename+'. Lade diese Datei in der Moodle-Aufgabe hoch.','saved',filename);
 }
 async function loadOwn(file){
   if(!file)return;
   try{
     if(file.size>3000000)throw Error('Die Datei ist zu groß für eine einzelne Abgabe.');
     const pack=parseSubmission(new TextDecoder().decode(await file.arrayBuffer()));
-    if((tally().started||trim(stateNow.name)) && !confirm('Den aktuellen Arbeitsstand auf diesem Gerät durch die ausgewählte TXT ersetzen?'))return;
-    stateNow=pack.state;expandedHints=new Set(dataFor(current()).hints);persist();showView('learn');say('Arbeitsstand von '+stateNow.name+' geladen.');
-  }catch(e){$('report-msg').textContent='Laden fehlgeschlagen. '+e.message;}
+    if((tally().started||trim(stateNow.name)) && !confirm(tr("Den aktuellen Arbeitsstand auf diesem Gerät durch die ausgewählte TXT ersetzen?")))return;
+    stateNow=pack.state;expandedHints=new Set(dataFor(current()).hints);persist();showView('learn');say(language==='de'?'Arbeitsstand von '+stateNow.name+' geladen.':tr('loaded',stateNow.name));
+  }catch(e){reportInfo('Laden fehlgeschlagen. '+e.message,'failed');}
 }
 function learnerPaper(compact){
-  return '<p class="subheading">Mathematik · Klasse 9</p><h1>'+esc(LESSON.title)+'</h1><p><strong>'+
-    (compact?'Kompakte Übungsabgabe':'Mein Lernbericht')+'</strong> · '+esc(trim(stateNow.name)||'Name offen')+
+  return '<p class="subheading">'+(language==='de'?'Mathematik · Klasse 9':tr('Mathematik 9b'))+'</p><h1>'+esc(language==='de'?LESSON.title:tr('Der Satz des Pythagoras'))+'</h1><p><strong>'+
+    (compact?(language==='de'?'Kompakte Übungsabgabe':tr('Kompakte Abgabe')):tr('Mein Lernbericht'))+'</strong> · '+esc(trim(stateNow.name)||tr('Name offen'))+
     (stateNow.group?' · '+esc(stateNow.group):'')+' · '+esc(dateDE(new Date()))+'</p>'+reportBody(stateNow,compact);
 }
 
@@ -1112,7 +1158,8 @@ function classMain(print=false){
   return '<section class="teacher-block"><h2>'+(classTab==='tasks'?'Aufgabenvergleich':'Klassenübersicht')+'</h2>'+
     (classTab==='tasks'?perTask():teacherOverview(print)+reflectionStats())+'</section>';
 }
-function renderTeacher(){
+function renderTeacher(){return asGerman(renderGermanTeacher);}
+function renderGermanTeacher(){
   const importing=filesBusy?'Dateien werden eingelesen …':'TXT oder Moodle-ZIP auswählen';
   $('teacher').innerHTML='<div class="panel teacher-top"><div class="subheading">Mathematik · Lehrkraft</div><h1>Abgaben auswerten</h1>'+
     '<p>Öffne die TXT-Dateien dieser Übungsseite oder die ZIP-Sammlung aus LOGINEO Moodle. Auch Abgaben in Unterordnern werden eingelesen.</p>'+
@@ -1188,7 +1235,7 @@ function solidDrawing(solid){
     text(x+(width+dx)*0.54,176,'e','base-letter'),
     text(x+(width+dx)*0.47,y-(height-dy)*0.47-14,'f','space-letter')
   ].join('');
-  return svg('<g class="solid">'+drawing+'</g>',(solid.cube?'Würfel':'Quader')+' mit den Kanten '+a+', '+b+' und '+c+'. Die gestrichelte Diagonale e liegt am Boden. Die durchgezogene Raumdiagonale f führt zur gegenüberliegenden oberen Ecke.','0 0 352 227');
+  return svg('<g class="solid">'+drawing+'</g>',language!=='de'?tr('8r')+' a = '+a+', b = '+b+', c = '+c:(solid.cube?'Würfel':'Quader')+' mit den Kanten '+a+', '+b+' und '+c+'. Die gestrichelte Diagonale e liegt am Boden. Die durchgezogene Raumdiagonale f führt zur gegenüberliegenden oberen Ecke.','0 0 352 227');
 }
 
 /* Theorie und Musterbeispiele nach den angegebenen Buchseiten.
@@ -1290,16 +1337,16 @@ function theoryFor(q){
   }
 }
 function theoryBlock(q){
-  const t=theoryFor(q);
+  const t=lessonExample(q);
   const icon='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
-  return '<div class="theory-tools"><button type="button" id="theory-toggle" aria-expanded="false" aria-controls="theory-panel">'+icon+'Theorie &amp; Beispiel <span aria-hidden="true">⌄</span></button>'+
-    '<span class="small">Buch S. '+esc(q.ref)+'</span></div>'+
+  return '<div class="theory-tools"><button type="button" id="theory-toggle" aria-expanded="false" aria-controls="theory-panel">'+icon+tr("Theorie & Beispiel")+' <span aria-hidden="true">⌄</span></button>'+
+    '<span class="small">'+tr("Buch S.")+' '+esc(bookReference(q))+'</span></div>'+
     '<section class="theory-panel" id="theory-panel" aria-labelledby="theory-title" hidden>'+
-    '<p class="subheading">Zum Nachlesen · Buch S. '+esc(t.page)+'</p><h4 id="theory-title">'+esc(t.title)+'</h4>'+
+    '<p class="subheading">'+(language==='de'?'Zum Nachlesen · ':'')+tr("Buch S.")+' '+esc(t.page)+'</p><h4 id="theory-title">'+esc(t.title)+'</h4>'+
     '<p>'+esc(t.rule)+'</p><p class="rule">'+esc(t.formula)+'</p>'+
     '<div class="theory-example">'+(t.drawing?'<div class="figure">'+t.drawing+'</div>':'')+
-    '<div><strong>Beispiel</strong><p>'+esc(t.example)+'</p><ol>'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div></div>'+
-    '<button type="button" id="close-theory">Zurück zur Aufgabe</button></section>';
+    '<div><strong>'+tr("Beispiel")+'</strong><p>'+esc(t.example)+'</p><ol>'+t.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div></div>'+
+    '<button type="button" id="close-theory">'+tr("Zurück zur Aufgabe")+'</button></section>';
 }
 document.addEventListener('click',event=>{
   const button=event.target.closest('#theory-toggle,#close-theory');
@@ -1318,22 +1365,22 @@ document.addEventListener('click',event=>{
 const sketchLabels=['Senkrechte Seite','Waagerechte Seite','Schräge Seite','Ecke oben','Ecke am rechten Winkel','Ecke rechts'];
 function drawTriangle(names,turned=false){
  const r=turned?[62,43]:[62,150],a=turned?[62,150]:[62,43],b=turned?[262,43]:[262,150];
- const alt=sketchLabels.map((s,i)=>names[i]?s+' '+names[i]:'').filter(Boolean).join(', ');
- return svg(triangle(r,a,b,names)+[a,r,b].map((p,i)=>names[i+3]?label(p[0]+(i===2?16:-15),p[1]+(p[1]<100?-16:16),names[i+3]):'').join(''), 'Rechtwinkliges Dreieck. '+alt);
+ const alt=sketchLabels.map((s,i)=>names[i]?tr(s)+' '+names[i]:'').filter(Boolean).join(', ');
+ return svg(triangle(r,a,b,names)+[a,r,b].map((p,i)=>names[i+3]?label(p[0]+(i===2?16:-15),p[1]+(p[1]<100?-16:16),names[i+3]):'').join(''), tr('Rechtwinkliges Dreieck')+'. '+alt);
 }
 function taskDrawing(q,r){
  if(q.solid)return solidDrawing(q.solid);
  if(q.fig==='live')return drawTriangle(r.values.slice(0,3));
- const given={'3B1':['b','c','a'],'3B2':['y','x','z'],'5B1':['4 cm','y','12 cm'],'5B2':['x','15 m','26 m'],'7B1':['85 m','17,5 m','Seil']};
+ const given={'3B1':['b','c','a'],'3B2':['y','x','z'],'5B1':['4 cm','y','12 cm'],'5B2':['x','15 m','26 m'],'7B1':['85 m',numberText('17,5 m'),tr('Seil')]};
  return given[q.fig]?drawTriangle(given[q.fig],q.fig==='3B2'):'';
 }
 function sketchBlock(q,r){
  if(!q.sketch)return '';
- return '<details class="sketch" id="sketchBox" '+(r.sketchOpen?'open':'')+'><summary>Skizze erstellen</summary><p>Beschrifte die Seiten und bei Bedarf die Ecken. Trage bekannte Längen mit Einheit und für die gesuchte Seite ein ? ein.</p><div class="figure" id="sketchPreview">'+drawTriangle(r.sketch)+'</div><div class="sketchInputs">'+sketchLabels.map((s,i)=>'<label>'+s+'<input type="text" data-sketch="'+i+'" maxlength="24" value="'+esc(r.sketch[i])+'"></label>').join('')+'</div></details>';
+ return '<details class="sketch" id="sketchBox" '+(r.sketchOpen?'open':'')+'><summary>'+tr("Skizze erstellen")+'</summary><p>'+tr("Beschrifte die Seiten und bei Bedarf die Ecken. Trage bekannte Längen mit Einheit und für die gesuchte Seite ein ? ein.")+'</p><div class="figure" id="sketchPreview">'+drawTriangle(r.sketch)+'</div><div class="sketchInputs">'+sketchLabels.map((s,i)=>'<label>'+tr(s)+'<input type="text" data-sketch="'+i+'" maxlength="24" value="'+esc(r.sketch[i])+'"></label>').join('')+'</div></details>';
 }
 function sketchReport(q,r){
  if(!r.sketch.some(Boolean))return '';
- return '<div class="model-fig"><h4>Meine Skizze</h4>'+drawTriangle(r.sketch)+'<p class="small">'+r.sketch.map((s,i)=>s?esc(sketchLabels[i])+': '+esc(s):'').filter(Boolean).join(' · ')+'</p></div>';
+ return '<div class="model-fig"><h4>'+tr("Meine Skizze")+'</h4>'+drawTriangle(r.sketch)+'<p class="small">'+r.sketch.map((s,i)=>s?esc(tr(sketchLabels[i]))+': '+esc(s):'').filter(Boolean).join(' · ')+'</p></div>';
 }
 function face(i){
  const path=['M6 13q4 6 8 0','M6 14h8','M6 16q4-6 8 0'][i];
@@ -1341,12 +1388,12 @@ function face(i){
 }
 function renderReflect(phase){
  const before=phase==='before', arr=stateNow[phase];
- $('reflect').innerHTML='<div class="panel reflect"><div class="intro-banner"><div><div class="subheading">Pythagoras · '+(before?'Vor dem Üben':'Nach dem Üben')+'</div><h1>'+ (before?'Wie sicher bist du schon?':'Wie sicher fühlst du dich jetzt?')+'</h1></div><div class="intro-art">'+heroArt()+'</div></div><p>Tippe für jeden Ich-kann-Satz einen Smiley an. '+(before?'Wähle anschließend mindestens vier Stationen für deinen Lernweg.':'Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen.')+'</p>'+
- LESSON.stations.map((s,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(s[2])+'</legend><div class="rating">'+SCALE.map((label,j)=>'<button data-phase="'+phase+'" data-row="'+i+'" data-rating="'+j+'" aria-pressed="'+(arr[i]===j)+'">'+face(j)+label+'</button>').join('')+'</div></fieldset>').join('')+
- '<p class="small" id="ratedCount">'+arr.filter(x=>x!==null).length+' von '+stationCount+' eingeschätzt</p><button class="primary" data-go="'+(before?'learn':'report')+'">'+(before?'Zur Lerntheke →':'Meine Ergebnisse ansehen →')+'</button></div>';
+ $('reflect').innerHTML='<div class="panel reflect"><div class="intro-banner"><div><div class="subheading">'+(language==='de'?'Pythagoras':tr('Der Satz des Pythagoras'))+' · '+(before?tr("Vor dem Üben"):tr("Nach dem Üben"))+'</div><h1>'+ (before?tr("Wie sicher bist du schon?"):tr("Wie sicher fühlst du dich jetzt?"))+'</h1></div><div class="intro-art">'+heroArt()+'</div></div><p>'+tr("Tippe für jeden Ich-kann-Satz einen Smiley an.")+' '+(before?tr("Wähle anschließend mindestens vier Stationen für deinen Lernweg."):tr("Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen."))+'</p>'+
+ LESSON.stations.map((s,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(stationText(i)[2])+'</legend><div class="rating">'+SCALE.map((label,j)=>'<button data-phase="'+phase+'" data-row="'+i+'" data-rating="'+j+'" aria-pressed="'+(arr[i]===j)+'">'+face(j)+tr(label)+'</button>').join('')+'</div></fieldset>').join('')+
+ '<p class="small" id="ratedCount">'+countText(arr.filter(x=>x!==null).length,'eingeschätzt')+'</p><button class="primary" data-go="'+(before?'learn':'report')+'">'+(before?tr("Zur Lerntheke")+' →':tr("Meine Ergebnisse ansehen →"))+'</button></div>';
 }
 function reflections(s){
- return '<section class="merk"><h3>Meine Selbsteinschätzung</h3><table class="teacher-table"><thead><tr><th>Ich kann …</th><th>Vorher</th><th>Nachher</th></tr></thead><tbody>'+LESSON.stations.map((st,i)=>'<tr><td>'+esc(st[2])+'</td><td>'+(SCALE[s.before[i]]||'Offen')+'</td><td>'+(SCALE[s.after[i]]||'Offen')+'</td></tr>').join('')+'</tbody></table></section>';
+ return '<section class="merk"><h3>'+tr("Meine Selbsteinschätzung")+'</h3><table class="teacher-table"><thead><tr><th>'+tr("Ich kann …")+'</th><th>'+tr("Vorher")+'</th><th>'+tr("Nachher")+'</th></tr></thead><tbody>'+LESSON.stations.map((st,i)=>'<tr><td>'+esc(stationText(i)[2])+'</td><td>'+tr(SCALE[s.before[i]]||'Offen')+'</td><td>'+tr(SCALE[s.after[i]]||'Offen')+'</td></tr>').join('')+'</tbody></table></section>';
 }
 function assessment(q,r,i){
  const f=q.fields[i];
@@ -1367,18 +1414,2182 @@ document.addEventListener('click',e=>{
  if(b.dataset.go){if(b.dataset.go==='learn')stateNow.started=true;persist();showView(b.dataset.go);}
  if(b.dataset.phase){const {phase,row,rating}=b.dataset;stateNow[phase][+row]=+rating;persist();
  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- $('ratedCount').textContent=stateNow[phase].filter(x=>x!==null).length+' von '+stationCount+' eingeschätzt';}
+ $('ratedCount').textContent=countText(stateNow[phase].filter(x=>x!==null).length,'eingeschätzt');}
  if(b.dataset.act==='ownpdf'){reportKind='learner';renderReport();doPrint();}
 });
+
+/* Sprachen der Lernansicht. Die Aufgabenkennungen und das Datenformat sind
+   sprachunabhängig. Freitexte, Skizzenbeschriftungen und Namen bleiben im Original. */
+const languageCodes=['de','en','uk','ru','tr','kmr'];
+const languageKey='mathe9.pythagoras.language';
+const translations={
+ "Sprache": [
+  "Language",
+  "Мова",
+  "Язык",
+  "Dil",
+  "Ziman"
+ ],
+ "Zur Aufgabe": [
+  "Go to task",
+  "До завдання",
+  "К заданию",
+  "Soruya git",
+  "Here ser pirsê"
+ ],
+ "Mathematik 9b": [
+  "Maths 9b",
+  "Математика 9b",
+  "Математика 9b",
+  "Matematik 9b",
+  "Matematîk 9b"
+ ],
+ "Dunkelmodus": [
+  "Dark mode",
+  "Темний режим",
+  "Тёмный режим",
+  "Koyu mod",
+  "Moda tarî"
+ ],
+ "Zur Lerntheke": [
+  "Go to stations",
+  "До станцій",
+  "К станциям",
+  "İstasyonlara git",
+  "Here stasyonan"
+ ],
+ "Meine Ergebnisse speichern": [
+  "Save my results",
+  "Зберегти мої результати",
+  "Сохранить мои результаты",
+  "Sonuçlarımı kaydet",
+  "Encamên min tomar bike"
+ ],
+ "Mathematik · Klasse 9b · Lerntheke": [
+  "Maths · Class 9b · Practice stations",
+  "Математика · Клас 9b · Станції",
+  "Математика · Класс 9b · Станции",
+  "Matematik · 9b · İstasyonlar",
+  "Matematîk · Pola 9b · Stasyon"
+ ],
+ "Der Satz des Pythagoras": [
+  "Pythagoras’ theorem",
+  "Теорема Піфагора",
+  "Теорема Пифагора",
+  "Pisagor teoremi",
+  "Teorema Pîtagor"
+ ],
+ "Wähle mindestens vier Stationen. Wähle dort Blau oder Lila und öffne einen Aufgabenreiter. Rechne in deinem Heft und trage deine eigenen Antworten ein.": [
+  "Choose at least four stations. Pick blue or purple and open a task. Work in your notebook and enter your answers here.",
+  "Вибери щонайменше чотири станції. Вибери синій або фіолетовий рівень і відкрий завдання. Обчисли в зошиті й введи свої відповіді тут.",
+  "Выбери хотя бы четыре станции. Выбери синий или фиолетовый уровень и открой задание. Выполни вычисления в тетради и введи свои ответы здесь.",
+  "En az dört istasyon seç. Mavi veya mor düzeyi seçip bir soru aç. İşlemleri defterinde yap ve kendi cevaplarını buraya gir.",
+  "Herî kêm çar stasyonan hilbijêre. Asta şîn an mor hilbijêre û pirsekê veke. Di deftera xwe de hesab bike û bersivên xwe li vir binivîse."
+ ],
+ "Selbsteinschätzung": [
+  "Self-assessment",
+  "Самооцінка",
+  "Самооценка",
+  "Öz değerlendirme",
+  "Xwehelsengandin"
+ ],
+ "Einschätzung vorher": [
+  "Before practice",
+  "До вправ",
+  "До упражнений",
+  "Alıştırmadan önce",
+  "Berî rahênanê"
+ ],
+ "Einschätzung nachher": [
+  "After practice",
+  "Після вправ",
+  "После упражнений",
+  "Alıştırmadan sonra",
+  "Piştî rahênanê"
+ ],
+ "Deine Stationen": [
+  "Your stations",
+  "Твої станції",
+  "Твои станции",
+  "İstasyonların",
+  "Stasyonên te"
+ ],
+ "Dein Stationsweg": [
+  "Your progress",
+  "Твій поступ",
+  "Твой прогресс",
+  "İlerlemen",
+  "Pêşketina te"
+ ],
+ "45 Min. · Heft & Taschenrechner": [
+  "45 min · Notebook and calculator",
+  "45 хв · Зошит і калькулятор",
+  "45 мин · Тетрадь и калькулятор",
+  "45 dk · Defter ve hesap makinesi",
+  "45 deqîqe · Defter û hesabker"
+ ],
+ "Station": [
+  "Station",
+  "Станція",
+  "Станция",
+  "İstasyon",
+  "Stasyon"
+ ],
+ "Blau · Basis": [
+  "Blue · Basics",
+  "Синій · Базовий",
+  "Синий · Базовый",
+  "Mavi · Temel",
+  "Şîn · Bingeh"
+ ],
+ "Lila · Plus": [
+  "Purple · Plus",
+  "Фіолетовий · Плюс",
+  "Фиолетовый · Плюс",
+  "Mor · İleri",
+  "Mor · Pêşketî"
+ ],
+ "Für die Lehrkraft": [
+  "For the teacher",
+  "Для вчителя",
+  "Для учителя",
+  "Öğretmen için",
+  "Ji bo mamoste"
+ ],
+ "Arbeitsstand wird auf diesem Gerät gespeichert.": [
+  "Progress is saved on this device.",
+  "Результати зберігаються на цьому пристрої.",
+  "Результаты сохраняются на этом устройстве.",
+  "İlerlemen bu cihaza kaydediliyor.",
+  "Pêşketina te li ser vê amûrê tê tomarkirin."
+ ],
+ "Arbeitsstand in dieser Sitzung · bitte TXT sichern.": [
+  "Session only · Save your TXT file.",
+  "Лише цей сеанс · Збережи TXT-файл.",
+  "Только этот сеанс · Сохрани TXT-файл.",
+  "Yalnız bu oturum · TXT dosyanı kaydet.",
+  "Tenê ji bo vê rûniştinê · Pela TXT tomar bike."
+ ],
+ "Der Browser kann diesen Arbeitsstand gerade nicht lokal sichern. Speichere unter „Meine Ergebnisse“ eine TXT-Datei. Dort kannst du sie auch wieder öffnen. Falls dein Leihgerät keinen Export erlaubt, notiere Aufgabenkennung, Ergebnis und Einschätzung auf deinem Blatt.": [
+  "Your browser cannot save your progress here. Save a TXT file under “Save my results”. You can open it there too. If downloads are blocked, write the task ID, result and self-assessment on paper.",
+  "Браузер не може зберегти твої дані. Збережи й потім відкрий TXT-файл у розділі «Зберегти мої результати». Якщо завантаження заблоковане, запиши код завдання, результат і самооцінку на аркуші.",
+  "Браузер не может сохранить данные. Сохрани и затем открой TXT-файл в разделе «Сохранить мои результаты». Если скачивание заблокировано, запиши код задания, результат и самооценку на листе.",
+  "Tarayıcı ilerlemeni kaydedemiyor. “Sonuçlarımı kaydet” bölümünde TXT dosyanı kaydet. Buradan tekrar açabilirsin. İndirme engelliyse soru kodunu, sonucu ve öz değerlendirmeni kâğıda yaz.",
+  "Gerok nikare pêşketina te tomar bike. Di «Encamên min tomar bike» de pela TXT tomar bike. Tu dikarî wê li wir ji nû ve vekî. Heke daxistin qedexe be, koda pirsê, encam û xwehelsengandina xwe li ser kaxezê binivîse."
+ ],
+ "Der gespeicherte Stand konnte nicht gelesen werden. Unter „Meine Ergebnisse“ kannst du deine letzte TXT laden.": [
+  "Could not read your progress. Open your latest TXT in your results.",
+  "Не вдалося прочитати дані. Відкрий останній TXT-файл у результатах.",
+  "Не удалось прочитать данные. Открой последний TXT-файл в результатах.",
+  "Kayıt okunamadı. Sonuçlar bölümünden son TXT dosyanı aç.",
+  "Tomar nayê xwendin. Pela TXT ya dawî di encamên xwe de veke."
+ ],
+ "Vor dem Üben": [
+  "Before practice",
+  "До вправ",
+  "До упражнений",
+  "Alıştırmadan önce",
+  "Berî rahênanê"
+ ],
+ "Nach dem Üben": [
+  "After practice",
+  "Після вправ",
+  "После упражнений",
+  "Alıştırmadan sonra",
+  "Piştî rahênanê"
+ ],
+ "Wie sicher bist du schon?": [
+  "How confident are you?",
+  "Наскільки впевнено ти це вмієш?",
+  "Насколько уверенно ты это умеешь?",
+  "Kendine ne kadar güveniyorsun?",
+  "Tu çiqas bi xwe bawer î?"
+ ],
+ "Wie sicher fühlst du dich jetzt?": [
+  "How confident are you now?",
+  "Наскільки впевнено ти почуваєшся тепер?",
+  "Насколько уверенно ты чувствуешь себя теперь?",
+  "Şimdi kendine ne kadar güveniyorsun?",
+  "Tu niha çiqas bi xwe bawer î?"
+ ],
+ "Tippe für jeden Ich-kann-Satz einen Smiley an.": [
+  "Tap one face for each skill.",
+  "Вибери смайлик для кожного вміння.",
+  "Выбери смайлик для каждого умения.",
+  "Her beceri için bir yüz seç.",
+  "Ji bo her jêhatîbûnê rûyekî hilbijêre."
+ ],
+ "Wähle anschließend mindestens vier Stationen für deinen Lernweg.": [
+  "Then choose at least four stations.",
+  "Потім вибери щонайменше чотири станції.",
+  "Затем выбери хотя бы четыре станции.",
+  "Ardından en az dört istasyon seç.",
+  "Paşê herî kêm çar stasyonan hilbijêre."
+ ],
+ "Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen.": [
+  "Compare both ratings in your results.",
+  "Порівняй обидві оцінки в розділі результатів.",
+  "Сравни обе оценки в разделе результатов.",
+  "Sonuçlarında iki değerlendirmeni karşılaştırabilirsin.",
+  "Di encamên xwe de her du nirxandinan berawird bike."
+ ],
+ "Sehr gut": [
+  "Very well",
+  "Дуже добре",
+  "Очень хорошо",
+  "Çok iyi",
+  "Pir baş"
+ ],
+ "Teilweise": [
+  "Partly",
+  "Частково",
+  "Частично",
+  "Kısmen",
+  "Hinekî"
+ ],
+ "Nicht gut": [
+  "Not yet",
+  "Поки що ні",
+  "Пока нет",
+  "Henüz değil",
+  "Hêj na"
+ ],
+ "Meine Ergebnisse ansehen →": [
+  "View my results →",
+  "Мої результати →",
+  "Мои результаты →",
+  "Sonuçlarımı gör →",
+  "Encamên min bibîne →"
+ ],
+ "Meine Selbsteinschätzung": [
+  "My self-assessment",
+  "Моя самооцінка",
+  "Моя самооценка",
+  "Öz değerlendirmem",
+  "Xwehelsengandina min"
+ ],
+ "Ich kann …": [
+  "I can …",
+  "Я вмію …",
+  "Я умею …",
+  "Yapabiliyorum …",
+  "Ez dikarim …"
+ ],
+ "Vorher": [
+  "Before",
+  "До",
+  "До",
+  "Önce",
+  "Berê"
+ ],
+ "Nachher": [
+  "After",
+  "Після",
+  "После",
+  "Sonra",
+  "Paşê"
+ ],
+ "eingeschätzt": [
+  "rated",
+  "оцінено",
+  "оценено",
+  "değerlendirildi",
+  "hatin nirxandin"
+ ],
+ "Stationen bearbeitet": [
+  "stations completed",
+  "станцій виконано",
+  "станций выполнено",
+  "istasyon tamamlandı",
+  "stasyon qediyan"
+ ],
+ "Aufgaben bearbeitet": [
+  "tasks completed",
+  "завдань виконано",
+  "заданий выполнено",
+  "soru tamamlandı",
+  "pirs qediyan"
+ ],
+ "bearbeitet": [
+  "completed",
+  "виконано",
+  "выполнено",
+  "tamamlandı",
+  "qediya"
+ ],
+ "Aufgabe": [
+  "Task",
+  "Завдання",
+  "Задание",
+  "Soru",
+  "Pirs"
+ ],
+ "Zur Selbsteinschätzung →": [
+  "Self-assessment →",
+  "До самооцінки →",
+  "К самооценке →",
+  "Öz değerlendirmeye geç →",
+  "Xwehelsengandin →"
+ ],
+ "Nächste Station →": [
+  "Next station →",
+  "Наступна станція →",
+  "Следующая станция →",
+  "Sonraki istasyon →",
+  "Stasyona din →"
+ ],
+ "Aufgaben auf diesem Niveau · freie Wahl": [
+  "tasks at this level · choose freely",
+  "завдання цього рівня · на вибір",
+  "задания этого уровня · на выбор",
+  "soru · istediğini seç",
+  "pirs di vê astê de · ya ku tu dixwazî hilbijêre"
+ ],
+ "Theorie & Beispiel": [
+  "Theory & example",
+  "Теорія та приклад",
+  "Теория и пример",
+  "Konu ve örnek",
+  "Teorî û mînak"
+ ],
+ "Buch S.": [
+  "Book p.",
+  "Підручник, с.",
+  "Учебник, с.",
+  "Kitap s.",
+  "Pirtûk, r."
+ ],
+ "Beispiel": [
+  "Example",
+  "Приклад",
+  "Пример",
+  "Örnek",
+  "Mînak"
+ ],
+ "Zurück zur Aufgabe": [
+  "Back to task",
+  "До завдання",
+  "К заданию",
+  "Soruya dön",
+  "Vegere pirsê"
+ ],
+ "Antwort prüfen": [
+  "Check answer",
+  "Перевірити відповідь",
+  "Проверить ответ",
+  "Cevabı kontrol et",
+  "Bersivê kontrol bike"
+ ],
+ "Tipp": [
+  "Hint",
+  "Підказка",
+  "Подсказка",
+  "İpucu",
+  "Alîkarî"
+ ],
+ "Musterweg": [
+  "Worked solution",
+  "Розв’язання",
+  "Решение",
+  "Örnek çözüm",
+  "Çareserî"
+ ],
+ "Lösung mit Rechenweg": [
+  "Step-by-step solution",
+  "Покрокове розв’язання",
+  "Пошаговое решение",
+  "Adım adım çözüm",
+  "Çareserî gav bi gav"
+ ],
+ "Skizze · nicht maßstabsgetreu": [
+  "Sketch · not to scale",
+  "Схема без масштабу",
+  "Схема без масштаба",
+  "Ölçeksiz çizim",
+  "Xêz · bê pîvan"
+ ],
+ "Skizze erstellen": [
+  "Create a sketch",
+  "Створити ескіз",
+  "Сделать эскиз",
+  "Çizim yap",
+  "Xêzekê çêke"
+ ],
+ "Beschrifte die Seiten und bei Bedarf die Ecken. Trage bekannte Längen mit Einheit und für die gesuchte Seite ein ? ein.": [
+  "Label the sides and any vertices you need. Include units and put ? on the unknown side.",
+  "Підпиши сторони та за потреби вершини. Вкажи довжини з одиницями, невідому сторону познач знаком ?.",
+  "Подпиши стороны и при необходимости вершины. Укажи длины с единицами, неизвестную сторону отметь знаком ?.",
+  "Kenarları ve gerekirse köşeleri adlandır. Uzunlukları birimleriyle yaz. Aranan kenara ? koy.",
+  "Navên alî û heke pêwîst be yên goşeyan binivîse. Dirêjahiyan bi yekeyan binivîse. Li ser aliyê nediyar ? binivîse."
+ ],
+ "Senkrechte Seite": [
+  "Vertical side",
+  "Вертикальна сторона",
+  "Вертикальная сторона",
+  "Dikey kenar",
+  "Aliyê stûnî"
+ ],
+ "Waagerechte Seite": [
+  "Horizontal side",
+  "Горизонтальна сторона",
+  "Горизонтальная сторона",
+  "Yatay kenar",
+  "Aliyê asoyî"
+ ],
+ "Schräge Seite": [
+  "Sloping side",
+  "Похила сторона",
+  "Наклонная сторона",
+  "Eğik kenar",
+  "Aliyê xwar"
+ ],
+ "Ecke oben": [
+  "Top vertex",
+  "Верхня вершина",
+  "Верхняя вершина",
+  "Üst köşe",
+  "Goşeya jor"
+ ],
+ "Ecke am rechten Winkel": [
+  "Right-angle vertex",
+  "Вершина прямого кута",
+  "Вершина прямого угла",
+  "Dik açının köşesi",
+  "Goşeya rast"
+ ],
+ "Ecke rechts": [
+  "Right vertex",
+  "Вершина праворуч",
+  "Вершина справа",
+  "Sağ köşe",
+  "Goşeya milê rastê"
+ ],
+ "Meine Skizze": [
+  "My sketch",
+  "Мій ескіз",
+  "Мой эскиз",
+  "Çizimim",
+  "Xêza min"
+ ],
+ "Rechtwinkliges Dreieck": [
+  "Right triangle",
+  "Прямокутний трикутник",
+  "Прямоугольный треугольник",
+  "Dik üçgen",
+  "Sêgoşeya rastgoşe"
+ ],
+ "Seil": [
+  "Cable",
+  "Трос",
+  "Трос",
+  "Halat",
+  "Ben"
+ ],
+ "Ja": [
+  "Yes",
+  "Так",
+  "Да",
+  "Evet",
+  "Erê"
+ ],
+ "Nein": [
+  "No",
+  "Ні",
+  "Нет",
+  "Hayır",
+  "Na"
+ ],
+ "Bitte auswählen …": [
+  "Select …",
+  "Вибери …",
+  "Выбери …",
+  "Seç …",
+  "Hilbijêre …"
+ ],
+ "Ein Buchstabe": [
+  "One letter",
+  "Одна літера",
+  "Одна буква",
+  "Bir harf",
+  "Tîpek"
+ ],
+ "Zwei Buchstaben": [
+  "Two letters",
+  "Дві літери",
+  "Две буквы",
+  "İki harf",
+  "Du tîp"
+ ],
+ "Gleichung eingeben": [
+  "Enter equation",
+  "Введи рівняння",
+  "Введи уравнение",
+  "Denklemi yaz",
+  "Wekheviyê binivîse"
+ ],
+ "Dein Ergebnis": [
+  "Your result",
+  "Твій результат",
+  "Твой результат",
+  "Sonucun",
+  "Encama te"
+ ],
+ "Deine eigene Begründung …": [
+  "Your explanation …",
+  "Твоє пояснення …",
+  "Твоё объяснение …",
+  "Açıklaman …",
+  "Ravekirina te …"
+ ],
+ "1": [
+  "Squaring",
+  "Піднесення до квадрата",
+  "Возведение в квадрат",
+  "Kare alma",
+  "Çargoşekirin"
+ ],
+ "1g": [
+  "Find the square.",
+  "Обчисли квадрат числа.",
+  "Вычисли квадрат числа.",
+  "Sayının karesini bul.",
+  "Çargoşeya hejmarê bibîne."
+ ],
+ "1s": [
+  "I can square a number.",
+  "Я вмію підносити число до квадрата.",
+  "Я умею возводить число в квадрат.",
+  "Bir sayının karesini alabilirim.",
+  "Ez dikarim çargoşeya hejmarekê bibînim."
+ ],
+ "2": [
+  "Square roots",
+  "Квадратні корені",
+  "Квадратные корни",
+  "Karekök",
+  "Koka çargoşe"
+ ],
+ "2g": [
+  "Find the non-negative square root.",
+  "Знайди невід’ємний квадратний корінь.",
+  "Найди неотрицательный квадратный корень.",
+  "Negatif olmayan karekökü bul.",
+  "Koka çargoşe ya nenegatîf bibîne."
+ ],
+ "2s": [
+  "I can find the square root of a number.",
+  "Я вмію знаходити квадратний корінь числа.",
+  "Я умею находить квадратный корень числа.",
+  "Bir sayının karekökünü bulabilirim.",
+  "Ez dikarim koka çargoşe ya hejmarekê bibînim."
+ ],
+ "3": [
+  "Write the equation",
+  "Рівняння Піфагора",
+  "Уравнение Пифагора",
+  "Pisagor denklemi",
+  "Wekheviya Pîtagor"
+ ],
+ "3g": [
+  "Use the right angle to identify the sides.",
+  "Визнач сторони за прямим кутом.",
+  "Определи стороны по прямому углу.",
+  "Dik açıya göre kenarları belirle.",
+  "Li gorî goşeya rast aliyan nas bike."
+ ],
+ "3s": [
+  "I can write the Pythagorean equation for a right triangle.",
+  "Я вмію записувати рівність за теоремою Піфагора для прямокутного трикутника.",
+  "Я умею записывать равенство по теореме Пифагора для прямоугольного треугольника.",
+  "Dik üçgen için Pisagor denklemini yazabilirim.",
+  "Ez dikarim ji bo sêgoşeya rastgoşe wekheviya Pîtagor binivîsim."
+ ],
+ "4": [
+  "Find the hypotenuse",
+  "Обчислення гіпотенузи",
+  "Вычисление гипотенузы",
+  "Hipotenüsü bul",
+  "Hîpotenûsê bibîne"
+ ],
+ "4g": [
+  "Find the side opposite the right angle.",
+  "Знайди довжину сторони навпроти прямого кута.",
+  "Найди длину стороны напротив прямого угла.",
+  "Dik açının karşısındaki kenarın uzunluğunu bul.",
+  "Dirêjahiya aliyê li hemberî goşeya rast bibîne."
+ ],
+ "4s": [
+  "I can find the hypotenuse from both legs.",
+  "Я вмію знаходити гіпотенузу за двома катетами.",
+  "Я умею находить гипотенузу по двум катетам.",
+  "İki dik kenardan hipotenüsü hesaplayabilirim.",
+  "Ez dikarim bi her du katêtan hîpotenûsê hesab bikim."
+ ],
+ "5": [
+  "Find a leg",
+  "Обчислення катета",
+  "Вычисление катета",
+  "Dik kenarı bul",
+  "Katêtê bibîne"
+ ],
+ "5g": [
+  "Find the missing leg.",
+  "Знайди невідомий катет.",
+  "Найди неизвестный катет.",
+  "Bilinmeyen dik kenarı bul.",
+  "Katêta nediyar bibîne."
+ ],
+ "5s": [
+  "I can find a missing leg in a right triangle.",
+  "Я вмію обчислювати невідомий катет прямокутного трикутника.",
+  "Я умею вычислять неизвестный катет прямоугольного треугольника.",
+  "Dik üçgende bilinmeyen dik kenarı hesaplayabilirim.",
+  "Ez dikarim katêta nediyar a sêgoşeya rastgoşe hesab bikim."
+ ],
+ "6": [
+  "Check for a right angle",
+  "Перевірка прямого кута",
+  "Проверка прямого угла",
+  "Dik açıyı kontrol et",
+  "Goşeya rast kontrol bike"
+ ],
+ "6g": [
+  "Compare the three side lengths.",
+  "Досліди довжини трьох сторін.",
+  "Исследуй длины трёх сторон.",
+  "Üç kenarın uzunluğunu incele.",
+  "Dirêjahiya her sê aliyan binirxîne."
+ ],
+ "6s": [
+  "I can calculate whether a triangle has a right angle.",
+  "Я вмію обчисленням перевіряти, чи є трикутник прямокутним.",
+  "Я умею вычислениями проверять, является ли треугольник прямоугольным.",
+  "Hesaplayarak bir üçgenin dik üçgen olup olmadığını belirleyebilirim.",
+  "Ez dikarim bi hesabê bibînim ka sêgoşeyek rastgoşe ye an na."
+ ],
+ "7": [
+  "Word problems",
+  "Текстові задачі",
+  "Текстовые задачи",
+  "Problemler",
+  "Pirsgirêkên nivîskî"
+ ],
+ "7g": [
+  "Represent the situation with a triangle.",
+  "Зобрази ситуацію за допомогою трикутника.",
+  "Изобрази ситуацию с помощью треугольника.",
+  "Durumu bir üçgenle göster.",
+  "Rewşê bi sêgoşeyekê nîşan bide."
+ ],
+ "7s": [
+  "I can solve word problems using a sketch and Pythagoras’ theorem.",
+  "Я вмію розв’язувати текстові задачі за допомогою ескізу й теореми Піфагора.",
+  "Я умею решать текстовые задачи с помощью схемы и теоремы Пифагора.",
+  "Çizim ve Pisagor teoremiyle problem çözebilirim.",
+  "Ez dikarim bi xêzekê û teorema Pîtagor pirsgirêkên nivîskî çareser bikim."
+ ],
+ "8": [
+  "Space diagonals",
+  "Просторові діагоналі",
+  "Пространственные диагонали",
+  "Cisim köşegeni",
+  "Qetreyên fezayî"
+ ],
+ "8g": [
+  "Find the longest straight line inside a cube or cuboid.",
+  "Знайди найдовший відрізок у кубі чи прямокутному паралелепіпеді.",
+  "Найди самый длинный отрезок в кубе или прямоугольном параллелепипеде.",
+  "Küp veya dikdörtgenler prizması içindeki en uzun doğru parçasını bul.",
+  "Di kub an qutiya çargoşe de xêza rast a herî dirêj bibîne."
+ ],
+ "8s": [
+  "I can calculate the space diagonal of a cube or cuboid.",
+  "Я вмію обчислювати просторову діагональ куба або прямокутного паралелепіпеда.",
+  "Я умею вычислять пространственную диагональ куба или прямоугольного параллелепипеда.",
+  "Küpün veya dikdörtgenler prizmasının cisim köşegenini hesaplayabilirim.",
+  "Ez dikarim qetreya fezayî ya kub an qutiya çargoşe hesab bikim."
+ ],
+ "1p": [
+  "Square the number and enter the result.",
+  "Піднеси число до квадрата й введи результат.",
+  "Возведи число в квадрат и введи результат.",
+  "Sayının karesini al ve sonucu gir.",
+  "Çargoşeya hejmarê bibîne û encamê binivîse."
+ ],
+ "1h": [
+  "Write two identical factors.",
+  "Запиши два однакові множники.",
+  "Запиши два одинаковых множителя.",
+  "İki aynı çarpan yaz.",
+  "Du faktorên wek hev binivîse."
+ ],
+ "1j": [
+  "Multiply {0} by itself.",
+  "Помнож {0} на себе.",
+  "Умножь {0} на себя.",
+  "{0} sayısını kendisiyle çarp.",
+  "{0} bi xwe re zarib bike."
+ ],
+ "1k": [
+  "Ignore the decimal comma first. Then count the decimal places in both factors together.",
+  "Спершу рахуй без коми. Потім порахуй усі цифри після коми в обох множниках.",
+  "Сначала считай без запятой. Затем сосчитай все знаки после запятой в обоих множителях.",
+  "Önce virgülsüz çarp. Sonra iki çarpandaki toplam ondalık basamak sayısını bul.",
+  "Pêşî bê bêhnokê zarib bike. Paşê hemû reqemên piştî bêhnokê yên her du faktoran bijmêre."
+ ],
+ "2p": [
+  "Find the square root.",
+  "Знайди квадратний корінь.",
+  "Найди квадратный корень.",
+  "Karekökü bul.",
+  "Koka çargoşe bibîne."
+ ],
+ "2q": [
+  "Simplify the fraction, take the square root and check by squaring.",
+  "Скороти дріб, добудь корінь і перевір піднесенням до квадрата.",
+  "Сократи дробь, извлеки корень и проверь возведением в квадрат.",
+  "Kesri sadeleştir, karekökünü al ve karesini alarak kontrol et.",
+  "Kesrê sade bike, kokê derxe û bi çargoşekirinê kontrol bike."
+ ],
+ "2h": [
+  "Which non-negative number multiplied by itself gives {0}?",
+  "Яке невід’ємне число при множенні на себе дає {0}?",
+  "Какое неотрицательное число при умножении на себя даёт {0}?",
+  "Hangi negatif olmayan sayıyı kendisiyle çarparsan {0} elde edersin?",
+  "Kîjan hejmara nenegatîf bi xwe re zarib bikî dibe {0}?"
+ ],
+ "2j": [
+  "Square your answer to check.",
+  "Перевір відповідь піднесенням до квадрата.",
+  "Проверь ответ возведением в квадрат.",
+  "Sonucunun karesini alarak kontrol et.",
+  "Ji bo kontrolê çargoşeya bersiva xwe bibîne."
+ ],
+ "2k": [
+  "Divide numerator and denominator by 5.",
+  "Поділи чисельник і знаменник на 5.",
+  "Раздели числитель и знаменатель на 5.",
+  "Payı ve paydayı 5’e böl.",
+  "Jimarker û parkerê li 5 parve bike."
+ ],
+ "2l": [
+  "Take the square roots of numerator and denominator separately.",
+  "Добудь корені з чисельника та знаменника окремо.",
+  "Извлеки корни из числителя и знаменателя отдельно.",
+  "Payın ve paydanın kareköklerini ayrı ayrı al.",
+  "Kokên jimarker û parkerê cuda derxe."
+ ],
+ "3t": [
+  "Which side is opposite?",
+  "Яка сторона лежить навпроти?",
+  "Какая сторона лежит напротив?",
+  "Hangi kenar karşıda?",
+  "Kîjan alî li hember e?"
+ ],
+ "3p": [
+  "Name both legs and the hypotenuse. Write the equation for this triangle.",
+  "Назви обидва катети й гіпотенузу. Запиши рівність для цього трикутника.",
+  "Назови оба катета и гипотенузу. Запиши равенство для этого треугольника.",
+  "İki dik kenarı ve hipotenüsü belirt. Üçgenin denklemini yaz.",
+  "Her du katêtan û hîpotenûsê nav bike. Wekheviya vê sêgoşeyê binivîse."
+ ],
+ "3q": [
+  "Label the triangle with p, q and r. Write the equation as a sum of the squares of the legs.",
+  "Познач сторони літерами p, q, r. Запиши рівність із сумою квадратів катетів.",
+  "Обозначь стороны буквами p, q, r. Запиши равенство с суммой квадратов катетов.",
+  "Üçgeni p, q ve r ile adlandır. Denklemi dik kenarların kareleri toplamı şeklinde yaz.",
+  "Li ser aliyan p, q û r binivîse. Wekheviyê wek koma çargoşeyên katêtan binivîse."
+ ],
+ "3h": [
+  "Find the small right-angle mark.",
+  "Знайди позначку прямого кута.",
+  "Найди отметку прямого угла.",
+  "Dik açı işaretini bul.",
+  "Nîşana goşeya rast bibîne."
+ ],
+ "3j": [
+  "The legs meet at that mark. Add their squares.",
+  "Катети сходяться біля позначки. Додай їхні квадрати.",
+  "Катеты сходятся у отметки. Сложи их квадраты.",
+  "İşarette birleşen kenarlar dik kenarlardır. Karelerini topla.",
+  "Katêt li nîşanê digihîjin hev. Çargoşeyên wan kom bike."
+ ],
+ "3k": [
+  "Add the subtracted term to both sides.",
+  "Додай віднятий вираз до обох частин.",
+  "Прибавь вычитаемое к обеим частям.",
+  "Çıkarılan terimi iki tarafa da ekle.",
+  "Terma hatî derxistin li her du aliyan zêde bike."
+ ],
+ "3l": [
+  "The single square belongs to the hypotenuse. You may swap the legs.",
+  "Окремий квадрат належить гіпотенузі. Катети можна поміняти місцями.",
+  "Отдельный квадрат относится к гипотенузе. Катеты можно поменять местами.",
+  "Tek başına kalan kare hipotenüsündür. Dik kenarların yerini değiştirebilirsin.",
+  "Çargoşeya bi tenê ya hîpotenûsê ye. Cihê katêtan dikarî biguherînî."
+ ],
+ "4t": [
+  "Find c",
+  "Знайди c",
+  "Найди c",
+  "c’yi bul",
+  "c bibîne"
+ ],
+ "4p": [
+  "The legs measure {0} and {1}. Find the hypotenuse c in cm.",
+  "Катети мають довжини {0} і {1}. Знайди гіпотенузу c у cm.",
+  "Катеты равны {0} и {1}. Найди гипотенузу c в cm.",
+  "Dik kenarlar {0} ve {1}. Hipotenüs c’yi cm olarak bul.",
+  "Katêt {0} û {1} in. Hîpotenûsa c bi cm bibîne."
+ ],
+ "4h": [
+  "Find the two sides meeting at the right angle.",
+  "Знайди сторони, які утворюють прямий кут.",
+  "Найди стороны, образующие прямой угол.",
+  "Dik açıyı oluşturan iki kenarı bul.",
+  "Her du aliyên ku goşeya rast çêdikin bibîne."
+ ],
+ "4j": [
+  "Use {0}. Add the squares of the legs, then take the square root.",
+  "Одиниця — {0}. Додай квадрати катетів і добудь корінь.",
+  "Единица — {0}. Сложи квадраты катетов и извлеки корень.",
+  "{0} kullan. Dik kenarların karelerini topla, sonra karekök al.",
+  "Bi {0} hesab bike. Çargoşeyên katêtan kom bike û paşê kokê derxe."
+ ],
+ "5t": [
+  "Find {0}",
+  "Знайди {0}",
+  "Найди {0}",
+  "Aranan kenar {0}",
+  "{0} bibîne"
+ ],
+ "5p": [
+  "The hypotenuse is {0} and one leg is {1}. Find {2} in {3}.",
+  "Гіпотенуза {0}, катет {1}. Знайди {2} в одиницях {3}.",
+  "Гипотенуза {0}, катет {1}. Найди {2} в единицах {3}.",
+  "Hipotenüs {0}, bir dik kenar {1}. {2} uzunluğunu {3} olarak bul.",
+  "Hîpotenûs {0} ye, katêtek {1} e. {2} bi {3} bibîne."
+ ],
+ "5h": [
+  "Identify the hypotenuse. Start with its square.",
+  "Знайди гіпотенузу. Почни з її квадрата.",
+  "Определи гипотенузу. Начни с её квадрата.",
+  "Hipotenüsü belirle. Karesiyle başla.",
+  "Hîpotenûsê bibîne. Bi çargoşeya wê dest pê bike."
+ ],
+ "5j": [
+  "In {0}, subtract the known leg squared from the hypotenuse squared. Then take the square root.",
+  "Одиниця — {0}. Від квадрата гіпотенузи відніми квадрат відомого катета й добудь корінь.",
+  "Единица — {0}. Из квадрата гипотенузы вычти квадрат известного катета и извлеки корень.",
+  "{0} kullan. Hipotenüsün karesinden bilinen dik kenarın karesini çıkar, sonra karekök al.",
+  "Bi {0} hesab bike. Ji çargoşeya hîpotenûsê çargoşeya katêta naskirî derxe. Paşê kokê derxe."
+ ],
+ "round": [
+  "Show your working in your notebook. Round to two decimal places if needed.",
+  "Запиши обчислення в зошиті. За потреби округли до сотих.",
+  "Запиши вычисления в тетради. При необходимости округли до сотых.",
+  "İşlemleri defterine yaz. Gerekirse virgülden sonra iki basamağa yuvarla.",
+  "Hesab di defterê de binivîse. Ger pêwîst be heta du reqeman piştî bêhnokê girover bike."
+ ],
+ "6t": [
+  "Is there a right angle?",
+  "Чи є прямий кут?",
+  "Есть ли прямой угол?",
+  "Dik açı var mı?",
+  "Goşeyeke rast heye?"
+ ],
+ "6p": [
+  "Side lengths: {0}. Compare the squares and explain your decision.",
+  "Довжини сторін: {0}. Порівняй квадрати й обґрунтуй висновок.",
+  "Длины сторон: {0}. Сравни квадраты и обоснуй вывод.",
+  "Kenarlar: {0}. Kareleri karşılaştır ve kararını açıkla.",
+  "Dirêjahiya aliyan: {0}. Çargoşeyan berawird bike û biryara xwe rave bike."
+ ],
+ "6h": [
+  "Use the same unit and identify the longest side.",
+  "Використай однакові одиниці й знайди найдовшу сторону.",
+  "Приведи к одним единицам и найди самую длинную сторону.",
+  "Aynı birimi kullan ve en uzun kenarı bul.",
+  "Heman yekeyê bi kar bîne û aliyê herî dirêj bibîne."
+ ],
+ "6j": [
+  "Compare its square with the sum of the other two squares.",
+  "Порівняй її квадрат із сумою інших двох квадратів.",
+  "Сравни её квадрат с суммой двух других квадратов.",
+  "Karesini diğer iki karenin toplamıyla karşılaştır.",
+  "Çargoşeya wê bi koma her du çargoşeyên din re berawird bike."
+ ],
+ "6yes": [
+  "Equal. By the converse of the theorem, the triangle has a right angle.",
+  "Рівні. За оберненою теоремою трикутник прямокутний.",
+  "Равны. По обратной теореме треугольник прямоугольный.",
+  "Eşit. Teoremin tersine göre üçgen dik üçgendir.",
+  "Wek hev in. Li gorî berevajiyê teoremê, sêgoşe rastgoşe ye."
+ ],
+ "6no": [
+  "Unequal. The triangle has no right angle.",
+  "Не рівні. Трикутник не прямокутний.",
+  "Не равны. Треугольник не прямоугольный.",
+  "Eşit değil. Üçgen dik üçgen değildir.",
+  "Ne wek hev in. Sêgoşe ne rastgoşe ye."
+ ],
+ "7B1t": [
+  "The guy wire",
+  "Трос щогли",
+  "Трос мачты",
+  "Gergi halatı",
+  "Benê stûnê"
+ ],
+ "7B1p": [
+  "A taut cable runs from the top of an 85 m vertical mast to an anchor on level ground, 17.5 m from the base. How long is the cable?",
+  "Натягнутий трос іде від вершини вертикальної щогли заввишки 85 м до кріплення на рівній землі за 17,5 м від основи. Яка довжина троса?",
+  "Натянутый трос идёт от вершины вертикальной мачты высотой 85 м к креплению на ровной земле в 17,5 м от основания. Какова длина троса?",
+  "85 m yüksekliğindeki dik direğin tepesinden, tabana 17,5 m uzaklıkta düz zemindeki bir noktaya gergin bir halat uzanıyor. Halatın uzunluğu nedir?",
+  "Ji serê stûneke 85 m bilind benekî kişandî digihîje xaleke li ser erda rast, 17,5 m dûrî binê stûnê. Ben çiqas dirêj e?"
+ ],
+ "7B2t": [
+  "A ladder against a wall",
+  "Драбина біля стіни",
+  "Лестница у стены",
+  "Duvara dayalı merdiven",
+  "Pêlik li ber dîwêr"
+ ],
+ "7B2p": [
+  "A 6 m ladder leans against a vertical wall. Its foot is 2 m from the wall on level ground. How high does it reach?",
+  "Драбина завдовжки 6 м спирається на вертикальну стіну. Її нижній кінець стоїть на рівній землі за 2 м від стіни. Якої висоти вона сягає?",
+  "Лестница длиной 6 м прислонена к вертикальной стене. Её основание на ровной земле в 2 м от стены. На какую высоту она поднимается?",
+  "6 m uzunluğunda bir merdiven dik duvara dayanıyor. Ayağı düz zeminde duvardan 2 m uzakta. Hangi yüksekliğe ulaşır?",
+  "Pêlikeke 6 m dirêj li dîwarekî stûnî hatiye spartin. Lingê wê li ser erda rast 2 m ji dîwêr dûr e. Digihîje çi bilindahiyê?"
+ ],
+ "7L1t": [
+  "The broken tree",
+  "Зламане дерево",
+  "Сломанное дерево",
+  "Kırılan ağaç",
+  "Dara şikestî"
+ ],
+ "7L1p": [
+  "A tree snapped 5.50 m above the ground. Its tip touches level ground 12.50 m from the base. Sketch the situation. How tall was the tree originally?",
+  "Дерево зламалося на висоті 5,50 м. Верхівка торкається рівної землі за 12,50 м від основи. Зроби ескіз. Якою була висота дерева?",
+  "Дерево сломалось на высоте 5,50 м. Верхушка касается ровной земли в 12,50 м от основания. Сделай чертёж. Какова была высота дерева?",
+  "Bir ağaç yerden 5,50 m yüksekte kırıldı. Tepesi gövdenin dibinden 12,50 m uzakta düz zemine değiyor. Çizim yap. Ağaç kırılmadan önce ne kadar yüksekti?",
+  "Darek li bilindahiya 5,50 m şikestiye. Serê wê 12,50 m dûrî binê darê digihîje erda rast. Xêzekê çêke. Bilindahiya darê berê çiqas bû?"
+ ],
+ "7L1h": [
+  "Draw the standing trunk and the ground up to the treetop.",
+  "Намалюй стовбур, що стоїть, і землю до верхівки.",
+  "Нарисуй стоящую часть ствола и землю до верхушки.",
+  "Ayakta kalan gövdeyi ve ağacın ucuna kadar zemini çiz.",
+  "Beşa ku li ser piyan e û erdê heta serê darê xêz bike."
+ ],
+ "7L1j": [
+  "Find the length of the broken part. What must you add?",
+  "Знайди довжину зламаної частини. Що треба додати?",
+  "Найди длину отломившейся части. Что нужно прибавить?",
+  "Kırılan parçanın uzunluğunu bul. Ne eklemelisin?",
+  "Dirêjahiya beşa şikestî bibîne. Divê tu çi lê zêde bikî?"
+ ],
+ "7L2t": [
+  "The gondola cable",
+  "Канат підйомника",
+  "Трос канатной дороги",
+  "Teleferik halatı",
+  "Benê teleferîkê"
+ ],
+ "7L2p": [
+  "The lower station is 555 m above sea level, the upper one 2150 m. The horizontal distance is 6.5 km. Find the length of a straight cable between them in km.",
+  "Нижня станція розташована на висоті 555 м над рівнем моря, верхня — 2150 м. Горизонтальна відстань 6,5 км. Знайди довжину прямого каната між ними в км.",
+  "Нижняя станция находится на высоте 555 м над уровнем моря, верхняя — 2150 м. Горизонтальное расстояние 6,5 км. Найди длину прямого троса между ними в км.",
+  "Alt istasyon denizden 555 m, üst istasyon 2150 m yüksekte. Yatay uzaklık 6,5 km. Aralarındaki düz halatın uzunluğunu km olarak bul.",
+  "Stasyona jêrîn 555 m û ya jorîn 2150 m li ser asta deryayê ne. Dûrahiya asoyî 6,5 km ye. Dirêjahiya benê rast di navbera wan de bi km bibîne."
+ ],
+ "7L2h": [
+  "Subtract the elevations. Convert the difference to km.",
+  "Знайди різницю висот і переведи її в км.",
+  "Найди разность высот и переведи её в км.",
+  "Yükseklik farkını bul ve km’ye çevir.",
+  "Cudahiya bilindahiyan bibîne û veguherîne km."
+ ],
+ "8B1t": [
+  "Through the cube",
+  "Крізь куб",
+  "Через куб",
+  "Küpün içinden",
+  "Di nav kubê de"
+ ],
+ "8B1p": [
+  "The edge of a cube measures 3 cm. Find the base diagonal e and then the space diagonal f.",
+  "Ребро куба 3 см. Знайди діагональ основи e, а потім просторову діагональ f.",
+  "Ребро куба 3 см. Найди диагональ основания e, затем пространственную диагональ f.",
+  "Küpün ayrıtı 3 cm. Önce taban köşegeni e’yi, sonra cisim köşegeni f’yi bul.",
+  "Keviya kubê 3 cm ye. Pêşî qetreya binî e û paşê qetreya fezayî f bibîne."
+ ],
+ "8B1h": [
+  "Which two equal edges meet at a right angle on the base?",
+  "Які два рівні ребра основи утворюють прямий кут?",
+  "Какие два равных ребра основания образуют прямой угол?",
+  "Tabandaki hangi iki eşit ayrıt dik açı oluşturuyor?",
+  "Kîjan du keviyên wek hev li binî goşeya rast çêdikin?"
+ ],
+ "8B2t": [
+  "Two diagonals of a cuboid",
+  "Дві діагоналі паралелепіпеда",
+  "Две диагонали параллелепипеда",
+  "Prizmanın iki köşegeni",
+  "Du qetreyên qutiyê"
+ ],
+ "8B2p": [
+  "A cuboid is 4 cm long, 5 cm wide and 3 cm high. Find the base diagonal e and the space diagonal f.",
+  "Довжина прямокутного паралелепіпеда 4 см, ширина 5 см, висота 3 см. Знайди діагональ основи e й просторову діагональ f.",
+  "Длина прямоугольного параллелепипеда 4 см, ширина 5 см, высота 3 см. Найди диагональ основания e и пространственную диагональ f.",
+  "Dikdörtgenler prizmasının boyu 4 cm, eni 5 cm, yüksekliği 3 cm. Taban köşegeni e ve cisim köşegeni f’yi bul.",
+  "Qutiyek 4 cm dirêj, 5 cm fireh û 3 cm bilind e. Qetreya binî e û ya fezayî f bibîne."
+ ],
+ "8B2h": [
+  "Use the 4 cm and 5 cm edges of the base to find e².",
+  "Для e² використай ребра основи 4 см і 5 см.",
+  "Для e² используй рёбра основания 4 см и 5 см.",
+  "e² için tabandaki 4 ve 5 cm’lik ayrıtları kullan.",
+  "Ji bo e² keviyên binî yên 4 cm û 5 cm bi kar bîne."
+ ],
+ "8L1t": [
+  "Three edges, two units",
+  "Три ребра, дві одиниці",
+  "Три ребра, две единицы",
+  "Üç ayrıt, iki birim",
+  "Sê kevî, du yekeyên pîvanê"
+ ],
+ "8L1p": [
+  "A cuboid is 120 mm long, 6 cm wide and 4 cm high. Find its space diagonal f in cm.",
+  "Довжина прямокутного паралелепіпеда 120 мм, ширина 6 см, висота 4 см. Знайди просторову діагональ f у см.",
+  "Длина прямоугольного параллелепипеда 120 мм, ширина 6 см, высота 4 см. Найди пространственную диагональ f в см.",
+  "Dikdörtgenler prizmasının boyu 120 mm, eni 6 cm, yüksekliği 4 cm. Cisim köşegeni f’yi cm olarak bul.",
+  "Qutiyek 120 mm dirêj, 6 cm fireh û 4 cm bilind e. Qetreya fezayî f bi cm bibîne."
+ ],
+ "8L1h": [
+  "Convert to cm. How many millimetres are in a centimetre?",
+  "Переведи в см. Скільки міліметрів у сантиметрі?",
+  "Переведи в см. Сколько миллиметров в сантиметре?",
+  "cm’ye çevir. Bir santimetre kaç milimetre?",
+  "Veguherîne cm. Santîmetreyek çend mîlîmetre ye?"
+ ],
+ "8L2t": [
+  "Does the umbrella fit in the suitcase?",
+  "Чи поміститься парасолька у валізу?",
+  "Поместится ли зонт в чемодан?",
+  "Şemsiye valize sığar mı?",
+  "Sîwan di valîzê de bi cih dibe?"
+ ],
+ "8L2p": [
+  "A suitcase measures 80 cm × 30 cm × 70 cm inside. Find the longest straight line f inside. Will a 1.10 m umbrella fit? Ignore its thickness.",
+  "Внутрішні розміри валізи 80 см × 30 см × 70 см. Знайди найдовший відрізок f усередині. Чи поміститься парасолька завдовжки 1,10 м? Знехтуй її товщиною.",
+  "Внутренние размеры чемодана 80 см × 30 см × 70 см. Найди самый длинный отрезок f внутри. Поместится ли зонт длиной 1,10 м? Не учитывай толщину.",
+  "Valizin iç ölçüleri 80 cm × 30 cm × 70 cm. İçindeki en uzun doğru parçası f’yi bul. 1,10 m uzunluğunda bir şemsiye sığar mı? Kalınlığını hesaba katma.",
+  "Pîvanên hundirê valîzê 80 cm × 30 cm × 70 cm in. Xêza rast a herî dirêj f bibîne. Sîwaneke 1,10 m dirêj tê de bi cih dibe? Stûrahiya wê paşguh bike."
+ ],
+ "8L2h": [
+  "Join two opposite corners. Convert the umbrella length to cm.",
+  "З’єднай протилежні вершини. Переведи довжину парасольки в см.",
+  "Соедини противоположные вершины. Переведи длину зонта в см.",
+  "Karşılıklı iki köşeyi birleştir. Şemsiyenin uzunluğunu cm’ye çevir.",
+  "Du goşeyên li hemberî hev girê bide. Dirêjahiya sîwanê veguherîne cm."
+ ],
+ "8j": [
+  "Find e² using length and width. Add the height squared, then take the square root to find f.",
+  "Знайди e² за довжиною й шириною. Додай квадрат висоти та добудь корінь, щоб знайти f.",
+  "Найди e² по длине и ширине. Прибавь квадрат высоты и извлеки корень, чтобы найти f.",
+  "Boy ve en ile e²’yi bul. Yüksekliğin karesini ekle. f için karekök al.",
+  "Bi dirêjahî û firehiyê e² bibîne. Çargoşeya bilindahiyê lê zêde bike. Ji bo f kokê derxe."
+ ],
+ "both": [
+  "Show both steps in your notebook. Round to two decimal places if needed.",
+  "Запиши обидва кроки в зошиті. За потреби округли до сотих.",
+  "Запиши оба шага в тетради. Если нужно, округли до сотых.",
+  "İki adımı da defterine yaz. Gerekirse iki ondalık basamağa yuvarla.",
+  "Her du gavan di defterê de binivîse. Ger pêwîst be heta du reqeman piştî bêhnokê girover bike."
+ ],
+ "Quadratzahl": [
+  "Square",
+  "Квадрат числа",
+  "Квадрат числа",
+  "Sayının karesi",
+  "Çargoşeya hejmarê"
+ ],
+ "Quadratwurzel": [
+  "Square root",
+  "Квадратний корінь",
+  "Квадратный корень",
+  "Karekök",
+  "Koka çargoşe"
+ ],
+ "Beide Katheten": [
+  "Both legs",
+  "Обидва катети",
+  "Оба катета",
+  "İki dik kenar",
+  "Her du katêt"
+ ],
+ "Hypotenuse": [
+  "Hypotenuse",
+  "Гіпотенуза",
+  "Гипотенуза",
+  "Hipotenüs",
+  "Hîpotenûs"
+ ],
+ "Pythagorasgleichung": [
+  "Pythagorean equation",
+  "Рівність за теоремою Піфагора",
+  "Равенство по теореме Пифагора",
+  "Pisagor denklemi",
+  "Wekheviya Pîtagor"
+ ],
+ "Gleichung in Summenform": [
+  "Equation with a sum",
+  "Рівність із сумою",
+  "Равенство с суммой",
+  "Toplam biçiminde denklem",
+  "Wekhevî bi komkirinê"
+ ],
+ "Summe der beiden kleineren Seitenquadrate": [
+  "Sum of the squares of the shorter sides",
+  "Сума квадратів коротших сторін",
+  "Сумма квадратов более коротких сторон",
+  "Kısa iki kenarın kareleri toplamı",
+  "Koma çargoşeyên her du aliyên kurt"
+ ],
+ "Quadrat der längsten Seite": [
+  "Square of the longest side",
+  "Квадрат найдовшої сторони",
+  "Квадрат самой длинной стороны",
+  "En uzun kenarın karesi",
+  "Çargoşeya aliyê herî dirêj"
+ ],
+ "Ist das Dreieck rechtwinklig?": [
+  "Is it a right triangle?",
+  "Чи є трикутник прямокутним?",
+  "Треугольник прямоугольный?",
+  "Üçgen dik üçgen mi?",
+  "Sêgoşe rastgoşe ye?"
+ ],
+ "Seillänge": [
+  "Cable length",
+  "Довжина троса",
+  "Длина троса",
+  "Halat uzunluğu",
+  "Dirêjahiya ben"
+ ],
+ "Höhe": [
+  "Height",
+  "Висота",
+  "Высота",
+  "Yükseklik",
+  "Bilindahî"
+ ],
+ "Ursprüngliche Baumhöhe": [
+  "Original tree height",
+  "Початкова висота дерева",
+  "Исходная высота дерева",
+  "Ağacın ilk yüksekliği",
+  "Bilindahiya berê ya darê"
+ ],
+ "Diagonale e der Grundfläche": [
+  "Base diagonal e",
+  "Діагональ основи e",
+  "Диагональ основания e",
+  "Taban köşegeni e",
+  "Qetreya binî e"
+ ],
+ "Raumdiagonale f": [
+  "Space diagonal f",
+  "Просторова діагональ f",
+  "Пространственная диагональ f",
+  "Cisim köşegeni f",
+  "Qetreya fezayî f"
+ ],
+ "Passt der Schirm hinein?": [
+  "Does the umbrella fit?",
+  "Чи поміститься парасолька?",
+  "Поместится ли зонт?",
+  "Şemsiye sığar mı?",
+  "Sîwan tê de bi cih dibe?"
+ ],
+ "e · Grundflächendiagonale": [
+  "e · Base diagonal",
+  "e · Діагональ основи",
+  "e · Диагональ основания",
+  "e · Taban köşegeni",
+  "e · Qetreya binî"
+ ],
+ "f · Raumdiagonale": [
+  "f · Space diagonal",
+  "f · Просторова діагональ",
+  "f · Пространственная диагональ",
+  "f · Cisim köşegeni",
+  "f · Qetreya fezayî"
+ ],
+ "Wie lautet deine Quadratprobe?": [
+  "How can you check by squaring?",
+  "Як перевірити піднесенням до квадрата?",
+  "Как проверить возведением в квадрат?",
+  "Karesini alarak nasıl kontrol edersin?",
+  "Tu çawa bi çargoşekirinê kontrol dikî?"
+ ],
+ "Woran erkennst du, ob das Dreieck rechtwinklig ist?": [
+  "How can you tell if the triangle has a right angle?",
+  "Як ти визначаєш, чи є трикутник прямокутним?",
+  "Как определить, прямоугольный ли треугольник?",
+  "Üçgenin dik üçgen olup olmadığını nasıl anlarsın?",
+  "Tu çawa dizanî ka sêgoşe rastgoşe ye an na?"
+ ],
+ "Ich habe meinen Rechenweg im Heft notiert.": [
+  "I wrote my working in my notebook.",
+  "Мої обчислення записані в зошиті.",
+  "Мои вычисления записаны в тетради.",
+  "İşlemlerimi defterime yazdım.",
+  "Min hesabên xwe di deftera xwe de nivîsandin."
+ ],
+ "Ich habe beide Rechenschritte im Heft notiert.": [
+  "I wrote both steps in my notebook.",
+  "Обидва кроки записані в зошиті.",
+  "Оба шага записаны в тетради.",
+  "İki adımı da defterime yazdım.",
+  "Min her du gav di deftera xwe de nivîsandin."
+ ],
+ "Ich habe eine Skizze im Heft oder auf dem iPad angefertigt.": [
+  "I drew a sketch in my notebook or on the iPad.",
+  "Мій ескіз є в зошиті або на iPad.",
+  "Мой чертёж есть в тетради или на iPad.",
+  "Defterime veya iPad'e çizim yaptım.",
+  "Min di defterê de an li ser iPadê xêzek çêkir."
+ ],
+ "Offen": [
+  "Open",
+  "Не виконано",
+  "Не выполнено",
+  "Boş",
+  "Vekirî"
+ ],
+ "Eingegeben · ungeprüft": [
+  "Entered · unchecked",
+  "Введено · не перевірено",
+  "Введено · не проверено",
+  "Girildi · kontrol edilmedi",
+  "Hate nivîsîn · hêj kontrol nebû"
+ ],
+ "Noch nicht richtig": [
+  "Try again",
+  "Спробуй ще раз",
+  "Попробуй ещё раз",
+  "Tekrar dene",
+  "Dîsa biceribîne"
+ ],
+ "Richtig geprüft": [
+  "Checked · correct",
+  "Перевірено · правильно",
+  "Проверено · верно",
+  "Kontrol edildi · doğru",
+  "Hat kontrolkirin · rast e"
+ ],
+ "In Bearbeitung": [
+  "In progress",
+  "У процесі",
+  "В работе",
+  "Devam ediyor",
+  "Di pêvajoyê de"
+ ],
+ "Bearbeitet": [
+  "Completed",
+  "Виконано",
+  "Выполнено",
+  "Tamamlandı",
+  "Qediya"
+ ],
+ "Du kannst ² oder ^2 schreiben.": [
+  "Use ² or ^2.",
+  "Можна писати ² або ^2.",
+  "Можно писать ² или ^2.",
+  "² veya ^2 yazabilirsin.",
+  "Dikarî ² an ^2 binivîsî."
+ ],
+ "Die Reihenfolge ist frei.": [
+  "Either order is fine.",
+  "Порядок довільний.",
+  "Порядок любой.",
+  "Sıra önemli değil.",
+  "Rêz ne girîng e."
+ ],
+ "Eingegeben · noch nicht geprüft.": [
+  "Entered · not checked yet.",
+  "Введено · ще не перевірено.",
+  "Введено · ещё не проверено.",
+  "Girildi · henüz kontrol edilmedi.",
+  "Hate nivîsîn · hêj kontrol nebû."
+ ],
+ "Richtig · automatisch geprüft.": [
+  "Correct · checked automatically.",
+  "Правильно · перевірено автоматично.",
+  "Верно · проверено автоматически.",
+  "Doğru · otomatik kontrol edildi.",
+  "Rast e · bixweber hat kontrolkirin."
+ ],
+ "Im Wortlaut festgehalten · fachlicher Vergleich offen.": [
+  "Saved as written · awaiting review.",
+  "Записано дослівно · очікує перевірки.",
+  "Сохранено дословно · ожидает проверки.",
+  "Aynen kaydedildi · inceleme bekliyor.",
+  "Wek te nivîsî hat tomarkirin · li benda kontrolê ye."
+ ],
+ "Dein Satz wird im Wortlaut festgehalten.": [
+  "Your words are saved exactly as written.",
+  "Твоє пояснення буде збережено дослівно.",
+  "Твоё объяснение сохранится дословно.",
+  "Yazdıkların aynen kaydedilir.",
+  "Nivîsa te wek xwe tê tomarkirin."
+ ],
+ "Gib eine Zahl mit Dezimalkomma oder als Bruch ein.": [
+  "Enter a number or a fraction.",
+  "Введи число або дріб.",
+  "Введи число или дробь.",
+  "Bir sayı veya kesir gir.",
+  "Hejmarek an kesrekê binivîse."
+ ],
+ "Du kannst die Einheit dazuschreiben.": [
+  "You can add the unit.",
+  "Можна додати одиницю вимірювання.",
+  "Можно добавить единицу измерения.",
+  "Birimi ekleyebilirsin.",
+  "Tu dikarî yekeyê jî binivîsî."
+ ],
+ "Gib die Zahl ohne Einheit ein.": [
+  "Enter a number without a unit.",
+  "Введи число без одиниці.",
+  "Введи число без единицы.",
+  "Sayıyı birimsiz gir.",
+  "Hejmarê bê yekeyê binivîse."
+ ],
+ "Prüfe die Einheit. Hier wird eine Fläche in Quadrateinheiten gesucht.": [
+  "Check the unit. Use square units for area.",
+  "Перевір одиницю. Площа вимірюється у квадратних одиницях.",
+  "Проверь единицу. Площадь измеряют в квадратных единицах.",
+  "Birimi kontrol et. Alanı kare birimle yaz.",
+  "Yekeyê kontrol bike. Rûberê bi yekeyên çargoşe binivîse."
+ ],
+ "Prüfe die Einheit. Hier wird eine Länge gesucht.": [
+  "Check the unit. You need a length.",
+  "Перевір одиницю. Потрібна довжина.",
+  "Проверь единицу. Нужна длина.",
+  "Birimi kontrol et. Uzunluk aranıyor.",
+  "Yekeyê kontrol bike. Dirêjahî tê xwestin."
+ ],
+ "Dein Wert passt zum Quadrat der gesuchten Länge. Welche Rechenoperation führt von der Fläche zur Seitenlänge?": [
+  "You found the square of the length. Which operation gives the length?",
+  "У тебе квадрат довжини. Яка дія дає довжину?",
+  "У тебя квадрат длины. Какое действие даст длину?",
+  "Uzunluğun karesini buldun. Hangi işlemle uzunluğu bulursun?",
+  "Te çargoşeya dirêjahiyê dît. Bi kîjan karî tu dirêjahiyê dibînî?"
+ ],
+ "Hier ist die Fläche gefragt. Prüfe, ob du schon die Wurzel gezogen hast.": [
+  "Find the area. Did you already take the root?",
+  "Потрібна площа. Чи не добуто вже корінь?",
+  "Нужна площадь. Не извлечён ли уже корень?",
+  "Alan isteniyor. Karekök almış olabilir misin?",
+  "Rûber tê xwestin. Te jixwe kok derxist?"
+ ],
+ "Prüfe deine Rechnung mit der Umkehroperation.": [
+  "Check using the inverse operation.",
+  "Перевір оберненою дією.",
+  "Проверь обратным действием.",
+  "Ters işlemle kontrol et.",
+  "Bi karê berevajî kontrol bike."
+ ],
+ "Prüfe, welche Seite die Hypotenuse ist, und rechne mit derselben Längeneinheit.": [
+  "Identify the hypotenuse and use the same unit throughout.",
+  "Знайди гіпотенузу й використовуй однакові одиниці.",
+  "Определи гипотенузу и используй одинаковые единицы.",
+  "Hipotenüsü belirle ve aynı birimle hesapla.",
+  "Hîpotenûsê bibîne û bi heman yekeyê hesab bike."
+ ],
+ "Runde erst am Ende.": [
+  "Round only at the end.",
+  "Округлюй лише в кінці.",
+  "Округляй только в конце.",
+  "En son yuvarla.",
+  "Tenê di dawiyê de girover bike."
+ ],
+ "Ordne die Flächen den Seiten zu und prüfe deine Rechnung mit den Quadraten.": [
+  "Match areas to sides and check the squares.",
+  "Зістав площі зі сторонами й перевір квадрати.",
+  "Сопоставь площади со сторонами и проверь квадраты.",
+  "Alanları kenarlarla eşleştir ve kareleri kontrol et.",
+  "Rûberan bi aliyan re li hev bîne û çargoşeyan kontrol bike."
+ ],
+ "Prüfe, welche zwei Seiten den markierten rechten Winkel bilden.": [
+  "Which two sides meet at the marked right angle?",
+  "Які дві сторони утворюють позначений прямий кут?",
+  "Какие две стороны образуют отмеченный прямой угол?",
+  "İşaretli dik açıyı hangi iki kenar oluşturuyor?",
+  "Kîjan du alî li goşeya rast a nîşankirî digihîjin hev?"
+ ],
+ "Suche die Seite gegenüber der Markierung für den rechten Winkel.": [
+  "Look opposite the marked right angle.",
+  "Знайди сторону навпроти прямого кута.",
+  "Найди сторону напротив прямого угла.",
+  "Dik açının karşısına bak.",
+  "Li hemberî goşeya rast binêre."
+ ],
+ "Vergleiche deine Auswahl noch einmal mit der Skizze oder deiner Rechnung.": [
+  "Compare your choice with your sketch or calculation.",
+  "Порівняй вибір з ескізом чи обчисленням.",
+  "Сравни выбор с чертежом или расчётом.",
+  "Seçimini çiziminle veya işleminle karşılaştır.",
+  "Hilbijartina xwe bi xêz an hesabê xwe re berawird bike."
+ ],
+ "Schreibe die beiden Kathetenquadrate als Summe und das Hypotenusenquadrat allein.": [
+  "Add the squares of the legs. Put the hypotenuse squared on the other side.",
+  "Додай квадрати катетів. З іншого боку запиши квадрат гіпотенузи.",
+  "Сложи квадраты катетов. С другой стороны запиши квадрат гипотенузы.",
+  "Dik kenarların karelerini topla. Diğer tarafa hipotenüsün karesini yaz.",
+  "Çargoşeyên katêtan kom bike. Li aliyê din çargoşeya hîpotenûsê binivîse."
+ ],
+ "Prüfe die Hypotenuse und verwende Seitenquadrate auf beiden Seiten des Gleichheitszeichens.": [
+  "Check the hypotenuse. Square the sides on both sides of =.",
+  "Перевір гіпотенузу. По обидва боки від = запиши квадрати сторін.",
+  "Проверь гипотенузу. По обе стороны от = запиши квадраты сторон.",
+  "Hipotenüsü kontrol et. Eşitliğin iki tarafında da kenarların karelerini kullan.",
+  "Hîpotenûsê kontrol bike. Li her du aliyên = çargoşeyan binivîse."
+ ],
+ "Trage die beiden verschiedenen Kathetenbuchstaben an den Seiten des rechten Winkels ein.": [
+  "Use a different letter for each leg.",
+  "Познач катети різними літерами.",
+  "Обозначь катеты разными буквами.",
+  "Her dik kenar için farklı bir harf yaz.",
+  "Ji bo her katêtê tîpeke cuda binivîse."
+ ],
+ "1r": [
+  "Squaring means multiplying a number by itself. A square with side a has area a².",
+  "Піднести число до квадрата означає помножити його на себе. Площа квадрата зі стороною a дорівнює a².",
+  "Возвести число в квадрат значит умножить его на себя. Площадь квадрата со стороной a равна a².",
+  "Kare almak sayıyı kendisiyle çarpmaktır. Kenarı a olan karenin alanı a²’dir.",
+  "Ji bo çargoşekirinê hejmarê bi xwe re zarib bike. Rûbera çargoşeya ku aliyê wê a ye, a² ye."
+ ],
+ "2r": [
+  "A square root is a non-negative number whose square gives the original number. Check by squaring. For a fraction, simplify first.",
+  "Квадратний корінь — невід’ємне число, квадрат якого дорівнює початковому числу. Перевір піднесенням до квадрата. Дріб спочатку скороти.",
+  "Квадратный корень — неотрицательное число, квадрат которого равен исходному числу. Проверь возведением в квадрат. Дробь сначала сократи.",
+  "Karekök, karesi başlangıçtaki sayıyı veren negatif olmayan sayıdır. Karesini alarak kontrol et. Kesri önce sadeleştir.",
+  "Koka çargoşe hejmareke nenegatîf e ku çargoşeya wê dibe hejmara destpêkê. Bi çargoşekirinê kontrol bike. Kesrê pêşî sade bike."
+ ],
+ "3r": [
+  "The legs meet at the right angle. Opposite it is the hypotenuse. The squares of the two legs add up to the square of the hypotenuse.",
+  "Катети утворюють прямий кут. Навпроти нього лежить гіпотенуза. Сума квадратів катетів дорівнює квадрату гіпотенузи.",
+  "Катеты образуют прямой угол. Напротив него лежит гипотенуза. Сумма квадратов катетов равна квадрату гипотенузы.",
+  "Dik kenarlar dik açıda birleşir. Karşısında hipotenüs vardır. Dik kenarların kareleri toplamı hipotenüsün karesine eşittir.",
+  "Katêt li goşeya rast digihîjin hev. Hîpotenûs li hemberî wê ye. Koma çargoşeyên her du katêtan wek çargoşeya hîpotenûsê ye."
+ ],
+ "4r": [
+  "Use the same unit for both legs a and b. Add their squares and take the square root to find the hypotenuse c.",
+  "Запиши катети a і b в однакових одиницях. Додай їхні квадрати й добудь корінь, щоб знайти гіпотенузу c.",
+  "Вырази катеты a и b в одних единицах. Сложи их квадраты и извлеки корень, чтобы найти гипотенузу c.",
+  "Dik kenarlar a ve b için aynı birimi kullan. Karelerini topla ve hipotenüs c için karekök al.",
+  "Ji bo katêtên a û b heman yekeyê bi kar bîne. Çargoşeyên wan kom bike û ji bo hîpotenûsa c kokê derxe."
+ ],
+ "5r": [
+  "Find the hypotenuse c. Subtract the known leg a squared from c² and take the square root to find b.",
+  "Знайди гіпотенузу c. Від c² відніми квадрат відомого катета a й добудь корінь, щоб знайти b.",
+  "Определи гипотенузу c. Из c² вычти квадрат известного катета a и извлеки корень, чтобы найти b.",
+  "Hipotenüs c’yi belirle. c²’den bilinen dik kenar a’nın karesini çıkar. b için karekök al.",
+  "Hîpotenûsa c nas bike. Ji c² çargoşeya katêta a derxe û ji bo b kokê derxe."
+ ],
+ "6r": [
+  "Use one unit. Let c be the longest side. The triangle has a right angle opposite c exactly when this equality holds.",
+  "Використай однакові одиниці. Нехай c — найдовша сторона. Кут навпроти c прямий тоді й лише тоді, коли виконується рівність.",
+  "Приведи длины к одной единице. Пусть c — самая длинная сторона. Угол напротив c прямой тогда и только тогда, когда выполняется равенство.",
+  "Aynı birimi kullan. En uzun kenar c olsun. Ancak ve ancak bu eşitlik sağlanıyorsa c’nin karşısındaki açı diktir.",
+  "Heman yekeyê bi kar bîne. Bila c aliyê herî dirêj be. Goşeya li hemberî c rast e heke û tenê heke ev wekhevî rast be."
+ ],
+ "7r": [
+  "Draw the vertical height difference h and horizontal distance b. These are the legs. The direct distance s is the hypotenuse. Check if another length must be added.",
+  "Намалюй різницю висот h і горизонтальну відстань b. Це катети. Пряма відстань s — гіпотенуза. Перевір, чи слід додати ще одну довжину.",
+  "Нарисуй перепад высот h и горизонтальное расстояние b. Это катеты. Прямое расстояние s — гипотенуза. Проверь, нужно ли прибавить ещё одну длину.",
+  "Dikey yükseklik farkı h ile yatay uzaklık b’yi çiz. Bunlar dik kenarlardır. Doğrudan uzaklık s hipotenüstür. Başka bir uzunluk eklemen gerekip gerekmediğine bak.",
+  "Cudahiya bilindahiyê h û dûrahiya asoyî b xêz bike. Ev katêt in. Dûrahiya rasterast s hîpotenûs e. Kontrol bike ka divê dirêjahiyeke din lê zêde bikî."
+ ],
+ "8r": [
+  "First find diagonal e across the base with sides a and b. Height c is perpendicular to e. Together they form a second right triangle with space diagonal f. Use the exact value of e².",
+  "Спочатку знайди діагональ e основи зі сторонами a і b. Висота c перпендикулярна до e. Разом із просторовою діагоналлю f вони утворюють другий прямокутний трикутник. Використай точне значення e².",
+  "Сначала найди диагональ e основания со сторонами a и b. Высота c перпендикулярна e. Вместе с пространственной диагональю f они образуют второй прямоугольный треугольник. Используй точное значение e².",
+  "Önce a ve b kenarlı tabanın köşegeni e’yi bul. Yükseklik c, e’ye diktir. Bunlar cisim köşegeni f ile ikinci bir dik üçgen oluşturur. e²’yi yuvarlamadan kullan.",
+  "Pêşî qetreya e ya binî bi aliyên a û b bibîne. Bilindahiya c li ser e stûnî ye. Ew bi qetreya fezayî f re sêgoşeyeke rastgoşe ya din çêdikin. Nirxa e² bê giroverkirin bi kar bîne."
+ ],
+ "shift": [
+  "Add s² on both sides.",
+  "Додай s² до обох частин.",
+  "Прибавь s² к обеим частям.",
+  "İki tarafa s² ekle.",
+  "Li her du aliyan s² zêde bike."
+ ],
+ "ramp": [
+  "A 5 m ramp covers a horizontal distance of 4 m. How high does it reach?",
+  "Пандус завдовжки 5 м має горизонтальну проєкцію 4 м. Яка його висота?",
+  "Длина пандуса 5 м, горизонтальная проекция 4 м. Какова высота?",
+  "5 m uzunluğunda bir rampa yatayda 4 m uzanıyor. Yüksekliği nedir?",
+  "Rampayek 5 m dirêj e û dûrahiya asoyî 4 m ye. Bilindahiya wê çiqas e?"
+ ],
+ "cord": [
+  "A cable runs from the ground to a wall fixing 4 m high and 3 m away horizontally. It then continues another 2 m. Find the total length.",
+  "Кабель іде від землі до кріплення на стіні на висоті 4 м, по горизонталі 3 м. Далі йде ще 2 м. Знайди всю довжину.",
+  "Кабель идёт от земли до крепления на стене на высоте 4 м, по горизонтали 3 м. Затем ещё 2 м. Найди всю длину.",
+  "Kablo yerden, yatayda 3 m uzaktaki bir duvarda 4 m yükseklikteki bir noktaya uzanıyor. Sonra 2 m daha devam ediyor. Toplam uzunluğu bul.",
+  "Ben ji erdê heta xaleke li ser dîwêr ku 4 m bilind û 3 m dûr e diçe. Paşê 2 m din didome. Dirêjahiya giştî bibîne."
+ ],
+ "points": [
+  "Two points are 8 m apart horizontally, at heights of 2 m and 8 m. Find the straight-line distance.",
+  "Дві точки на висотах 2 м і 8 м віддалені по горизонталі на 8 м. Знайди пряму відстань.",
+  "Две точки на высотах 2 м и 8 м удалены по горизонтали на 8 м. Найди расстояние по прямой.",
+  "İki noktanın yatay uzaklığı 8 m, yükseklikleri 2 m ve 8 m. Aralarındaki doğrudan uzaklığı bul.",
+  "Du xal di bilindahiya 2 m û 8 m de ne. Dûrahiya asoyî 8 m ye. Dûrahiya rasterast bibîne."
+ ],
+ "total": [
+  "Total length",
+  "Загальна довжина",
+  "Общая длина",
+  "Toplam uzunluk",
+  "Dirêjahiya giştî"
+ ],
+ "broken": [
+  "Broken part",
+  "Зламана частина",
+  "Отломившаяся часть",
+  "Kırılan parça",
+  "Beşa şikestî"
+ ],
+ "height": [
+  "Difference in height",
+  "Різниця висот",
+  "Разность высот",
+  "Yükseklik farkı",
+  "Cudahiya bilindahiyê"
+ ],
+ "unit": [
+  "Use the same unit.",
+  "Використовуй однакові одиниці.",
+  "Используй одни и те же единицы.",
+  "Aynı birimi kullan.",
+  "Heman yekeyê bi kar bîne."
+ ],
+ "probe": [
+  "Check",
+  "Перевірка",
+  "Проверка",
+  "Kontrol",
+  "Kontrol"
+ ],
+ "cuber": [
+  "For a cube, a = b = c.",
+  "Для куба a = b = c.",
+  "Для куба a = b = c.",
+  "Küpte a = b = c.",
+  "Ji bo kubê a = b = c."
+ ],
+ "empty": [
+  "Fill in at least one answer first.",
+  "Спершу введи хоча б одну відповідь.",
+  "Сначала введи хотя бы один ответ.",
+  "Önce en az bir cevap gir.",
+  "Pêşî herî kêm bersivekê binivîse."
+ ],
+ "again": [
+  "Already checked. Change an answer to try again.",
+  "Уже перевірено. Зміни відповідь і спробуй ще раз.",
+  "Уже проверено. Измени ответ и повтори попытку.",
+  "Kontrol edildi. Yeniden denemek için cevabını değiştir.",
+  "Hat kontrolkirin. Ji bo ceribandineke din bersivê biguherîne."
+ ],
+ "look": [
+  "Read the feedback under your answer.",
+  "Прочитай пояснення під відповіддю.",
+  "Прочитай подсказку под ответом.",
+  "Cevabının altındaki açıklamayı oku.",
+  "Ravekirina di bin bersivê de bixwîne."
+ ],
+ "new": [
+  "Hint {0} is now available.",
+  "Тепер доступна підказка {0}.",
+  "Теперь доступна подсказка {0}.",
+  "İpucu {0} açıldı.",
+  "Alîkariya {0} niha amade ye."
+ ],
+ "optional": [
+  "Empty fields are not counted as errors.",
+  "Порожні поля не вважаються помилками.",
+  "Пустые поля не считаются ошибками.",
+  "Boş alanlar hata sayılmaz.",
+  "Qadên vala wek xeletî nayên jimartin."
+ ],
+ "pending": [
+  "Correct so far. Fill in the remaining fields.",
+  "Поки що правильно. Заповни решту полів.",
+  "Пока верно. Заполни остальные поля.",
+  "Şimdiye kadar doğru. Kalan alanları doldur.",
+  "Heta niha rast e. Qadên mayî dagire."
+ ],
+ "book": [
+  "Correct. Tick the box when your notebook work is done.",
+  "Правильно. Після роботи в зошиті постав позначку.",
+  "Верно. Закончив работу в тетради, поставь галочку.",
+  "Doğru. Defterindeki işlemler bitince kutuyu işaretle.",
+  "Rast e. Dema ku karê defterê biqede, qutiyê nîşan bike."
+ ],
+ "reason": [
+  "Correct. Now add your explanation.",
+  "Правильно. Додай пояснення.",
+  "Верно. Добавь объяснение.",
+  "Doğru. Şimdi açıklamanı yaz.",
+  "Rast e. Niha ravekirina xwe zêde bike."
+ ],
+ "success": [
+  "Correct. See your results for a worked solution.",
+  "Правильно. Переглянь розв’язання в результатах.",
+  "Верно. Смотри решение в результатах.",
+  "Doğru. Çözümü sonuçlarında görebilirsin.",
+  "Rast e. Çareseriyê di encamên xwe de bibîne."
+ ],
+ "Lerntheke · Satz des Pythagoras": [
+  "Practice · Pythagoras’ theorem",
+  "Вправи · Теорема Піфагора",
+  "Упражнения · Теорема Пифагора",
+  "Alıştırma · Pisagor teoremi",
+  "Rahênan · Teorema Pîtagor"
+ ],
+ "Dein Lernbericht enthält Aufgaben, eigene Antworten und die bisher erarbeiteten Musterwege. Die kompakte Abgabe fasst deinen Arbeitsstand für die Lehrkraft zusammen.": [
+  "Your report shows tasks, answers and worked solutions. The short version summarises your progress for the teacher.",
+  "У звіті є завдання, відповіді й розв’язання. Коротка версія показує твої результати вчителю.",
+  "В отчёте есть задания, ответы и решения. Краткая версия показывает результаты учителю.",
+  "Raporunda sorular, cevaplar ve çözümler bulunur. Kısa sürüm öğretmen için ilerlemeni özetler.",
+  "Di raporê de pirs, bersiv û çareserî hene. Kurte ji bo mamoste pêşketina te nîşan dide."
+ ],
+ "Dein Name oder Kürzel": [
+  "Name or initials",
+  "Ім’я або ініціали",
+  "Имя или инициалы",
+  "Adın veya baş harflerin",
+  "Nav an tîpên destpêkê"
+ ],
+ "Klasse (freiwillig)": [
+  "Class (optional)",
+  "Клас (необов’язково)",
+  "Класс (по желанию)",
+  "Sınıf (isteğe bağlı)",
+  "Pol (dilxwazî)"
+ ],
+ "Mein Lernbericht": [
+  "My learning report",
+  "Мій навчальний звіт",
+  "Мой учебный отчёт",
+  "Öğrenme raporum",
+  "Rapora fêrbûna min"
+ ],
+ "Kompakte Abgabe": [
+  "Short submission",
+  "Короткий звіт",
+  "Краткий отчёт",
+  "Kısa rapor",
+  "Rapora kurt"
+ ],
+ "Für mich · PDF sichern": [
+  "For me · Save PDF",
+  "Для себе · Зберегти PDF",
+  "Для себя · Сохранить PDF",
+  "Kendim için · PDF kaydet",
+  "Ji bo min · PDF tomar bike"
+ ],
+ "Für LOGINEO · TXT speichern": [
+  "For LOGINEO · Save TXT",
+  "Для LOGINEO · Зберегти TXT",
+  "Для LOGINEO · Сохранить TXT",
+  "LOGINEO için · TXT kaydet",
+  "Ji bo LOGINEO · TXT tomar bike"
+ ],
+ "Drucken / Als PDF sichern": [
+  "Print / Save as PDF",
+  "Друк / Зберегти як PDF",
+  "Печать / Сохранить как PDF",
+  "Yazdır / PDF olarak kaydet",
+  "Çap bike / Wek PDF tomar bike"
+ ],
+ "Für dein PDF wähle im Druckdialog „Als PDF sichern“ bzw. auf dem iPad die Druckvorschau und „Teilen“. Für LOGINEO: Öffne nach dem TXT-Download die Aufgabe in LOGINEO Moodle, lade deine TXT-Datei hoch und bestätige dort die Abgabe.": [
+  "Choose “Save as PDF” in the print dialog or open print preview and tap “Share” on iPad. Download the TXT, upload it to your LOGINEO Moodle assignment and confirm submission.",
+  "Обери «Зберегти як PDF» у вікні друку, на iPad — перегляд друку та «Поділитися». Завантаж TXT, додай його до завдання в LOGINEO Moodle і підтвердь здачу.",
+  "Выбери «Сохранить как PDF» в окне печати, на iPad — предпросмотр и «Поделиться». Скачай TXT, загрузи его в задание LOGINEO Moodle и подтверди отправку.",
+  "Yazdırma penceresinde “PDF olarak kaydet”i, iPad’de baskı önizlemesini ve “Paylaş”ı seç. TXT dosyanı indir, LOGINEO Moodle ödevine yükle ve teslimi onayla.",
+  "Di pencereya çapê de «Wek PDF tomar bike» an li ser iPadê pêşdîtina çapê û «Parve bike» hilbijêre. Pela TXT daxîne, li ser erkê di LOGINEO Moodle de bar bike û şandinê piştrast bike."
+ ],
+ "Arbeitsstand laden oder neu beginnen": [
+  "Load progress or start over",
+  "Завантажити роботу або почати знову",
+  "Загрузить работу или начать заново",
+  "Kaydı aç veya yeniden başla",
+  "Karê xwe veke an ji nû ve dest pê bike"
+ ],
+ "Auf einem geteilten iPad kannst du zuerst deine TXT sichern und anschließend einen neuen Arbeitsstand beginnen.": [
+  "On a shared iPad, save your TXT before starting over.",
+  "На спільному iPad спочатку збережи TXT, потім починай заново.",
+  "На общем iPad сначала сохрани TXT, затем начни заново.",
+  "Ortak iPad’de önce TXT dosyanı kaydet, sonra yeniden başla.",
+  "Li ser iPada hevpar pêşî pela TXT tomar bike û paşê ji nû ve dest pê bike."
+ ],
+ "Eigene TXT laden": [
+  "Open my TXT",
+  "Відкрити мій TXT",
+  "Открыть мой TXT",
+  "TXT dosyamı aç",
+  "Pela min a TXT veke"
+ ],
+ "Neu beginnen": [
+  "Start over",
+  "Почати знову",
+  "Начать заново",
+  "Yeniden başla",
+  "Ji nû ve dest pê bike"
+ ],
+ "Merksatz für dein Heft": [
+  "Remember",
+  "Запам’ятай",
+  "Запомни",
+  "Defterine not et",
+  "Ji bîr neke"
+ ],
+ "Offene Wahlaufgaben": [
+  "Remaining optional tasks",
+  "Невиконані завдання на вибір",
+  "Оставшиеся задания на выбор",
+  "Kalan seçmeli sorular",
+  "Pirsên hilbijartî yên mayî"
+ ],
+ "Musterweg zum Vergleich": [
+  "Worked solution",
+  "Зразок розв’язання",
+  "Образец решения",
+  "Örnek çözüm",
+  "Çareseriya mînak"
+ ],
+ "Heftauftrag": [
+  "Notebook task",
+  "Робота в зошиті",
+  "Работа в тетради",
+  "Defter çalışması",
+  "Karê defterê"
+ ],
+ "Bearbeitung selbst bestätigt.": [
+  "Confirmed by you.",
+  "Підтверджено тобою.",
+  "Подтверждено тобой.",
+  "Sen onayladın.",
+  "Te piştrast kir."
+ ],
+ "Bestätigung offen.": [
+  "Not confirmed yet.",
+  "Ще не підтверджено.",
+  "Ещё не подтверждено.",
+  "Henüz onaylanmadı.",
+  "Hêj nehatiye piştrastkirin."
+ ],
+ "offen zu beurteilen": [
+  "for teacher review",
+  "для перевірки вчителем",
+  "для проверки учителем",
+  "öğretmen değerlendirecek",
+  "mamoste dê binirxîne"
+ ],
+ "Noch offen.": [
+  "Still open.",
+  "Ще не виконано.",
+  "Ещё не выполнено.",
+  "Henüz boş.",
+  "Hêj vekirî ye."
+ ],
+ "Trage vor dem Speichern deinen Namen oder dein Kürzel ein. So lässt sich deine Abgabe zuordnen.": [
+  "Enter your name or initials before saving.",
+  "Введи ім’я або ініціали перед збереженням.",
+  "Введи имя или инициалы перед сохранением.",
+  "Kaydetmeden önce adını veya baş harflerini gir.",
+  "Berî tomarkirinê nav an tîpên destpêkê binivîse."
+ ],
+ "Neuen Arbeitsstand beginnen? Deine bisherigen Eingaben auf diesem Gerät werden ersetzt. Eine gespeicherte TXT bleibt erhalten.": [
+  "Start over and replace your answers on this device? Your downloaded TXT will be kept.",
+  "Почати заново й замінити відповіді на цьому пристрої? Збережений TXT залишиться.",
+  "Начать заново и заменить ответы на устройстве? Сохранённый TXT останется.",
+  "Bu cihazdaki cevaplarının yerine yeni çalışma başlatılsın mı? İndirdiğin TXT korunur.",
+  "Ji nû ve dest pê bikî û bersivên vê amûrê biguherînî? Pela TXT ya daxistî dimîne."
+ ],
+ "Den aktuellen Arbeitsstand auf diesem Gerät durch die ausgewählte TXT ersetzen?": [
+  "Replace your current progress with this TXT?",
+  "Замінити поточні дані вибраним TXT?",
+  "Заменить текущие данные выбранным TXT?",
+  "Bu cihazdaki çalışma seçilen TXT ile değiştirilsin mi?",
+  "Karê heyî bi vê pela TXT biguherînî?"
+ ],
+ "saved": [
+  "Upload {0} to your Moodle assignment.",
+  "Додай {0} до завдання в Moodle.",
+  "Загрузи {0} в задание Moodle.",
+  "{0} dosyasını Moodle ödevine yükle.",
+  "Pela {0} li ser erkê di Moodle de bar bike."
+ ],
+ "loaded": [
+  "Progress loaded for {0}.",
+  "Роботу завантажено — {0}.",
+  "Работа загружена — {0}.",
+  "{0} için kayıt açıldı.",
+  "Karê {0} hat vekirin."
+ ],
+ "failed": [
+  "Could not open this file. Select a TXT from this lesson.",
+  "Не вдалося відкрити файл. Вибери TXT цього уроку.",
+  "Файл не открылся. Выбери TXT этого урока.",
+  "Dosya açılamadı. Bu dersin TXT dosyasını seç.",
+  "Pel venebû. Pela TXT ya vê dersê hilbijêre."
+ ],
+ "errors": [
+  "Incorrect attempts",
+  "Помилкові спроби",
+  "Ошибочные попытки",
+  "Hatalı denemeler",
+  "Hewldanên xelet"
+ ],
+ "hints": [
+  "Hints opened",
+  "Відкриті підказки",
+  "Открытые подсказки",
+  "Açılan ipuçları",
+  "Alîkariyên vekirî"
+ ],
+ "assisted": [
+  "Correct after viewing the solution",
+  "Правильно після перегляду розв’язання",
+  "Верно после просмотра решения",
+  "Çözümü gördükten sonra doğru",
+  "Piştî dîtina çareseriyê rast e"
+ ],
+ "Name offen": [
+  "No name",
+  "Без імені",
+  "Без имени",
+  "Adsız",
+  "Bênav"
+ ],
+ "Stationsauswahl": [
+  "Choose station",
+  "Вибір станції",
+  "Выбор станции",
+  "İstasyon seç",
+  "Stasyonê hilbijêre"
+ ],
+ "Bearbeitete Stationen": [
+  "Completed stations",
+  "Виконані станції",
+  "Пройденные станции",
+  "Tamamlanan istasyonlar",
+  "Stasyonên qediyayî"
+ ],
+ "Aufgabe bearbeiten": [
+  "Work on task",
+  "Виконати завдання",
+  "Выполнить задание",
+  "Soruyu çöz",
+  "Pirsê çareser bike"
+ ],
+ "Niveau wählen": [
+  "Choose level",
+  "Вибери рівень",
+  "Выбери уровень",
+  "Düzey seç",
+  "Astê hilbijêre"
+ ],
+ "Aufgabe dieser Stufe wählen": [
+  "Choose a task",
+  "Вибери завдання",
+  "Выбери задание",
+  "Soru seç",
+  "Pirsê hilbijêre"
+ ],
+ "Hoch zwei in die Gleichung einfügen": [
+  "Insert squared",
+  "Вставити квадрат",
+  "Вставить квадрат",
+  "Kare işareti ekle",
+  "Nîşana çargoşeyê lê zêde bike"
+ ],
+ "Berichtsansicht": [
+  "Report view",
+  "Вигляд звіту",
+  "Вид отчёта",
+  "Rapor görünümü",
+  "Dîtina raporê"
+ ]
+};
+let language='de';
+try{
+  const savedLanguage=localStorage.getItem(languageKey);
+  if(languageCodes.includes(savedLanguage))language=savedLanguage;
+}catch{}
+function tr(key,...values){
+  if(language==='de'||!Object.hasOwn(translations,key))return key;
+  const text=translations[key][languageCodes.indexOf(language)-1];
+  return text.replace(/\{(\d+)\}/g,(_,n)=>values[n]??'');
+}
+function numberText(value){
+  return language==='en'?String(value).replace(/(\d),(?=\d)/g,'$1.'):String(value);
+}
+function lengthSteps(task,symbol){
+  const {x,y,sum,sign}=task.calculation;
+  const target=task.fields[0].target;
+  const relation=Math.abs(target*100-Math.round(target*100))<1e-8?' = ':' ≈ ';
+  return symbol+'² = '+fmt(x)+'²'+sign+fmt(y)+'² = '+fmt(sum)+'. '+
+    symbol+' = √'+fmt(sum)+relation+rounded(target)+' '+task.fields[0].unit+'.';
+}
+function exerciseText(task){
+  if(language==='de')return task;
+  const {id,station,level}=task;
+  const basic=level==='B';
+  const unit=task.fields[0].unit;
+  let title=numberText(task.title),prompt,work,tips;
+  const fields=task.fields.map(f=>({...f,label:tr(f.label)}));
+  const result=(i=0)=>numberText(rounded(fields[i].target));
+  if(station===1){
+    const value=title.slice(0,-1);
+    prompt=tr('1p');
+    tips=[tr('1h'),basic?tr('1j',value):tr('1k')];
+    work=title+' = '+value+' · '+value+' = '+result()+'. '+tr('1r');
+  }
+  if(station===2){
+    const fraction=id==='2L2';
+    prompt=tr(fraction?'2q':'2p');
+    tips=fraction?[tr('2k'),tr('2l')]:[tr('2h',title.slice(1)),tr('2j')];
+    work=fraction?'5/20 = 1/4. √(1/4) = 1/2. '+tr('probe')+' · (1/2)² = 1/4 = 5/20.':
+      title+' = '+result()+'. '+tr('probe')+' · '+result()+' · '+result()+' = '+title.slice(1)+'.';
+  }
+  if(station===3){
+    if(basic)title=tr('3t');
+    prompt=tr(basic?'3p':'3q');
+    tips=basic?[tr('3h'),tr('3j')]:[tr('3k'),tr('3l')];
+    const hyp=fields[basic?1:2].target;
+    work=tr('Hypotenuse')+' = '+hyp+'. '+(basic?'':title+'  ⇔  ')+fields.at(-1).target+'. '+tr('3r');
+  }
+  if(station===4||station===5){
+    const lengths=task.prompt.match(/\d+(?:,\d+)? (?:mm|cm|m)\b/g).map(numberText);
+    const unknown=fields[0].label;
+    title=station===4?tr('4t'):tr('5t',unknown);
+    if(station===4)prompt=tr('4p',...lengths);
+    else{
+      const names={ '5B1':['z','x'], '5B2':['z','y'], '5L1':['a','b'], '5L2':['a','c'] }[id];
+      const [x,y]=basic?lengths.slice().reverse():lengths;
+      prompt=tr('5p',names[0]+' = '+x,names[1]+' = '+y,unknown,unit);
+    }
+    prompt+=' '+tr('round');
+    tips=[tr(station+'h'),tr(station+'j',unit)];
+    work=tr(station+'j',unit)+' '+lengthSteps(task,unknown);
+  }
+  if(station===6){
+    title=tr('6t');
+    const sides=task.measurements.map(numberText).join(' · ');
+    prompt=tr('6p',sides);
+    tips=[tr('6h'),tr('6j')];
+    const [a,b,c]=task.sides;
+    work=fmt(a)+'² + '+fmt(b)+'² = '+fmt(fields[0].target)+' cm². '+
+      fmt(c)+'² = '+fmt(fields[1].target)+' cm². '+tr(fields[2].target==='Ja'?'6yes':'6no');
+  }
+  if(station===7){
+    title=tr(id+'t');
+    prompt=tr(id+'p')+' '+tr('round');
+    const method=id==='7B2'?'5':'4';
+    tips=[tr(basic?method+'h':id+'h'),tr(id==='7L1'?'7L1j':method+'j',unit)];
+    if(id==='7L1'){
+      work=tr('broken')+' · √(5,50² + 12,50²) ≈ '+rounded(broken)+' m. '+tr('total')+' · 5,50 m + √186,5 m ≈ '+result()+' m.';
+    }else{
+      const difference=id==='7L2'?tr('height')+' · 2150 m − 555 m = 1595 m = 1,595 km. ':'';
+      const steps=lengthSteps(task,id==='7B2'?'h':'s');
+      work=difference+tr(method+'j',unit)+' '+steps;
+    }
+  }
+  if(station===8){
+    title=tr(id+'t');
+    prompt=tr(id+'p')+' '+tr('both');
+    tips=[tr(id+'h'),tr('8j')];
+    const [a,b,c]=task.solid.sides;
+    const floor=a*a+b*b,space=floor+c*c;
+    work=(task.solid.conversion||'')+tr('8j')+' (cm) e² = '+a+'² + '+b+'² = '+floor+'. '+
+      'e = '+rootLine(floor)+'. f² = '+floor+' + '+c+'² = '+space+'. f = '+rootLine(space)+'.';
+    if(task.solid.item)work+=' 1,10 m = 110 cm < '+result()+' cm. '+tr(fields[1].target)+'.';
+  }
+  
+  return {...task,title,prompt,work:numberText(work),tips,fields,book:tr(task.book||''),note:tr(task.note||'')};
+}
+function stationText(index){
+  if(language==='de')return LESSON.stations[index];
+  const n=String(index+1);
+  return [tr(n),tr(n+'g'),tr(n+'s')];
+}
+function lessonExample(q){
+  const example=theoryFor(q);
+  if(language==='de')return example;
+  const n=q.station, basic=q.level==='B';
+  let formula,question,steps;
+  switch(n){
+    case 1:
+      formula='a² = a · a';
+      question=basic?'9² = ?':'1,4² = ?';
+      steps=basic?['9² = 9 · 9','9 · 9 = 81']:[tr('1k'),'14 · 14 = 196','1,4 · 1,4 = 1,96'];
+      break;
+    case 2:
+      formula='√b = a  ⇔  a² = b, a ≥ 0';
+      question=basic?'√81 = ?':q.id==='2L2'?'√(8/18) = ?':'√1,44 = ?';
+      steps=basic?['√81 = 9',tr('probe')+' · 9 · 9 = 81']:q.id==='2L2'?
+        ['8/18 = 4/9','√(4/9) = √4 / √9 = 2/3',tr('probe')+' · (2/3)² = 4/9 = 8/18']:
+        ['√1,44 = 1,2',tr('probe')+' · 1,2 · 1,2 = 1,44'];
+      break;
+    case 3:
+      formula='s² + u² = t²';
+      question=basic?tr('3t'):'t² − s² = u²';
+      steps=[basic?tr('3j'):tr('shift'),tr('Hypotenuse')+' = t. '+tr('Beide Katheten')+' = s, u.','s² + u² = t²'];
+      break;
+    case 4:
+      formula='c = √(a² + b²)';
+      question=tr('4p',basic?'6 cm':'60 mm','8 cm');
+      steps=[basic?'a = 6 cm, b = 8 cm':'60 mm = 6 cm','c² = 6² + 8² = 100 (cm²)','c = √(100 cm²) = 10 cm'];
+      break;
+    case 5:
+      formula='b = √(c² − a²)';
+      question=tr('5p',basic?'c = 13 cm':'c = 1,3 m',basic?'a = 5 cm':'a = 50 cm','b','cm');
+      steps=basic?['b² = c² − a²','b² = 13² − 5² = 144 (cm²)','b = √(144 cm²) = 12 cm']:
+        ['1,3 m = 130 cm','b² = 130² − 50² = 14 400 (cm²)','b = √(14 400 cm²) = 120 cm'];
+      break;
+    case 6:
+      formula='a² + b² = c²';
+      question=tr('6p',basic?'5 cm, 12 cm, 13 cm':'7 cm, 80 mm, 10 cm');
+      steps=basic?['c = 13 cm','5² + 12² = 169 = 13²',tr('6yes')]:['80 mm = 8 cm, c = 10 cm','7² + 8² = 113 ≠ 100 = 10²',tr('6no')];
+      break;
+    case 7:
+      formula='h² + b² = s²';
+      if(q.id==='7B2'){
+        question=tr('ramp');steps=['h² = s² − b²','h² = 5² − 4² = 9 (m²)','h = 3 m'];
+      }else if(q.id==='7L1'){
+        question=tr('cord');steps=['s² = 4² + 3² = 25 (m²)','s = 5 m',tr('total')+' · 5 m + 2 m = 7 m'];
+      }else{
+        question=tr('points');steps=['h = 8 m − 2 m = 6 m','s² = 8² + 6² = 100 (m²)','s = 10 m'];
+      }
+      break;
+    case 8:
+      formula='e² = a² + b²,  f² = e² + c²';
+      question='a = 6 cm, b = 8 cm, c = 5 cm. f = ?';
+      steps=['e² = 6² + 8² = 100 (cm²) → e = 10 cm','f² = 100 + 5² = 125 (cm²)','f = √(125 cm²) ≈ 11,18 cm. '+tr('cuber')];
+  }
+  return {...example,title:stationText(n-1)[0],rule:tr(n+'r'),formula,example:numberText(question),steps:steps.map(numberText)};
+}
+
+/* Nur von der Anwendung erzeugte Beschriftungen übersetzen. Die Eingaben
+   erhalten weder neue Werte noch neue Feldkennungen. */
+const labels=[];
+function rememberStaticText(){
+  const nodes=document.querySelectorAll('.topline,.skip,#learn,#storage-note,footer');
+  for(const root of nodes){
+    const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const node=walk.currentNode;
+      if(node.parentElement.closest('#language-menu,svg,#footer-status'))continue;
+      if(node.textContent.trim())labels.push([node,node.textContent]);
+    }
+  }
+}
+function staticText(){
+  document.documentElement.lang=language;
+  document.title=language==='de'?'Pythagoras · Lerntheke 9b':tr('Mathematik 9b')+' · '+tr('Der Satz des Pythagoras');
+  savedTitle=document.title;
+  for(const [node,original] of labels){
+    const key=original.trim();
+    node.nodeValue=original.replace(key,tr(key));
+  }
+  $('language-select').value=language;
+  $('language-select').setAttribute('aria-label',tr('Sprache'));
+  $('language-name').textContent=$('language-select').selectedOptions[0].textContent;
+  $('station-select').innerHTML=LESSON.stations.map((_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(stationText(i)[0])+'</option>').join('');
+  $('station-select').value=current().station;
+  for(const el of document.querySelectorAll('[data-aria]'))el.setAttribute('aria-label',tr(el.dataset.aria));
+}
+function changeLanguage(code){
+  if(!languageCodes.includes(code))return;
+  const theoryOpen=$('theory-panel') && !$('theory-panel').hidden;
+  const sketchOpen=$('sketchBox')?.open;
+  const previousMessage=$('action-message')?.dataset.feedback;
+  language=code;
+  try{localStorage.setItem(languageKey,code);}catch{}
+  staticText();
+  storageNotice();
+  if(view==='learn'){
+    renderLesson();
+    if(theoryOpen){
+      $('theory-panel').hidden=false;
+      $('theory-toggle').setAttribute('aria-expanded','true');
+    }
+    if(sketchOpen&&$('sketchBox'))$('sketchBox').open=true;
+    if(previousMessage)showFeedback(JSON.parse(previousMessage));
+  }else if(view==='report'){
+    const expanded=$('report').querySelector('details')?.open;
+    const message=$('report-msg')?.dataset.info;
+    renderReport();
+    if(expanded)$('report').querySelector('details').open=true;
+    if(message)reportInfo(...JSON.parse(message));
+  }else if(view==='before'||view==='after')renderReflect(view);
+}
+function reportInfo(original,key,value){
+  const msg=$('report-msg');
+  if(!msg)return;
+  msg.dataset.info=JSON.stringify([original,key,value]);
+  msg.textContent=language==='de'?original:tr(key,value);
+}
+function showFeedback(info){
+  const el=$('action-message');
+  if(!el)return;
+  el.dataset.feedback=JSON.stringify(info);
+  const {original,key,next,open}=info;
+  el.textContent=language==='de'?original:[tr(key),next?tr('new',next):'',open?tr('optional'):''].filter(Boolean).join(' ');
+}
+function displayHints(r){
+  if(language==='de')return hintSummary(r);
+  return tr('hints')+' · '+(r.hints.slice().sort().join(', ')||'—')+' · '+tr('errors')+' · '+r.errors+(r.assisted?' · '+tr('assisted'):'');
+}
+function translateFeedback(text){
+  if(language==='de'||!text)return text;
+  if(Object.hasOwn(translations,text))return tr(text);
+  for(const ending of ['Runde erst am Ende.','Du kannst die Einheit dazuschreiben.']){
+    if(text.endsWith(ending))return tr(text.slice(0,-ending.length).trim())+' '+tr(ending);
+  }
+  return text;
+}
+function bookReference(q){
+  if(language==='de')return q.ref;
+  return q.ref.replace('Nr.','#').replace(/ · .*$/,'');
+}
+function studentRules(){
+  if(language==='de')return 'Die beiden Katheten bilden den rechten Winkel. Ist c die gegenüberliegende Hypotenuse, gilt a² + b² = c². Für eine fehlende Kathete gilt zum Beispiel a² = c² − b². Ziehe bei einer gesuchten Seitenlänge zuletzt die Quadratwurzel. Im Quader mit den Kanten a, b und c gilt für die Bodendiagonale e² = a² + b² und für die Raumdiagonale f² = e² + c².';
+  return tr('3r')+' a² + b² = c², b = √(c² − a²). '+tr('8r')+' e² = a² + b², f² = e² + c².';
+}
+function countText(value,ending){
+  return value+(language==='de'?' von ':' / ')+stationCount+' '+tr(ending);
+}
+function asGerman(render){
+  const previous=language;
+  try{language='de';return render();}finally{language=previous;}
+}
 
 /* Bedienung, Navigation und lokale Sicherung */
 let stateNow=newWork(),view='learn',storageWorks=true,damagedStorage=false,expandedHints=new Set();
 let savedTitle=document.title;
 function storageNotice(){
   $('storage-note').hidden=(storageWorks&&!damagedStorage)||view==='teacher';
-  if(damagedStorage&&storageWorks)$('storage-note').textContent='Der gespeicherte Stand konnte nicht gelesen werden. Unter „Meine Ergebnisse“ kannst du deine letzte TXT laden.';
+  if(damagedStorage&&storageWorks)$('storage-note').textContent=tr("Der gespeicherte Stand konnte nicht gelesen werden. Unter „Meine Ergebnisse“ kannst du deine letzte TXT laden.");
   $('footer-status').textContent=view==='teacher'?'Lehrkraftansicht · Auswertung auf diesem Gerät':
-    (storageWorks?'Arbeitsstand wird auf diesem Gerät gespeichert.':'Arbeitsstand in dieser Sitzung · bitte TXT sichern.');
+    (storageWorks?tr("Arbeitsstand wird auf diesem Gerät gespeichert."):tr("Arbeitsstand in dieser Sitzung · bitte TXT sichern."));
 }
 function persist(){
   try{localStorage.setItem(STORE,JSON.stringify(stateNow));storageWorks=true;damagedStorage=false;}
@@ -1394,7 +3605,10 @@ function loadLocal(){
   storageNotice();
 }
 function current(){return byId[stateNow.active];}
-function say(text){const el=$('action-message');if(el)el.textContent=text;}
+function say(text){
+  const el=$('action-message');
+  if(el){delete el.dataset.feedback; el.textContent=text;}
+}
 function switchTask(id,focus=false){
   if(!Object.hasOwn(byId,id))return;
   stateNow.active=id;stateNow.choices[byId[id].station]=id;expandedHints=new Set(dataFor(byId[id]).hints);persist();renderLesson();
@@ -1413,77 +3627,78 @@ function setLevel(level){const q=current();if(q.level!==level)switchTask(TASKS.f
 function drawProgress(){
   const t=tally(),n=current().station;
   $('progress').value=t.stations;
-  $('progress-text').textContent=t.stations+' von '+stationCount+' Stationen bearbeitet';
-  $('mobile-progress').textContent=t.stations+' / '+stationCount+' bearbeitet';
-  $('station-list').innerHTML=LESSON.stations.map(([name],i)=>{
+  $('progress-text').textContent=countText(t.stations,"Stationen bearbeitet");
+  $('mobile-progress').textContent=t.stations+' / '+stationCount+' '+tr("bearbeitet");
+  $('station-list').innerHTML=LESSON.stations.map((_,i)=>{
+    const name=stationText(i)[0];
     const done=TASKS.some(q=>q.station===i+1&&statusOf(q,dataFor(q))==='done');
     return '<button class="station-btn" data-station="'+(i+1)+'" aria-current="'+(n===i+1)+'"><span class="index">'+(i+1)+'</span>'+esc(name)+
-      (done?'<span class="tick" aria-label="bearbeitet">✓</span>':'')+'</button>';
+      (done?'<span class="tick" aria-label="'+tr("bearbeitet")+'">✓</span>':'')+'</button>';
   }).join('');
 }
 function fieldInput(f,i,r){
   const id='answer-'+i,value=r.values[i], attrs=' id="'+id+'" data-answer="'+i+'" aria-describedby="hint-'+i+'"';
   let input;
   if(f.kind==='choice'){
-    input='<select'+attrs+'><option value="">Bitte auswählen …</option>'+f.options.map(x=>'<option value="'+esc(x)+'"'+(value===x?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+    input='<select'+attrs+'><option value="">'+tr("Bitte auswählen …")+'</option>'+f.options.map(x=>'<option value="'+esc(x)+'"'+(value===x?' selected':'')+'>'+esc(tr(x))+'</option>').join('')+'</select>';
   } else{
-    const placeholder={letter:'Ein Buchstabe',leg:'Ein Buchstabe',pair:'Zwei Buchstaben',equation:'Gleichung eingeben',number:'Dein Ergebnis'}[f.kind];
+    const placeholder=tr({letter:'Ein Buchstabe',leg:'Ein Buchstabe',pair:'Zwei Buchstaben',equation:'Gleichung eingeben',number:'Dein Ergebnis'}[f.kind]);
     input='<div class="inputrow"><input type="text" maxlength="160"'+attrs+(f.unit?' class="has-unit"':'')+' placeholder="'+placeholder+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(value)+'">'+
       (f.unit?'<span class="unit" aria-hidden="true">'+esc(f.unit)+'</span>':'')+
-      (f.kind==='equation'?'<button type="button" class="quiet" style="margin-left:4px" data-square="'+i+'" aria-label="Hoch zwei in die Gleichung einfügen">²</button>':'')+'</div>';
+      (f.kind==='equation'?'<button type="button" class="quiet" style="margin-left:4px" data-square="'+i+'" aria-label="'+tr("Hoch zwei in die Gleichung einfügen")+'">²</button>':'')+'</div>';
   }
   return '<div class="field"><label for="'+id+'">'+esc(f.label)+(f.unit?'<span class="sr"> in '+esc(f.unit)+'</span>':'')+'</label>'+input+'<p class="field-hint" id="hint-'+i+'"></p></div>';
 }
 function initialHint(f){
-  return f.kind==='equation'?'Du kannst ² oder ^2 schreiben.':f.kind==='pair'?'Die Reihenfolge ist frei.':'';
+  return f.kind==='equation'?tr("Du kannst ² oder ^2 schreiben."):f.kind==='pair'?tr("Die Reihenfolge ist frei."):'';
 }
 function renderTask(){
-  const q=current(),r=dataFor(q);
+  const q=exerciseText(current()),r=dataFor(q);
   $('task-card').className='card'+(q.level==='L'?' is-lila':'');
-  $('task-card').innerHTML='<div class="card-heading"><div class="task-line"><span class="task-code">Aufgabe '+q.id+' · '+levelName(q)+'</span><span id="task-status"></span></div>'+
+  $('task-card').innerHTML='<div class="card-heading"><div class="task-line"><span class="task-code">'+tr('Aufgabe')+' '+q.id+' · '+tr(levelName(q))+'</span><span id="task-status"></span></div>'+
     '<h3>'+esc(q.title)+'</h3><p>'+esc(q.prompt)+'</p></div>'+
     theoryBlock(q)+'<div class="card-body '+(q.solid?'has-solid':q.fig?'':'nofig')+'">'+
     (q.fig?'<figure class="figbox"><div class="figure" id="taskDrawing">'+taskDrawing(q,r)+'</div>'+
-      (q.solid?'<div class="solid-key"><span>e · Grundflächendiagonale</span><span>f · Raumdiagonale</span></div>':'')+'<figcaption class="fig-cap">Skizze · nicht maßstabsgetreu</figcaption></figure>':'')+
+      (q.solid?'<div class="solid-key"><span>'+tr("e · Grundflächendiagonale")+'</span><span>'+tr("f · Raumdiagonale")+'</span></div>':'')+'<figcaption class="fig-cap">'+tr("Skizze · nicht maßstabsgetreu")+'</figcaption></figure>':'')+
     '<div class="fields">'+q.fields.map((f,i)=>fieldInput(f,i,r)).join('')+'</div>'+
-    (q.note?'<div class="field fieldnote"><label for="open-note">'+esc(q.note)+'</label><textarea id="open-note" maxlength="5000" placeholder="Deine eigene Begründung …">'+esc(r.note)+'</textarea><p class="field-hint" id="note-status"></p></div>':'')+
+    (q.note?'<div class="field fieldnote"><label for="open-note">'+esc(q.note)+'</label><textarea id="open-note" maxlength="5000" placeholder="'+tr("Deine eigene Begründung …")+'">'+esc(r.note)+'</textarea><p class="field-hint" id="note-status"></p></div>':'')+
     (q.book?'<label class="notebook fieldnote"><input id="book-check" type="checkbox"'+(r.book?' checked':'')+'><span>'+esc(q.book)+'</span></label>':'')+sketchBlock(q,r)+'</div>'+
-    '<div class="card-foot"><div class="task-actions"><button class="primary" data-act="check">Antwort prüfen</button><div class="row" id="hint-buttons"></div></div>'+
+    '<div class="card-foot"><div class="task-actions"><button class="primary" data-act="check">'+tr("Antwort prüfen")+'</button><div class="row" id="hint-buttons"></div></div>'+
     '<div id="action-message" class="message" aria-live="polite"></div><div id="hint-panel"></div></div>';
   syncTask();
 }
 function syncTask(){
-  const q=current(),r=dataFor(q);
+  const q=exerciseText(current()),r=dataFor(q);
   $('task-status').innerHTML=badge(statusOf(q,r));
   q.fields.forEach((f,i)=>{
     const s=fieldStatus(q,r,i), hint=$('hint-'+i);
-    hint.textContent=s==='empty'?initialHint(f):s==='dirty'?'Eingegeben · noch nicht geprüft.':
-      s==='right'?'Richtig · automatisch geprüft.':assessment(q,r,i).message;
+    hint.textContent=s==='empty'?initialHint(f):s==='dirty'?tr("Eingegeben · noch nicht geprüft."):
+      s==='right'?tr("Richtig · automatisch geprüft."):translateFeedback(assessment(q,r,i).message);
     hint.className='field-hint '+s;
     const input=$('answer-'+i);input.setAttribute('aria-invalid',String(s==='wrong'));
     if(f.unit){
       const suffix=input.parentElement.querySelector('.unit');
-      suffix.hidden=/[a-zA-Z"″]/.test(r.values[i]);
+      suffix.hidden=/[a-zA-ZмМ"″]/.test(r.values[i]);
     }
   });
-  if(q.note)$('note-status').textContent=trim(r.note)?'Im Wortlaut festgehalten · fachlicher Vergleich offen.':'Dein Satz wird im Wortlaut festgehalten.';
+  if(q.note)$('note-status').textContent=trim(r.note)?tr("Im Wortlaut festgehalten · fachlicher Vergleich offen."):tr("Dein Satz wird im Wortlaut festgehalten.");
   const available=[1,2,3].filter(n=>r.errors>=n);
-  $('hint-buttons').innerHTML=available.map(n=>'<button class="tipbtn" data-tip="'+n+'" aria-expanded="'+expandedHints.has(n)+'" aria-controls="hint-panel">'+(n===3?'Tipp 3 · Musterweg':'Tipp '+n)+'</button>').join('');
+  $('hint-buttons').innerHTML=available.map(n=>'<button class="tipbtn" data-tip="'+n+'" aria-expanded="'+expandedHints.has(n)+'" aria-controls="hint-panel">'+(n===3?tr('Tipp')+' 3 · '+tr("Musterweg"):tr('Tipp')+' '+n)+'</button>').join('');
   $('hint-panel').innerHTML=available.filter(n=>expandedHints.has(n)).map(n=>'<div class="tipbox'+(n===3?' solution':'')+'"><strong>'+
-    (n===3?'Tipp 3 · Lösung mit Rechenweg':'Tipp '+n)+'</strong>'+(n===3?formatSolution(q):esc(q.tips[n-1]))+'</div>').join('');
+    (n===3?tr('Tipp')+' 3 · '+tr("Lösung mit Rechenweg"):tr('Tipp')+' '+n)+'</strong>'+(n===3?formatSolution(q):esc(q.tips[n-1]))+'</div>').join('');
   if(q.fig==='live' && $('taskDrawing'))$('taskDrawing').innerHTML=taskDrawing(q,r);
   drawProgress();
 }
 function renderLesson(){
-  const q=current(),station=LESSON.stations[q.station-1];
-  $('current-station').textContent='Station '+q.station+' von '+LESSON.stations.length;
+  const q=current(),station=stationText(q.station-1);
+  $('current-station').textContent=tr('Station')+' '+q.station+(language==='de'?' von ':' / ')+LESSON.stations.length;
   $('station-title').textContent=station[0];$('station-goal').textContent=station[1];
   $('station-select').value=q.station;
   document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===q.level)));
   const siblings=TASKS.filter(x=>x.station===q.station&&x.level===q.level);
-  $('item-tabs').innerHTML=siblings.length>1?siblings.map((x,i)=>'<button data-task="'+x.id+'" aria-pressed="'+(x.id===q.id)+'">Aufgabe '+(i+1)+' · '+x.id+'</button>').join(''):'';
-  $('next-station').textContent=q.station===stationCount?'Zur Selbsteinschätzung →':'Nächste Station →';
-  $('nav-caption').textContent=siblings.length>1?siblings.length+' Aufgaben auf diesem Niveau · freie Wahl':'Blau und Lila stehen dir an jeder Station offen.';
+  $('item-tabs').innerHTML=siblings.length>1?siblings.map((x,i)=>'<button data-task="'+x.id+'" aria-pressed="'+(x.id===q.id)+'">'+tr('Aufgabe')+' '+(i+1)+' · '+x.id+'</button>').join(''):'';
+  $('next-station').textContent=q.station===stationCount?tr("Zur Selbsteinschätzung →"):tr("Nächste Station →");
+  $('nav-caption').textContent=siblings.length>1?siblings.length+' '+tr("Aufgaben auf diesem Niveau · freie Wahl"):'Blau und Lila stehen dir an jeder Station offen.';
   renderTask();
 }
 function showView(which,updateHash=true){
@@ -1491,6 +3706,7 @@ function showView(which,updateHash=true){
   for(const name of ['learn','report','teacher'])$(name).hidden=name!==view;
   $('home-btn').hidden=view==='learn';$('results-btn').hidden=view==='report'||view==='teacher';
   $('teacher-btn').hidden=view==='teacher';storageNotice();
+  $('language-menu').hidden=view==='teacher';
   $('reflect').hidden=!['before','after'].includes(which);
   if(!$('reflect').hidden)renderReflect(which);else if(which==='report')renderReport();else if(which==='teacher')renderTeacher();else renderLesson();
   if(updateHash){
@@ -1504,16 +3720,27 @@ function handleCheck(){
   const q=current(),r=editData(q), {changed,newWrong}=checkTask(q,r);
   persist();syncTask();
   const states=q.fields.map((_,i)=>fieldStatus(q,r,i)),empty=states.filter(x=>x==='empty').length;
-  if(states.every(x=>x==='empty'))say('Deine Felder sind noch offen. Trage zuerst eine Antwort ein.');
+  const allEmpty=empty===states.length;
+  const wrong=states.includes('wrong');
+  let key='success';
+  if(allEmpty)key='empty';
+  else if(wrong)key=changed?'look':'again';
+  else if(empty)key='pending';
+  else if(q.book&&!r.book)key='book';
+  else if(q.note&&!trim(r.note))key='reason';
+  function feedback(original){
+    showFeedback({original,key,next:newWrong&&r.errors<=3?r.errors:0,open:wrong&&empty>0});
+  }
+  if(states.every(x=>x==='empty'))feedback('Deine Felder sind noch offen. Trage zuerst eine Antwort ein.');
   else if(states.includes('wrong')){
     const next=newWrong?Math.min(r.errors,3):0;
-    say((!changed?'Dieser Stand wurde schon geprüft. Ändere einen Eintrag für einen neuen Versuch. ':'Schau dir den Hinweis unter deinem Eintrag an. ')+
+    feedback((!changed?'Dieser Stand wurde schon geprüft. Ändere einen Eintrag für einen neuen Versuch. ':'Schau dir den Hinweis unter deinem Eintrag an. ')+
       (newWrong && r.errors<=3?'Tipp '+next+(next===3?' mit vollständigem Musterweg':'')+' ist jetzt verfügbar. ':'')+
       (empty?'Offene Felder zählen nicht als Fehlversuch.':''));
-  }else if(empty)say('Die geprüften Einträge stimmen. '+(empty===1?'Ein Feld ist noch offen.':empty+' Felder sind noch offen.'));
-  else if(q.book&&!r.book)say('Deine Eingaben stimmen. Bestätige den Heftauftrag, sobald du ihn erledigt hast.');
-  else if(q.note&&!trim(r.note))say('Deine geprüften Eingaben stimmen. Ergänze jetzt deine eigene Begründung.');
-  else say('Deine geprüften Eingaben stimmen. Den Musterweg findest du unter „Meine Ergebnisse“.');
+  }else if(empty)feedback('Die geprüften Einträge stimmen. '+(empty===1?'Ein Feld ist noch offen.':empty+' Felder sind noch offen.'));
+  else if(q.book&&!r.book)feedback('Deine Eingaben stimmen. Bestätige den Heftauftrag, sobald du ihn erledigt hast.');
+  else if(q.note&&!trim(r.note))feedback('Deine geprüften Eingaben stimmen. Ergänze jetzt deine eigene Begründung.');
+  else feedback('Deine geprüften Eingaben stimmen. Den Musterweg findest du unter „Meine Ergebnisse“.');
 }
 function toggleTip(n){
   const q=current(),r=editData(q);
@@ -1536,7 +3763,8 @@ function addSquare(i){
   input.focus();
 }
 function printPrep(){
-  $('paper').innerHTML=view==='teacher'?teacherPaper():learnerPaper(view==='report'&&reportKind==='submission');
+  $('paper').lang=view==='teacher'?'de':language;
+  $('paper').innerHTML=view==='teacher'?asGerman(teacherPaper):learnerPaper(view==='report'&&reportKind==='submission');
   document.title=view==='teacher'?'Pythagoras_9b_Auswertung':makeSlug(stateNow.name)+'_Pythagoras_9b_'+(view==='report'&&reportKind==='submission'?'Abgabe':'Lernbericht');
 }
 function doPrint(){printPrep();window.print();}
@@ -1563,7 +3791,7 @@ document.addEventListener('click',event=>{
   if(d.act==='print')doPrint();
   if(d.act==='check')handleCheck();
   if(d.act==='txt')downloadSubmission();
-  if(d.act==='reset'&&confirm('Neuen Arbeitsstand beginnen? Deine bisherigen Eingaben auf diesem Gerät werden ersetzt. Eine gespeicherte TXT bleibt erhalten.')){
+  if(d.act==='reset'&&confirm(tr("Neuen Arbeitsstand beginnen? Deine bisherigen Eingaben auf diesem Gerät werden ersetzt. Eine gespeicherte TXT bleibt erhalten."))){
     stateNow=newWork();expandedHints.clear();persist();showView('before');
   }
 });
@@ -1572,7 +3800,7 @@ function updateValue(el){
   if(el.id==='open-note'){editData(current()).note=el.value;persist();say('');syncTask();}
   if(el.id==='learner-name'||el.id==='learner-group'){
     stateNow[el.id==='learner-name'?'name':'group']=el.value;persist();
-    if($('report-msg'))$('report-msg').textContent='';
+    if($('report-msg')){delete $('report-msg').dataset.info;$('report-msg').textContent='';}
   }
   if(el.id==='teacher-feedback'&&classRecords.has(selectedRecord)){classRecords.get(selectedRecord).note=el.value;storeReviews();}
 }
@@ -1581,6 +3809,7 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.answer!==undefined)updateValue(el);
   else if(el.id==='book-check'){editData(current()).book=el.checked;persist();say('');syncTask();}
+  else if(el.id==='language-select')changeLanguage(el.value);
   else if(el.id==='station-select')selectStation(Number(el.value));
   else if(el.id==='restore-file'){const file=el.files[0];el.value='';loadOwn(file);}
   else if(el.id==='class-files'){const files=[...el.files];el.value='';importClass(files);}
@@ -1590,7 +3819,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.matches('input[data-answer]')){e.preventDefault();handleCheck();}
 });
 $('hero-diagram').innerHTML=heroArt();
-$('station-select').innerHTML=LESSON.stations.map(([name],i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(name)+'</option>').join('');
+rememberStaticText();staticText();
 loadLocal();expandedHints=new Set(dataFor(current()).hints);showView(fromHash(),false);
 
 </script>
