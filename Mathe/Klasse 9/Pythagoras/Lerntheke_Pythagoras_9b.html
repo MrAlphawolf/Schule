@@ -578,7 +578,7 @@ details>summary{min-height:44px;display:list-item;padding:9px 0;font-weight:650}
 <noscript>Aktiviere JavaScript in deinem Browser, um die Aufgaben zu bearbeiten.</noscript>
 <div id="storage-note" class="notice" hidden>Der Browser kann diesen Arbeitsstand gerade nicht lokal sichern. Speichere unter „Meine Ergebnisse“ eine TXT-Datei. Dort kannst du sie auch wieder öffnen. Falls dein Leihgerät keinen Export erlaubt, notiere Aufgabenkennung, Ergebnis und Einschätzung auf deinem Blatt.</div>
 <section id="reflect" hidden></section><section id="learn">
-  <header class="hero"><div class="hero-text"><div class="kicker">Mathematik · Klasse 9b · Lerntheke</div><h1>Der Satz des Pythagoras</h1><p>Wähle mindestens vier Stationen. Wähle pro Station Blau oder Lila und löse beide Aufgaben. Rechne im Heft und trage deine Antworten hier ein.</p></div><div class="hero-panel" id="hero-diagram"></div></header>
+  <header class="hero"><div class="hero-text"><div class="kicker">Mathematik · Klasse 9b · Lerntheke</div><h1>Der Satz des Pythagoras</h1><p>Wähle pro Station Blau oder Lila und löse beide Aufgaben. Rechne im Heft und trage deine Antworten hier ein.</p></div><div class="hero-panel" id="hero-diagram"></div></header>
   <nav class="phasebar" data-aria="Selbsteinschätzung"><button data-go="before">Einschätzung vorher</button><button data-go="after">Einschätzung nachher</button></nav><div class="layout"><aside class="rail" data-aria="Stationsauswahl">
     <div class="rail-top"><h2>Deine Stationen</h2></div><div id="station-list"></div>
     <div class="rail-progress"><strong>Dein Stationsweg</strong><progress id="progress" max="8" value="0" data-aria="Bearbeitete Stationen"></progress><span id="progress-text"></span></div>
@@ -1581,7 +1581,7 @@ function face(i){
 }
 function renderReflect(phase){
  const before=phase==='before', arr=stateNow[phase];
- $('reflect').innerHTML='<div class="panel reflect"><div class="intro-banner"><div><div class="subheading">'+(language==='de'?'Pythagoras':tr('Der Satz des Pythagoras'))+' · '+(before?tr("Vor dem Üben"):tr("Nach dem Üben"))+'</div><h1>'+ (before?tr("Wie sicher bist du schon?"):tr("Wie sicher fühlst du dich jetzt?"))+'</h1></div><div class="intro-art">'+heroArt()+'</div></div><p>'+tr("Tippe für jeden Ich-kann-Satz einen Smiley an.")+' '+(before?tr("Wähle anschließend mindestens vier Stationen für deinen Lernweg."):tr("Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen."))+'</p>'+
+ $('reflect').innerHTML='<div class="panel reflect"><div class="intro-banner"><div><div class="subheading">'+(language==='de'?'Pythagoras':tr('Der Satz des Pythagoras'))+' · '+(before?tr("Vor dem Üben"):tr("Nach dem Üben"))+'</div><h1>'+ (before?tr("Wie sicher bist du schon?"):tr("Wie sicher fühlst du dich jetzt?"))+'</h1></div><div class="intro-art">'+heroArt()+'</div></div><p>'+tr("Tippe für jeden Ich-kann-Satz einen Smiley an.") +(before?'':' '+tr("Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen."))+'</p>'+
  LESSON.stations.map((s,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(stationText(i)[2])+'</legend><div class="rating">'+SCALE.map((label,j)=>'<button data-phase="'+phase+'" data-row="'+i+'" data-rating="'+j+'" aria-pressed="'+(arr[i]===j)+'">'+face(j)+tr(label)+'</button>').join('')+'</div></fieldset>').join('')+
  '<p class="small" id="ratedCount">'+countText(arr.filter(x=>x!==null).length,'eingeschätzt')+'</p><button class="primary" data-go="'+(before?'learn':'report')+'">'+(before?tr("Zur Lerntheke")+' →':tr("Meine Ergebnisse ansehen →"))+'</button></div>';
 }
@@ -1798,13 +1798,7 @@ const translations={
   "Her beceri için bir yüz seç.",
   "Ji bo her jêhatîbûnê rûyekî hilbijêre."
  ],
- "Wähle anschließend mindestens vier Stationen für deinen Lernweg.": [
-  "Then choose at least four stations.",
-  "Потім вибери щонайменше чотири станції.",
-  "Затем выбери хотя бы четыре станции.",
-  "Ardından en az dört istasyon seç.",
-  "Paşê herî kêm çar stasyonan hilbijêre."
- ],
+
  "Unter „Meine Ergebnisse“ kannst du deine Einschätzungen vergleichen.": [
   "Compare both ratings in your results.",
   "Порівняй обидві оцінки в розділі результатів.",
@@ -3527,12 +3521,12 @@ const translations={
   "Bu soruyu tamamla.",
   "Vê pirsê biqedîne."
  ],
- "Wähle mindestens vier Stationen. Wähle pro Station Blau oder Lila und löse beide Aufgaben. Rechne im Heft und trage deine Antworten hier ein.": [
-  "Choose at least four stations. Pick blue or purple at each station and complete both tasks. Work in your notebook and enter your answers here.",
-  "Вибери щонайменше чотири станції. На кожній вибери синій або фіолетовий рівень і виконай обидва завдання. Рахуй у зошиті й введи відповіді тут.",
-  "Выбери хотя бы четыре станции. На каждой выбери синий или фиолетовый уровень и реши оба задания. Считай в тетради и вводи ответы здесь.",
-  "En az dört istasyon seç. Her birinde mavi veya mor düzeyi seç ve iki soruyu da çöz. İşlemleri defterine, cevapları buraya yaz.",
-  "Herî kêm çar stasyonan hilbijêre. Li her stasyonê asta şîn an mor hilbijêre û her du pirsan çareser bike. Di defterê de hesab bike û bersivan li vir binivîse."
+ "Wähle pro Station Blau oder Lila und löse beide Aufgaben. Rechne im Heft und trage deine Antworten hier ein.": [
+  "Pick blue or purple at each station and complete both tasks. Work in your notebook and enter your answers here.",
+  "На кожній станції вибери синій або фіолетовий рівень і виконай обидва завдання. Рахуй у зошиті й введи відповіді тут.",
+  "На каждой станции выбери синий или фиолетовый уровень и реши оба задания. Считай в тетради и вводи ответы здесь.",
+  "Her istasyonda mavi veya mor düzeyi seç ve iki soruyu da çöz. İşlemleri defterine, cevapları buraya yaz.",
+  "Li her stasyonê asta şîn an mor hilbijêre û her du pirsan çareser bike. Di defterê de hesab bike û bersivan li vir binivîse."
  ],
  "Abbildung aus dem Buch": [
   "Textbook illustration",
